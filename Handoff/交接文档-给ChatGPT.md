@@ -143,3 +143,17 @@ cat Handoff/AI美术风格规范.md           # T2I 规范（§7）
 python tools/gametest.py steam-status  # Steam 登录态
 python tools/setup.py --game "F:/Program Files/Steam/steamapps/common/Our Adventurer Guild"  # 装到最新链
 ```
+## 2026-12-08 04:5x 重大进展（DeepSeek 续作）：本地免费二次元生图 + characters-08
+
+**生图路线（最终确定，免费）**：本机 ComfyUI v0.3.75（无头 127.0.0.1:8188，--lowvram）+ Animagine XL 4.0（6.94GB，本地 832x1216 28步 热约 145s/张）。
+生成脚本 tools/comfy_batch_gen.py（提示词卡 + 纯绿/品红键控背景），抠图后 0 白洞 0 绿边；文字分辨率不足部分用 tools/upscale_lanczos.py（CPU Lanczos+unsharp）放大到内容高 2030。
+
+**已实装 characters-08**：12 段链，bundle=204c44a0856aa7e2…，manifest 388 行，真实游戏安装并整包 SHA-256 MATCH；六个角色 19 组二次元立绘（Fiola 9/Selene 3/Shen 2/Yu 2/Witch 2/Misasa 1），逐帧口型由 tools/anime_mouth_frames.py 合成。
+
+**已知限制（下一批 characters-09 修复）**：
+1) 人物画幅偏宽（内容宽高比约 0.55，游戏 tile 约 0.316）→ fit 后人物只占 tile 高约 52%，进游戏偏小；已让 art-npc 用窄姿态 prompt（arms close to body / hands clasped / slim silhouette）重生成 anime-v2。
+2) Witch 毛领在重生成时丢失，正在补。
+3) Misasa 的 DLC 容器（dlc_package bundle）尚未更新（qc 显示 4 unchanged），需用 tools/dlc_char_build.py 单独构建。
+4) 其余 24 个 NPC 尚未重画；场景/UI 未动。
+
+**ComfyUI 稳定性**：长批处理中进程曾两次段错误退出（6GB 显存 + SDXL 边缘压力），恢复方式：后台启动 `cd F:/dsh-tmp/ComfyUI && ./.venv/Scripts/python.exe -u main.py --listen 127.0.0.1 --port 8188 --lowvram --disable-auto-launch --preview-method none`；ESRGAN 模型放大在 6GB 上会段错误，已改用 CPU Lanczos 路径。
