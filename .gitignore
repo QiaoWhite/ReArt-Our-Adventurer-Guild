@@ -1,0 +1,9 @@
+# Build artefacts and caches
+__pycache__/
+*.pyc
+Release/*.exe
+tmp*/
+.ipynb_checkpoints/
+
+# Local scratch that must never ship
+work/
