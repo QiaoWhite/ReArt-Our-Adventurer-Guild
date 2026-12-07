@@ -8,9 +8,32 @@ import argparse
 import json
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 
 ALIASES = {"Fiola": {"Custom01": "Custom", "StandardSprite": "Normal"}}
+
+
+def clean_bottom_shadow(art):
+    """Drop near-white, low-saturation ground shadows touching the bottom edge."""
+    arr = np.array(art).astype(np.int16)
+    height, width = arr.shape[:2]
+    bottom = arr[int(height * 0.80):, :, :3]
+    rgb = bottom.astype(np.int16)
+    near_white = (rgb.min(axis=2) > 222) & ((rgb.max(axis=2) - rgb.min(axis=2)) < 28)
+    component = near_white.astype(np.uint8)
+    from scipy import ndimage
+    labels, count = ndimage.label(component)
+    if not count:
+        return art
+    border_labels = set(labels[-1, :].tolist()) | set(labels[:, -1].tolist()) | set(labels[:, 0].tolist())
+    mask = np.isin(labels, [l for l in border_labels if l])
+    if not mask.any():
+        return art
+    out = np.array(art)
+    target = out[int(height * 0.80):, :, 3]
+    target[mask] = 0
+    return Image.fromarray(out)
 
 
 def main():
@@ -40,7 +63,7 @@ def main():
             if path is None:
                 missing.append(emotion)
                 continue
-            art = Image.open(path).convert("RGBA")
+            art = clean_bottom_shadow(Image.open(path).convert("RGBA"))
             box = art.getchannel("A").getbbox()
             if box:
                 art = art.crop(box)
