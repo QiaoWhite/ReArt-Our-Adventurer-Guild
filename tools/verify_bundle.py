@@ -20,7 +20,7 @@ from pathlib import Path
 
 import guild_assets
 from bundle_art import DATA, PKG, ROOT, layout, slices, sha
-from bundle_install import load_chain, rebuild_bundle
+from bundle_install import load_chains, rebuild_bundle
 
 
 def sha_file(path):
@@ -103,13 +103,15 @@ def main():
     parser.add_argument("--scratch", type=Path, default=None)
     args = parser.parse_args()
     if args.chain:
-        chain = load_chain(args.payload, args.stages)
+        chains = load_chains(args.payload, args.stages)
         game = args.game
         data = game / "Our Adventuring Guild_Data" if (game / "Our Adventuring Guild_Data").is_dir() else game
-        original = data / chain[0][1]["file"]
-        if not original.is_file():
-            raise SystemExit("找不到原版 bundle: %s" % original)
-        verify_chain(original, chain, args.payload / "patches", args.scratch)
+        for chain in chains:
+            original = data / chain[0][1]["file"]
+            if not original.is_file():
+                raise SystemExit("找不到原版 bundle: %s" % original)
+            print("Verify %s" % original.name, flush=True)
+            verify_chain(original, chain, args.payload / "patches", args.scratch)
         return
     path = args.payload / args.stage
     spec = json.loads(path.read_text(encoding="utf-8"))

@@ -1,0 +1,37 @@
+{
+ "role": "Misasa",
+ "atlas": "Misasa_SpriteAtlas",
+ "path_id": 18570,
+ "containers": [
+  "top:resources.assets",
+  "main-bundle",
+  "dlc-bundle"
+ ],
+ "sprite_count": 4,
+ "page_count": 1,
+ "size_range": {
+  "width": [
+   778,
+   778
+  ],
+  "height": [
+   1734,
+   1734
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "Normal": [
+   "Misasa_Normal01",
+   "Misasa_Normal02",
+   "Misasa_Normal03",
+   "Misasa_Normal04"
+  ]
+ },
+ "sprite_files": {
+  "Misasa_Normal01": "sprites/Misasa_Normal01.png",
+  "Misasa_Normal02": "sprites/Misasa_Normal02.png",
+  "Misasa_Normal03": "sprites/Misasa_Normal03.png",
+  "Misasa_Normal04": "sprites/Misasa_Normal04.png"
+ }
+}

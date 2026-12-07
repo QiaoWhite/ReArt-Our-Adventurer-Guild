@@ -1,0 +1,42 @@
+{
+ "role": "Yu",
+ "atlas": "Yu_SpriteAtlas",
+ "path_id": 43871,
+ "containers": [
+  "top:sharedassets1.assets",
+  "main-bundle"
+ ],
+ "sprite_count": 6,
+ "page_count": 1,
+ "size_range": {
+  "width": [
+   991,
+   991
+  ],
+  "height": [
+   1864,
+   1864
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "Custom": [
+   "Yu_Custom01",
+   "Yu_Custom02",
+   "Yu_Custom03"
+  ],
+  "Normal": [
+   "Yu_Normal01",
+   "Yu_Normal02",
+   "Yu_Normal03"
+  ]
+ },
+ "sprite_files": {
+  "Yu_Custom01": "sprites/Yu_Custom01.png",
+  "Yu_Custom02": "sprites/Yu_Custom02.png",
+  "Yu_Custom03": "sprites/Yu_Custom03.png",
+  "Yu_Normal01": "sprites/Yu_Normal01.png",
+  "Yu_Normal02": "sprites/Yu_Normal02.png",
+  "Yu_Normal03": "sprites/Yu_Normal03.png"
+ }
+}

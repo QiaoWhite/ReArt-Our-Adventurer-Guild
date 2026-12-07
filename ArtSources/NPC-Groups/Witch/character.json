@@ -1,0 +1,34 @@
+{
+ "role": "Witch",
+ "atlas": "Witch_SpriteAtlas",
+ "path_id": 43869,
+ "containers": [
+  "top:sharedassets1.assets",
+  "main-bundle"
+ ],
+ "sprite_count": 2,
+ "page_count": 2,
+ "size_range": {
+  "width": [
+   1203,
+   1203
+  ],
+  "height": [
+   2030,
+   2030
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "Custom": [
+   "Witch_Custom01"
+  ],
+  "Normal": [
+   "WitchNormal01"
+  ]
+ },
+ "sprite_files": {
+  "WitchNormal01": "sprites/WitchNormal01.png",
+  "Witch_Custom01": "sprites/Witch_Custom01.png"
+ }
+}

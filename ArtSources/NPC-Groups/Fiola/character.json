@@ -1,0 +1,120 @@
+{
+ "role": "Fiola",
+ "atlas": "Fiola_SpriteAtlas",
+ "path_id": 43866,
+ "containers": [
+  "top:sharedassets1.assets",
+  "main-bundle"
+ ],
+ "sprite_count": 37,
+ "page_count": 3,
+ "size_range": {
+  "width": [
+   536,
+   595
+  ],
+  "height": [
+   1685,
+   1707
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "Angry": [
+   "Fiola_Angry01",
+   "Fiola_Angry02",
+   "Fiola_Angry03",
+   "Fiola_Angry04"
+  ],
+  "Custom01": [
+   "Fiola_Custom0101",
+   "Fiola_Custom0102",
+   "Fiola_Custom0103",
+   "Fiola_Custom0104"
+  ],
+  "Happy": [
+   "FiolaHappy01",
+   "FiolaHappy02",
+   "FiolaHappy03",
+   "FiolaHappy04"
+  ],
+  "Normal": [
+   "Fiola_Normal01",
+   "Fiola_Normal02",
+   "Fiola_Normal03",
+   "Fiola_Normal04"
+  ],
+  "Sad": [
+   "Fiola_Sad01",
+   "Fiola_Sad02",
+   "Fiola_Sad03",
+   "Fiola_Sad04"
+  ],
+  "SadSmile": [
+   "FiolaSadSmile01",
+   "FiolaSadSmile02",
+   "FiolaSadSmile03",
+   "FiolaSadSmile04"
+  ],
+  "Serious": [
+   "Fiola_Serious01",
+   "Fiola_Serious02",
+   "Fiola_Serious03",
+   "Fiola_Serious04"
+  ],
+  "Smiling": [
+   "Fiola_Smiling01",
+   "Fiola_Smiling02",
+   "Fiola_Smiling03",
+   "Fiola_Smiling04"
+  ],
+  "StandardSprite": [
+   "FiolaStandardSprite"
+  ],
+  "Worried": [
+   "FiolaWorried01",
+   "FiolaWorried02",
+   "FiolaWorried03",
+   "FiolaWorried04"
+  ]
+ },
+ "sprite_files": {
+  "FiolaHappy01": "sprites/FiolaHappy01.png",
+  "FiolaHappy02": "sprites/FiolaHappy02.png",
+  "FiolaHappy03": "sprites/FiolaHappy03.png",
+  "FiolaHappy04": "sprites/FiolaHappy04.png",
+  "FiolaSadSmile01": "sprites/FiolaSadSmile01.png",
+  "FiolaSadSmile02": "sprites/FiolaSadSmile02.png",
+  "FiolaSadSmile03": "sprites/FiolaSadSmile03.png",
+  "FiolaSadSmile04": "sprites/FiolaSadSmile04.png",
+  "FiolaStandardSprite": "sprites/FiolaStandardSprite.png",
+  "FiolaWorried01": "sprites/FiolaWorried01.png",
+  "FiolaWorried02": "sprites/FiolaWorried02.png",
+  "FiolaWorried03": "sprites/FiolaWorried03.png",
+  "FiolaWorried04": "sprites/FiolaWorried04.png",
+  "Fiola_Angry01": "sprites/Fiola_Angry01.png",
+  "Fiola_Angry02": "sprites/Fiola_Angry02.png",
+  "Fiola_Angry03": "sprites/Fiola_Angry03.png",
+  "Fiola_Angry04": "sprites/Fiola_Angry04.png",
+  "Fiola_Custom0101": "sprites/Fiola_Custom0101.png",
+  "Fiola_Custom0102": "sprites/Fiola_Custom0102.png",
+  "Fiola_Custom0103": "sprites/Fiola_Custom0103.png",
+  "Fiola_Custom0104": "sprites/Fiola_Custom0104.png",
+  "Fiola_Normal01": "sprites/Fiola_Normal01.png",
+  "Fiola_Normal02": "sprites/Fiola_Normal02.png",
+  "Fiola_Normal03": "sprites/Fiola_Normal03.png",
+  "Fiola_Normal04": "sprites/Fiola_Normal04.png",
+  "Fiola_Sad01": "sprites/Fiola_Sad01.png",
+  "Fiola_Sad02": "sprites/Fiola_Sad02.png",
+  "Fiola_Sad03": "sprites/Fiola_Sad03.png",
+  "Fiola_Sad04": "sprites/Fiola_Sad04.png",
+  "Fiola_Serious01": "sprites/Fiola_Serious01.png",
+  "Fiola_Serious02": "sprites/Fiola_Serious02.png",
+  "Fiola_Serious03": "sprites/Fiola_Serious03.png",
+  "Fiola_Serious04": "sprites/Fiola_Serious04.png",
+  "Fiola_Smiling01": "sprites/Fiola_Smiling01.png",
+  "Fiola_Smiling02": "sprites/Fiola_Smiling02.png",
+  "Fiola_Smiling03": "sprites/Fiola_Smiling03.png",
+  "Fiola_Smiling04": "sprites/Fiola_Smiling04.png"
+ }
+}

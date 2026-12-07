@@ -56,18 +56,9 @@ def stage_names(payload, stages_file=None):
     historical four-stage list is used so an older payload keeps installing.
     """
     payload = Path(payload)
-    if stages_file is not None and Path(stages_file).is_file():
+    if stages_file is not None:
         entries = json.loads(Path(stages_file).read_text(encoding="utf-8"))
-        entries = entries["stages"] if isinstance(entries, dict) else entries
-        names = []
-        for entry in entries:
-            name = entry if isinstance(entry, str) else entry.get("file") or entry.get("name")
-            if not name:
-                raise ValueError("stages.json 条目缺少 file 名: %r" % (entry,))
-            names.append(name)
-        if not names:
-            raise ValueError("stages.json 没有任何阶段")
-        return names
+        return validate_stage_names(entries["stages"] if isinstance(entries, dict) else entries)
     default = payload / "stages.json"
     if default.is_file():
         return stage_names(payload, default)
@@ -77,11 +68,24 @@ def stage_names(payload, stages_file=None):
     return names
 
 
-def load_chain(payload, stages_file=None):
-    """Load [(stage filename, stage dict), ...] and validate the chain links."""
+def validate_stage_names(entries):
+    if not isinstance(entries, list) or not entries:
+        raise ValueError("stages.json 没有有效的阶段列表")
+    names = []
+    for entry in entries:
+        name = entry if isinstance(entry, str) else entry.get("file") or entry.get("name")
+        if not name or Path(name).name != name or not name.endswith(".json"):
+            raise ValueError("stages.json 的阶段文件名无效: %r" % (entry,))
+        if name in names:
+            raise ValueError("stages.json 重复阶段: %s" % name)
+        names.append(name)
+    return names
+
+
+def read_stage_chain(payload, names):
     payload = Path(payload)
     chain = []
-    for name in stage_names(payload, stages_file):
+    for name in names:
         path = payload / name
         if not path.is_file():
             raise FileNotFoundError("缺少阶段文件: %s" % path)
@@ -99,3 +103,41 @@ def load_chain(payload, stages_file=None):
             raise ValueError("阶段链哈希不连续: %s.new=%s != %s.old=%s" % (
                 prev_name, prev["new"][:12], name, spec["old"][:12]))
     return chain
+
+
+def load_chain(payload, stages_file=None):
+    """Load only the main chain, for backwards-compatible build tool callers."""
+    return read_stage_chain(payload, stage_names(payload, stages_file))
+
+
+def load_chains(payload, stages_file):
+    """Load the required main chain followed by independently optional bundles."""
+    manifest = json.loads(Path(stages_file).read_text(encoding="utf-8"))
+    entries = manifest["stages"] if isinstance(manifest, dict) else manifest
+    additional = manifest.get("additional_chains", []) if isinstance(manifest, dict) else []
+    if not isinstance(additional, list):
+        raise ValueError("additional_chains 必须是阶段列表的数组")
+    chains = [read_stage_chain(payload, validate_stage_names(group)) for group in [entries, *additional]]
+    destinations = [chain[0][1]["file"] for chain in chains]
+    if len(destinations) != len(set(destinations)):
+        raise ValueError("多个 UnityFS 阶段链指向同一文件")
+    return chains
+
+
+def load_legacy_versions(payload):
+    """Map each installed historical hash to its clean-to-historical XOR delta."""
+    payload = Path(payload)
+    legacy = payload / "legacy.json"
+    versions = {}
+    if legacy.is_file():
+        for key, historical_hash in json.loads(legacy.read_text(encoding="utf-8")).items():
+            versions[key] = {historical_hash: "legacy-" + key}
+    history = payload / "legacy_versions.json"
+    if history.is_file():
+        for key, known_hashes in json.loads(history.read_text(encoding="utf-8")).items():
+            versions.setdefault(key, {}).update(known_hashes)
+    for deltas in versions.values():
+        for delta in deltas.values():
+            if Path(delta).name != delta or not (payload / "patches" / delta).is_file():
+                raise FileNotFoundError("缺少历史补丁: %s" % delta)
+    return versions

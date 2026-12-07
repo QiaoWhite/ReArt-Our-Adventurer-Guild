@@ -1,0 +1,52 @@
+{
+ "role": "Selene",
+ "atlas": "Selene_SpriteAtlas",
+ "path_id": 43867,
+ "containers": [
+  "top:sharedassets1.assets",
+  "main-bundle"
+ ],
+ "sprite_count": 10,
+ "page_count": 1,
+ "size_range": {
+  "width": [
+   754,
+   754
+  ],
+  "height": [
+   1658,
+   1658
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "Angry": [
+   "Selene_Angry01",
+   "Selene_Angry02",
+   "Selene_Angry03"
+  ],
+  "Normal": [
+   "Selene_Normal01",
+   "Selene_Normal02",
+   "Selene_Normal03",
+   "Selene_Normal04"
+  ],
+  "Smiling": [
+   "Selene_Smiling01",
+   "Selene_Smiling02",
+   "Selene_Smiling03"
+  ]
+ },
+ "sprite_files": {
+  "Selene_Angry01": "sprites/Selene_Angry01.png",
+  "Selene_Angry02": "sprites/Selene_Angry02.png",
+  "Selene_Angry03": "sprites/Selene_Angry03.png",
+  "Selene_Normal01": "sprites/Selene_Normal01.png",
+  "Selene_Normal02": "sprites/Selene_Normal02.png",
+  "Selene_Normal03": "sprites/Selene_Normal03.png",
+  "Selene_Normal04": "sprites/Selene_Normal04.png",
+  "Selene_Smiling01": "sprites/Selene_Smiling01.png",
+  "Selene_Smiling02": "sprites/Selene_Smiling02.png",
+  "Selene_Smiling03": "sprites/Selene_Smiling03.png"
+ }
+}

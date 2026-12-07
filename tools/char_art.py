@@ -26,13 +26,14 @@ from pathlib import Path
 
 import UnityPy
 from PIL import Image
+import math
 from UnityPy.helpers.MeshHelper import MeshHandler
 
 import guild_assets as ga
 from bundle_art import layout, sha
 
 QUAD_INDEX = struct.pack("<6H", 0, 1, 2, 0, 2, 3)
-BLOCK_BYTES = {8: 8, 9: 8, 10: 16, 12: 16}
+BLOCK_BYTES = {10: 8, 12: 16}
 
 
 # --------------------------------------------------------------------------
@@ -42,6 +43,10 @@ def fit_art(art, size, fill=1.0, align="bottom"):
     """Scale art into size (optionally shrink) and centre it on a transparent tile."""
     if art.mode != "RGBA":
         art = art.convert("RGBA")
+    box = art.getchannel("A").getbbox()
+    if not box:
+        raise ValueError("dialogue frame is fully transparent")
+    art = art.crop(box)
     target = (max(1, round(size[0] * fill)), max(1, round(size[1] * fill)))
     scale = min(target[0] / art.width, target[1] / art.height)
     art = art.resize(
@@ -51,7 +56,7 @@ def fit_art(art, size, fill=1.0, align="bottom"):
     canvas = Image.new("RGBA", size, (0, 0, 0, 0))
     x = (size[0] - art.width) // 2
     y = size[1] - art.height if align == "bottom" else (size[1] - art.height) // 2
-    canvas.paste(art, (x, y), art)
+    canvas.paste(art, (x, y))
     return canvas
 
 
@@ -112,14 +117,18 @@ def splice_stream(original, updated, record, rects):
     out = bytearray(original)
     for level, (w, h, _offset, _size, bw, bh) in enumerate(levels):
         for (x, y, rw, rh) in rects:
-            sx = x >> level
-            sy = (height - y - rh) >> level
-            sw = max(1, (rw + (1 << level) - 1) >> level)
-            sh = max(1, (rh + (1 << level) - 1) >> level)
-            bx0 = max(0, sx // 4)
-            bx1 = min(bw - 1, (sx + sw - 1) // 4)
-            by0 = max(0, sy // 4)
-            by1 = min(bh - 1, (sy + sh - 1) // 4)
+            divisor = 1 << level
+            # Encoder emits texture rows from the bottom. Keep exact level-zero
+            # ownership and include the downsampling kernel at reduced levels.
+            bleed = 0 if level == 0 else 3
+            sx0 = x // divisor - bleed
+            sy0 = y // divisor - bleed
+            sx1 = math.ceil((x + rw) / divisor) + bleed
+            sy1 = math.ceil((y + rh) / divisor) + bleed
+            bx0 = max(0, sx0 // 4)
+            bx1 = min(bw - 1, (sx1 - 1) // 4)
+            by0 = max(0, sy0 // 4)
+            by1 = min(bh - 1, (sy1 - 1) // 4)
             if bx1 < bx0 or by1 < by0:
                 continue
             row = bw * block_bytes
@@ -167,7 +176,23 @@ def build_plan(index, artworks, share, page_loader, page_state):
     """
     mesh_jobs = []
     atlas_jobs = []
-    painted = {}
+    if share:
+        raise ValueError("Provide each dialogue frame explicitly.")
+    occupied = {}
+    for name, (_, info, sprite) in index.items():
+        rect = sprite["rect"]
+        occupied.setdefault(sprite["page"], []).append((name, rect))
+    for name in artworks:
+        _, info, sprite = index[name]
+        actual = sprite["sprite"]
+        settings = info["render"][actual.m_RenderDataKey].settingsRaw
+        if settings != 67 or actual.m_Bones:
+            raise ValueError("Unsupported sprite geometry for " + name)
+        x, y, w, h = sprite["rect"]
+        for other, (ox, oy, ow, oh) in occupied[sprite["page"]]:
+            if other != name and x < ox + ow and ox < x + w and y < oy + oh and oy < y + h:
+                raise ValueError("Overlapping atlas rectangles: " + name + " / " + other)
+
     for name, art in artworks.items():
         if name not in index:
             raise KeyError("sprite %r not found" % name)
@@ -182,26 +207,11 @@ def build_plan(index, artworks, share, page_loader, page_state):
         position = (rect[0], state["image"].height - rect[1] - rect[3])
         # Replace the whole tile (not just the opaque part of the fitted art):
         # a masked paste leaves the old artwork visible in letterbox areas.
-        state["image"].paste(Image.new("RGBA", (rect[2], rect[3]), (0, 0, 0, 0)), position)
         state["image"].paste(fitted, position)
         state.setdefault("rects", []).append(rect)
-        painted[name] = (state, info, rect)
         patch = mesh_patch(sprite["sprite"])
         if patch is not None:
             mesh_jobs.append((sprite["sprite"].object_reader, patch[0], patch[1]))
-    for frame, (primary, inset) in (share or {}).items():
-        if frame not in index:
-            raise KeyError("sprite %r not found" % frame)
-        if primary not in painted:
-            raise KeyError("primary sprite %r not painted" % primary)
-        _state, info, primary_rect = painted[primary]
-        _atlas, _info, frame_sprite = index[frame]
-        target = inset_rect(primary_rect, inset)
-        old, new = atlas_rect_patch(info["obj"].read(), frame_sprite["rect"], target)
-        atlas_jobs.append((info["obj"], old, new))
-        patch = mesh_patch(frame_sprite["sprite"])
-        if patch is not None:
-            mesh_jobs.append((frame_sprite["sprite"].object_reader, patch[0], patch[1]))
     return mesh_jobs, atlas_jobs
 
 
@@ -326,6 +336,8 @@ def build_bundle_stage(bundle_path, artworks, stage_path, prefix, atlas_names=No
         record = state["record"]
         updated = ga.encode_texture(state["image"], record)
         new = splice_stream(state["old"], updated, record, state.get("rects", []))
+        if new == state["old"]:
+            continue
         write_range(archive, touched, state["pos"], state["old"], new)
         assets.append([page_name, record["reader"].path_id, sha(new), state["pos"], len(new)])
     with bundle_path.open("rb") as src:
@@ -367,8 +379,11 @@ class AssetsFile:
             updated = ga.encode_texture(state["image"], record)
             new = splice_stream(state["old"], updated, record, state.get("rects", []))
             rows.append((page_name, record["stream"], record["offset"], state["old"], new))
+        rows = [row for row in rows if row[3] != row[4]]
+        history_file = payload_dir / "legacy_versions.json"
+        history = json.loads(history_file.read_text()) if history_file.exists() else {}
         for name, file_name, offset, old, new in rows:
-            if len(old) != len(new) or old == new:
+            if len(old) != len(new):
                 raise ValueError("invalid patch row for %s" % name)
             key = "%s-%d.z" % (Path(file_name).stem, offset)
             existing = next((row for row in manifest if row[1] == file_name and row[2] == offset), None)
@@ -378,9 +393,10 @@ class AssetsFile:
                 original = bytes(a ^ b for a, b in zip(old, previous))
                 if sha(original) != existing[4]:
                     raise ValueError("legacy reconstruction failed for %s" % name)
-                legacy[existing[6]] = existing[5]
-                shutil.copy(payload_dir / "patches" / existing[6],
-                            payload_dir / "patches" / ("legacy-" + existing[6]))
+                key = existing[6]
+                historical = "legacy-" + existing[5][:16] + "-" + key
+                shutil.copyfile(payload_dir / "patches" / key, payload_dir / "patches" / historical)
+                history.setdefault(key, {})[existing[5]] = historical
             (payload_dir / "patches" / key).write_bytes(
                 zlib.compress(bytes(a ^ b for a, b in zip(original, new)), 3))
             if existing is None:
@@ -390,6 +406,7 @@ class AssetsFile:
                 existing[3] = len(original)
                 existing[4] = sha(original)
                 existing[5] = sha(new)
+        history_file.write_text(json.dumps(history))
         return rows
 
 

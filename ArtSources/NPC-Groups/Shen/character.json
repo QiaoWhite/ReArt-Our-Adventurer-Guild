@@ -1,0 +1,42 @@
+{
+ "role": "Shen",
+ "atlas": "Shen_SpriteAtlas",
+ "path_id": 43868,
+ "containers": [
+  "top:sharedassets1.assets",
+  "main-bundle"
+ ],
+ "sprite_count": 6,
+ "page_count": 1,
+ "size_range": {
+  "width": [
+   1126,
+   1126
+  ],
+  "height": [
+   1892,
+   1892
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "Normal": [
+   "ShenNormal01",
+   "ShenNormal02",
+   "ShenNormal03"
+  ],
+  "Smiling": [
+   "Shen_Smiling01",
+   "Shen_Smiling02",
+   "Shen_Smiling03"
+  ]
+ },
+ "sprite_files": {
+  "ShenNormal01": "sprites/ShenNormal01.png",
+  "ShenNormal02": "sprites/ShenNormal02.png",
+  "ShenNormal03": "sprites/ShenNormal03.png",
+  "Shen_Smiling01": "sprites/Shen_Smiling01.png",
+  "Shen_Smiling02": "sprites/Shen_Smiling02.png",
+  "Shen_Smiling03": "sprites/Shen_Smiling03.png"
+ }
+}

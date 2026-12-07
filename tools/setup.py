@@ -9,7 +9,7 @@ import sys
 import tempfile
 import zlib
 import msvcrt
-from bundle_install import load_chain, rebuild_bundle
+from bundle_install import load_chains, load_legacy_versions, rebuild_bundle
 
 BASE = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 PAYLOAD = BASE / "payload"
@@ -25,7 +25,7 @@ def find_stages_file():
     for candidate in (BASE / "stages.json", PAYLOAD / "stages.json"):
         if candidate.is_file():
             return candidate
-    return None
+    raise FileNotFoundError("安装包缺少 stages.json，无法验证 UnityFS 阶段链。")
 
 
 def xor(source, delta):
@@ -45,18 +45,12 @@ def update(root, restore, log):
         msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
         journal = state / "transaction.json"
         entries = json.loads((PAYLOAD / "manifest.json").read_text(encoding="utf-8"))
-        legacy = json.loads((PAYLOAD / "legacy.json").read_text(encoding="utf-8"))
+        legacy_versions = load_legacy_versions(PAYLOAD)
         groups = {}
         for name, file, offset, size, old, new, key in entries:
             groups.setdefault(file, []).append((name, offset, size, old, new, key))
-        try:
-            chain = [spec for _, spec in load_chain(PAYLOAD, find_stages_file())]
-        except FileNotFoundError:
-            chain = []
-        bundle = chain[0] if chain else None
-        allowed = set(groups) | {str(PORTRAIT)}
-        if bundle:
-            allowed.add(bundle["file"])
+        chains = [[spec for _, spec in chain] for chain in load_chains(PAYLOAD, find_stages_file())]
+        allowed = set(groups) | {str(PORTRAIT)} | {chain[0]["file"] for chain in chains}
         if journal.exists():
             recover(data, state, journal, allowed)
         for backup in state.glob("old-*"):
@@ -69,6 +63,7 @@ def update(root, restore, log):
         with tempfile.TemporaryDirectory(dir=state) as staging:
             stage = Path(staging)
             changes = []
+            stage_count = 0
             for file, rows in groups.items():
                 target = data / file
                 output = stage / file
@@ -80,8 +75,9 @@ def update(root, restore, log):
                         current = digest(raw)
                         if current == after:
                             continue
-                        if current == legacy.get(key):
-                            raw = xor(raw, zlib.decompress((PAYLOAD / "patches" / ("legacy-" + key)).read_bytes()))
+                        legacy_delta = legacy_versions.get(key, {}).get(current)
+                        if legacy_delta:
+                            raw = xor(raw, zlib.decompress((PAYLOAD / "patches" / legacy_delta).read_bytes()))
                             if digest(raw) != old:
                                 raise ValueError("旧版补丁损坏：" + name)
                             if restore:
@@ -105,9 +101,13 @@ def update(root, restore, log):
                         with output.open("r+b") as dest:
                             dest.seek(offset)
                             dest.write(result)
-            if bundle:
+            for bundle_index, chain in enumerate(chains):
+                bundle = chain[0]
                 filename = bundle["file"]
                 target = data / filename
+                if bundle_index and not target.exists():
+                    continue
+                stage_count += len(chain)
                 with target.open("rb") as stream:
                     current = hashlib.file_digest(stream, "sha256").hexdigest()
                 states = [bundle["old"]] + [spec["new"] for spec in chain]
@@ -117,7 +117,7 @@ def update(root, restore, log):
                 steps = reversed(chain[:index]) if restore else chain[index:]
                 source = target
                 for i, patch in enumerate(steps):
-                    output = stage / ("rebuilt-%d.bundle" % i)
+                    output = stage / ("rebuilt-%d-%d.bundle" % (bundle_index, i))
                     rebuild_bundle(source, output, patch, PAYLOAD / "patches", restore)
                     expected = patch["old"] if restore else patch["new"]
                     with output.open("rb") as stream:
@@ -151,7 +151,7 @@ def update(root, restore, log):
                 raise
             for i in range(len(changes)):
                 (state / ("old-" + str(i))).unlink(missing_ok=True)
-        log(("还原完成" if restore else "安装完成") + "，已核对 %d 项顶层资源、%d 段 UnityFS 增量。" % (len(entries), len(chain)))
+        log(("还原完成" if restore else "安装完成") + "，已核对 %d 项顶层资源、%d 段 UnityFS 增量。" % (len(entries), stage_count))
 
 
 def recover(data, state, journal, allowed):
