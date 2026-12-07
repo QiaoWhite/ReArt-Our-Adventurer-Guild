@@ -212,24 +212,82 @@ def key_mask(rgb: np.ndarray, key: str) -> np.ndarray:
     return (r > 110) & (b > 110) & (r > g + 40) & (b > g + 40)
 
 
-def matte_keyed(path: Path, key: str) -> Image.Image:
-    """Remove a solid chroma-key background, despill and trim to the artwork."""
+def estimate_key_color(rgb: np.ndarray, ring: int = 3) -> np.ndarray:
+    """Median colour of the image border ring, i.e. the rendered key background."""
+    height, width = rgb.shape[:2]
+    border = np.concatenate([
+        rgb[:ring, :, :].reshape(-1, 3),
+        rgb[-ring:, :, :].reshape(-1, 3),
+        rgb[:, :ring, :].reshape(-1, 3),
+        rgb[:, -ring:, :].reshape(-1, 3),
+    ])
+    return np.median(border, axis=0)
+
+
+def matte_keyed(path: Path, key: str, tolerance: float = 105.0) -> Image.Image:
+    """Remove the rendered chroma-key background, despill and trim.
+
+    Animagine does not render an exact #00FF00 / #FF00FF: backgrounds come out
+    tinted (green ~(108,202,127), magenta ~(242,169,209)) and some sheets fade
+    into a white "floor" glow at the bottom (Shen).  Strategy:
+      1. estimate the key colour as the median of the border ring;
+      2. candidates = pixels close to that colour OR near-white;
+      3. keep only candidates connected to the image border (plus very-close
+         pixels anywhere), so white clothing inside the silhouette survives;
+      4. drop isolated near-white islands (ground shadows) that are not part of
+         the main character component;
+      5. despill only the 2px edge band (despilling the whole figure would tint
+         warm skin, e.g. Misasa's bronze skin turned olive);
+      6. trim to the alpha bounding box.
+    """
+    from scipy import ndimage
+
     image = Image.open(path).convert("RGB")
     rgb = np.array(image, dtype=np.int16)
-    mask = key_mask(rgb, key)
+    background = estimate_key_color(rgb)
+    distance = np.sqrt(np.sum((rgb - background) ** 2, axis=2))
+    near_white = (rgb.min(axis=2) > 226) & ((rgb.max(axis=2) - rgb.min(axis=2)) < 26)
+    candidate = (distance < tolerance) | near_white
+    labels, _count = ndimage.label(candidate)
+    border = np.concatenate([labels[0, :], labels[-1, :], labels[:, 0], labels[:, -1]])
+    border_labels = {int(label) for label in border if label}
+    if border_labels:
+        background_mask = np.isin(labels, list(border_labels))
+    else:
+        background_mask = np.zeros(labels.shape, dtype=bool)
+    background_mask |= distance < tolerance * 0.45
+    # remove isolated near-white islands left after the background is gone
+    foreground = ~background_mask
+    fg_labels, fg_count = ndimage.label(foreground)
+    if fg_count:
+        sizes = ndimage.sum(foreground, fg_labels, range(1, fg_count + 1))
+        main = int(np.argmax(sizes)) + 1
+        for label in range(1, fg_count + 1):
+            if label == main:
+                continue
+            island = fg_labels == label
+            if island.sum() > 0.3 * sizes[main - 1]:
+                continue
+            values = rgb[island]
+            if values.shape[0] and values.min(axis=1).mean() > 225 and (values.max(axis=1) - values.min(axis=1)).mean() < 30:
+                background_mask |= island
+    # despill only along the matte edge
+    edge = ndimage.binary_dilation(background_mask, iterations=2) & ~background_mask
     if key == "green":
         other = np.maximum(rgb[:, :, 0], rgb[:, :, 2])
         spill = np.clip(rgb[:, :, 1] - other, 0, None)
-        rgb[:, :, 1] = rgb[:, :, 1] - spill
+        rgb[:, :, 1] = np.where(edge & (spill > 0), rgb[:, :, 1] - spill, rgb[:, :, 1])
     else:
         for channel in (0, 2):
             spill = np.clip(rgb[:, :, channel] - rgb[:, :, 1], 0, None)
-            rgb[:, :, channel] = rgb[:, :, channel] - spill
+            rgb[:, :, channel] = np.where(edge & (spill > 0), rgb[:, :, channel] - spill, rgb[:, :, channel])
     rgb = np.clip(rgb, 0, 255).astype(np.uint8)
-    alpha = np.where(mask, 0, 255).astype(np.uint8)
+    alpha = np.where(background_mask, 0, 255).astype(np.uint8)
     matted = Image.fromarray(np.dstack([rgb, alpha]), "RGBA")
     bbox = matted.getchannel("A").getbbox()
-    return matted.crop(bbox) if bbox else matted
+    if not bbox:
+        raise ValueError("matte removed the whole image: " + str(path))
+    return matted.crop(bbox)
 
 
 def load_cards(path: Path) -> dict:
@@ -253,26 +311,29 @@ def build_jobs(cards: dict, characters: list[str] | None, groups: list[str] | No
         card = by_role[role]
         selected = card["groups"] if not groups else [g for g in groups if g in card["groups"]]
         for index, group in enumerate(selected):
+            negative = cards["negative"]
+            if card.get("negative_extra"):
+                negative = negative + ", " + card["negative_extra"]
             jobs.append({
                 "role": role,
                 "group": group,
-                "seed": int(card.get("master_seed", 1000)) + index,
+                "seed": int(card.get("master_seed", 1000)),
                 "width": 832,
                 "height": 1216,
                 "key_color": card.get("key_color", "green"),
                 "prompts": compose_chunks(cards, card, group),
-                "negative": cards["negative"],
+                "negative": negative,
             })
     return jobs
 
 
-def run_matte(jobs: list[dict], out: Path, matted: Path) -> list[dict]:
+def run_matte(jobs: list[dict], out: Path, matted: Path, tolerance: float = 80.0) -> list[dict]:
     manifest = []
     for job in jobs:
         source = out / job["role"] / (job["group"] + ".png")
         if not source.is_file():
             continue
-        image = matte_keyed(source, job["key_color"])
+        image = matte_keyed(source, job["key_color"], tolerance)
         target = matted / job["role"] / (job["group"] + "-00-doubao.png")
         target.parent.mkdir(parents=True, exist_ok=True)
         image.save(target)
@@ -299,12 +360,14 @@ def main():
     parser.add_argument("--sampler", default="euler_ancestral")
     parser.add_argument("--scheduler", default="normal")
     parser.add_argument("--clip-skip", type=int, default=2)
-    parser.add_argument("--seed", type=int, default=None, help="override every master seed")
+    parser.add_argument("--seed", type=int, default=None, help="fixed seed used for every job (same-role consistency)")
     parser.add_argument("--resume", action="store_true", help="skip jobs whose raw image exists")
     parser.add_argument("--dry-run", action="store_true", help="validate and print, do not call ComfyUI")
     parser.add_argument("--print-workflow", action="store_true", help="print one sample workflow JSON")
     parser.add_argument("--list-models", action="store_true")
     parser.add_argument("--matted-only", action="store_true", help="only re-run chroma matte on existing raws")
+    parser.add_argument("--key-tolerance", type=float, default=80.0,
+                        help="RGB distance from the estimated border key colour treated as background")
     parser.add_argument("--timeout", type=float, default=600.0)
     parser.add_argument("--poll", type=float, default=2.0)
     args = parser.parse_args()
@@ -320,11 +383,11 @@ def main():
     groups = [name.strip() for name in args.groups.split(",")] if args.groups else None
     jobs = build_jobs(cards, characters, groups)
     if args.seed is not None:
-        for index, job in enumerate(jobs):
-            job["seed"] = args.seed + index
+        for job in jobs:
+            job["seed"] = args.seed
 
     if args.matted_only:
-        manifest = run_matte(jobs, args.out, args.matted)
+        manifest = run_matte(jobs, args.out, args.matted, args.key_tolerance)
         (args.matted / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
         print("matted", len(manifest))
         return
@@ -367,14 +430,17 @@ def main():
                                   args.sampler, args.scheduler, args.clip_skip)
         print("[%d/%d] %s/%s seed %d" % (index + 1, len(pending), job["role"], job["group"], job["seed"]),
               flush=True)
+        started = time.time()
         try:
             generate_one(args.comfy_url, workflow, target, args.timeout, args.poll)
+            elapsed = round(time.time() - started, 1)
+            print("  done in %ss" % elapsed, flush=True)
             manifest.append({"role": job["role"], "group": job["group"], "seed": job["seed"],
-                             "file": str(target)})
+                             "file": str(target), "elapsed_s": elapsed})
         except Exception as error:
             print("  FAILED:", type(error).__name__, str(error)[:300], flush=True)
     print("generated", len(manifest))
-    matted_manifest = run_matte(pending, args.out, args.matted)
+    matted_manifest = run_matte(pending, args.out, args.matted, args.key_tolerance)
     args.matted.mkdir(parents=True, exist_ok=True)
     (args.matted / "manifest.json").write_text(json.dumps(matted_manifest, ensure_ascii=False, indent=1))
     print("matted", len(matted_manifest))

@@ -57,10 +57,15 @@ def main():
         missing = []
         for emotion, sprites in meta["groups"].items():
             art_name = aliases.get(emotion, emotion)
-            candidates = [art_dir / character / (art_name + "-00-doubao.png"),
-                          art_dir / character / (art_name + "-00-doubao_2k.png"),
-                          art_dir / character / (art_name + "_2k.png"),
-                          art_dir / character / (art_name + ".png")]
+            names = [art_name]
+            if emotion not in names:
+                names.append(emotion)
+            candidates = []
+            for name in names:
+                candidates.extend([art_dir / character / (name + "-00-doubao_2k.png"),
+                                   art_dir / character / (name + "_2k.png"),
+                                   art_dir / character / (name + "-00-doubao.png"),
+                                   art_dir / character / (name + ".png")])
             path = next((p for p in candidates if p.is_file()), None)
             if path is None:
                 missing.append(emotion)
