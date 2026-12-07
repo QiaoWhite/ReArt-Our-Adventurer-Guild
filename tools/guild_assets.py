@@ -277,3 +277,81 @@ def sprite_mesh_bounds(sprite):
     ys = [v[1] for v in verts]
     ppu = sprite.m_PixelsToUnits
     return (min(xs) * ppu, min(ys) * ppu, max(xs) * ppu, max(ys) * ppu)
+
+
+def page_metadata(tex):
+    """Serialisable size/format record for a Texture2D atlas page."""
+    return {
+        "width": tex.m_Width,
+        "height": tex.m_Height,
+        "format": int(tex.m_TextureFormat),
+        "mips": tex.m_MipCount,
+    }
+
+
+def sprite_metadata(entry):
+    """Serialisable record for one sprite of an atlas record."""
+    return {
+        "name": entry["name"],
+        "page": entry["page"],
+        "rect": list(entry["rect"]),
+        "pivot": [round(float(entry["pivot"][0]), 4), round(float(entry["pivot"][1]), 4)],
+        "ppu": entry["ppu"],
+        "bones": len(entry["bones"]),
+        "settings": int(entry.get("settings", 0)),
+    }
+
+
+def atlas_records(env, names=None):
+    """All SpriteAtlas objects as records, keeping duplicate object names.
+
+    atlas_info() collapses atlases that share m_Name (resources.assets ships two
+    different ClassesSpriteAtlas objects); this list form keeps the path_id so
+    callers can tell them apart.  Page textures are typed Texture2D objects and
+    sprites keep the Sprite object for optional mesh inspection.
+    """
+    records = []
+    for obj in env.objects:
+        if obj.type.name != "SpriteAtlas":
+            continue
+        atlas = obj.read()
+        name = atlas.m_Name
+        if names is not None and name not in names:
+            continue
+        render = dict(atlas.m_RenderDataMap)
+        record = {
+            "name": name,
+            "path_id": obj.path_id,
+            "object_reader": obj,
+            "atlas": atlas,
+            "render": render,
+            "pages": {},
+            "sprites": [],
+        }
+        for ptr in atlas.m_PackedSprites:
+            sprite = ptr.deref_parse_as_object()
+            if sprite is None:
+                continue
+            rd = render.get(sprite.m_RenderDataKey)
+            if rd is None:
+                continue
+            tex = rd.texture.deref_parse_as_object() if rd.texture else None
+            page = tex.m_Name if tex else None
+            if page and page not in record["pages"]:
+                record["pages"][page] = tex
+            rect = rd.textureRect
+            record["sprites"].append(
+                {
+                    "name": sprite.m_Name,
+                    "sprite": sprite,
+                    "page": page,
+                    "rect": (round(rect.x), round(rect.y), round(rect.width), round(rect.height)),
+                    "pivot": (sprite.m_Pivot.x, sprite.m_Pivot.y),
+                    "ppu": sprite.m_PixelsToUnits,
+                    "bones": list(sprite.m_Bones or []),
+                    "settings": int(rd.settingsRaw),
+                }
+            )
+        records.append(record)
+    return records
+
