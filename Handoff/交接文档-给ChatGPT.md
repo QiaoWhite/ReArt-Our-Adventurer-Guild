@@ -1,5 +1,7 @@
 # 交接文档（给下一位 ChatGPT 代理）
 
+> **最新状态（2026-12-08 01:20，DeepSeek 第三次续作）**：ChatGPT 的交接已被核实并继续推进——characters-06（六角色逐帧口型/透明修正）已构建并安装（10 段链，bundle=7b27ba9d…，qc_sheet 六角色 0 unchanged/0 blank）；**主菜单四人已整图替换生效**（menu-cast-v1，manifest 383→388 行，实机截图 Release/InGame-Menu-NewArt.png，方案见 主菜单人物分层.md 末尾）；正在用子代理并行推进：art-npc（下一批 NPC）、release-verify（发行验证）、style-audit（风格一致性审查）。最新 EXE 正在用 388 行 payload 重建（F:/dsh-tmp/rebuild-release.log）。
+
 > 当前执行入口为[美术批次交付手册](美术批次交付手册.md)。下文涉及旧批次的数字与命令保留作历史记录。
 
 
