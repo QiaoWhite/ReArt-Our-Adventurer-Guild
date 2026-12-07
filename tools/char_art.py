@@ -39,8 +39,14 @@ BLOCK_BYTES = {10: 8, 12: 16}
 # --------------------------------------------------------------------------
 # geometry / matte helpers
 # --------------------------------------------------------------------------
-def fit_art(art, size, fill=1.0, align="bottom"):
-    """Scale art into size (optionally shrink) and centre it on a transparent tile."""
+def fit_art(art, size, fill=1.0, align="bottom", mode="contain", max_overflow=0.03):
+    """Scale art into size and centre it on a transparent tile.
+
+    mode="height" fills the tile height so every dialogue frame of a character
+    shows at a consistent on-screen size (retail art fills its tile too).  A
+    small horizontal overflow is clipped by the paste; if the art is much wider
+    than the tile we fall back to a width-limited scale to avoid cutting hair.
+    """
     if art.mode != "RGBA":
         art = art.convert("RGBA")
     box = art.getchannel("A").getbbox()
@@ -48,7 +54,12 @@ def fit_art(art, size, fill=1.0, align="bottom"):
         raise ValueError("dialogue frame is fully transparent")
     art = art.crop(box)
     target = (max(1, round(size[0] * fill)), max(1, round(size[1] * fill)))
-    scale = min(target[0] / art.width, target[1] / art.height)
+    if mode == "height":
+        scale = target[1] / art.height
+        if art.width * scale > target[0] * (1 + max_overflow):
+            scale = target[0] * (1 + max_overflow) / art.width
+    else:
+        scale = min(target[0] / art.width, target[1] / art.height)
     art = art.resize(
         (max(1, round(art.width * scale)), max(1, round(art.height * scale))),
         Image.Resampling.LANCZOS,
@@ -203,7 +214,7 @@ def build_plan(index, artworks, share, page_loader, page_state):
         state = page_state[page_name]
         rect = sprite["rect"]
         tile = ga.sprite_rect_crop(state["image"], sprite)
-        fitted = fit_art(art, tile.size)
+        fitted = fit_art(art, tile.size, fill=0.95, mode="height")
         position = (rect[0], state["image"].height - rect[1] - rect[3])
         # Replace the whole tile (not just the opaque part of the fitted art):
         # a masked paste leaves the old artwork visible in letterbox areas.

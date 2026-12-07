@@ -84,6 +84,8 @@ def main():
     parser.add_argument("--prompt-file", default=None)
     parser.add_argument("--ref", default=None)
     parser.add_argument("--wait", type=int, default=180)
+    parser.add_argument("--show", action="store_true",
+                        help="show the browser window (forbidden during unattended runs; headless is the default)")
     args = parser.parse_args()
     prompt = args.prompt
     if prompt is None and args.prompt_file:
@@ -92,7 +94,7 @@ def main():
         raise SystemExit("prompt required")
     with sync_playwright() as p:
         context = p.chromium.launch_persistent_context(
-            user_data_dir=str(PROFILE), executable_path=str(CHROME), headless=False,
+            user_data_dir=str(PROFILE), executable_path=str(CHROME), headless=not args.show,
             viewport={"width": 1320, "height": 950},
             args=["--disable-blink-features=AutomationControlled", "--no-first-run"])
         page = context.pages[0] if context.pages else context.new_page()
