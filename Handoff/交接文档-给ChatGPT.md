@@ -1,6 +1,8 @@
 # 交接文档（给下一位 ChatGPT 代理）
 
-> **最新状态（2026-12-08 01:20，DeepSeek 第三次续作）**：ChatGPT 的交接已被核实并继续推进——characters-06（六角色逐帧口型/透明修正）已构建并安装（10 段链，bundle=7b27ba9d…，qc_sheet 六角色 0 unchanged/0 blank）；**主菜单四人已整图替换生效**（menu-cast-v1，manifest 383→388 行，实机截图 Release/InGame-Menu-NewArt.png，方案见 主菜单人物分层.md 末尾）；正在用子代理并行推进：art-npc（下一批 NPC）、release-verify（发行验证）、style-audit（风格一致性审查）。最新 EXE 正在用 388 行 payload 重建（F:/dsh-tmp/rebuild-release.log）。
+> **最新状态（2026-12-08 02:05，DeepSeek 第三次续作）**：characters-07（立绘裁切归一 + Misasa 去水印）已构建并安装（11 段链，bundle=97235debad7d8205…，manifest 388 行）；主菜单/加载背景整图替换已实机截图确认；用户新指令：**二次元画风强制（规范 §8）**、**禁止任何窗口抢焦点/置顶**、**派子代理调研与安装 DSH 插件**。已派 5 个子代理：face-layers（完成，自定义角色层方案）、research-unity（完成）、research-anime-art（完成）、research-game-mod（进行中）、dsh-plugins（进行中）；art-npc 因豆包 headless 无法复用登录态，改用本地 Animagine XL 3.1（SDXL fp16，可在 6GB 显存上加载）生成二次元锚点，测试中。release-verify 等待最终 payload 冻结后做发行验证。
+>
+> **旧状态（2026-12-08 01:20）**：ChatGPT 的交接已被核实并继续推进——characters-06（六角色逐帧口型/透明修正）已构建并安装（10 段链，bundle=7b27ba9d…，qc_sheet 六角色 0 unchanged/0 blank）；**主菜单四人已整图替换生效**（menu-cast-v1，manifest 383→388 行，实机截图 Release/InGame-Menu-NewArt.png，方案见 主菜单人物分层.md 末尾）；正在用子代理并行推进：art-npc（下一批 NPC）、release-verify（发行验证）、style-audit（风格一致性审查）。最新 EXE 正在用 388 行 payload 重建（F:/dsh-tmp/rebuild-release.log）。
 
 > 当前执行入口为[美术批次交付手册](美术批次交付手册.md)。下文涉及旧批次的数字与命令保留作历史记录。
 
