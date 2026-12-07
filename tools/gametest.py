@@ -241,6 +241,16 @@ KEYEVENTF_KEYUP = 0x0002
 KEYEVENTF_SCANCODE = 0x0008
 WM_CLOSE = 0x0010
 WM_NULL = 0x0000
+WM_MOUSEMOVE = 0x0200
+WM_LBUTTONDOWN = 0x0201
+WM_LBUTTONUP = 0x0202
+WM_RBUTTONDOWN = 0x0204
+WM_RBUTTONUP = 0x0205
+WM_KEYDOWN = 0x0100
+WM_KEYUP = 0x0101
+WM_CHAR = 0x0102
+MK_LBUTTON = 0x0001
+MK_RBUTTON = 0x0002
 SMTO_ABORTIFHUNG = 0x0002
 PROCESS_TERMINATE = 0x0001
 PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
@@ -339,6 +349,24 @@ def game_pids_by_name(exe_name=EXE_NAME):
             parts = [p.strip('"') for p in line.split('","')]
             if len(parts) >= 2 and parts[0].strip('"').lower() == exe_name.lower():
                 pids.append(int(parts[1].strip('"')))
+        return pids
+    except Exception:
+        return []
+
+
+def pids_by_name_prefix(prefix):
+    """列出进程名以 prefix 开头的 pid (用户可能把 steam.exe 改名 steam1.exe 躲避注入工具)."""
+    try:
+        out = subprocess.run(["tasklist", "/FO", "CSV", "/NH"], capture_output=True,
+                             text=True, timeout=20, encoding="gbk", errors="ignore")
+        pids = []
+        for line in out.stdout.splitlines():
+            parts = [p.strip('"') for p in line.split('","')]
+            if len(parts) >= 2 and parts[0].strip('"').lower().startswith(prefix.lower()):
+                try:
+                    pids.append(int(parts[1].strip('"')))
+                except ValueError:
+                    pass
         return pids
     except Exception:
         return []
@@ -475,7 +503,7 @@ def _is_black(img, thresh=1.0):
     return st.mean[0] < thresh and st.stddev[0] < thresh
 
 
-def capture(name=None, out=None, method="auto", window=True, focus=True):
+def capture(name=None, out=None, method="auto", window=True, focus=False):
     """截图. window=True 截 DWM 可见边框(含标题栏), False 只截客户区.
     focus=False 时不碰窗口焦点(用户可能正在前台用别的程序)."""
     wins = find_game_windows()
@@ -560,7 +588,9 @@ def move(x, y, window=True, prefer_pid=None):
     return sx, sy
 
 
-def click(x, y, window=True, button="left", double=False, prefer_pid=None):
+def click(x, y, window=True, button="left", double=False, prefer_pid=None, post=True):
+    if post:
+        return post_click(x, y, window=window, button=button, double=double)
     w = require_window(prefer_pid)
     ensure_foreground(w["hwnd"])
     sx, sy = screen_pos_of_coord(x, y, window, prefer_pid)
@@ -578,7 +608,9 @@ def click(x, y, window=True, button="left", double=False, prefer_pid=None):
     return sx, sy
 
 
-def key(name, repeat=1, hold=0.06, scancode=False, prefer_pid=None):
+def key(name, repeat=1, hold=0.06, scancode=False, prefer_pid=None, post=True):
+    if post:
+        return post_key(name, repeat=repeat, hold=hold)
     w = require_window(prefer_pid)
     ensure_foreground(w["hwnd"])
     vk = VK.get(name.upper())
@@ -593,6 +625,62 @@ def key(name, repeat=1, hold=0.06, scancode=False, prefer_pid=None):
         _send_inputs([_key_input(vk, True, scancode)])
         time.sleep(hold + 0.03)
     log("key", name, "x", repeat)
+
+
+def client_xy_of_coord(x, y, window=True):
+    w = require_window()
+    rects = get_rects(w["hwnd"])
+    if window:
+        fl, ft, fr, fb = rects["frame"]
+        sx, sy = fl + x, ft + y
+    else:
+        cx, cy = rects["client_origin"]
+        sx, sy = cx + x, cy + y
+    ox, oy = rects["client_origin"]
+    return int(sx - ox), int(sy - oy)
+
+
+def post_click(x, y, window=True, button="left", double=False, delay=0.06):
+    """后台点击: PostMessage 到游戏窗口, 不抢前台焦点也不移动用户鼠标 (默认交互方式)."""
+    w = require_window()
+    hwnd = w["hwnd"]
+    cx, cy = client_xy_of_coord(x, y, window)
+    lp = (cy << 16) | (cx & 0xFFFF)
+    down = WM_LBUTTONDOWN if button == "left" else WM_RBUTTONDOWN
+    up = WM_LBUTTONUP if button == "left" else WM_RBUTTONUP
+    btn = MK_LBUTTON if button == "left" else MK_RBUTTON
+    user32.PostMessageW(hwnd, WM_MOUSEMOVE, 0, lp)
+    time.sleep(delay)
+    user32.PostMessageW(hwnd, down, btn, lp)
+    time.sleep(delay)
+    user32.PostMessageW(hwnd, up, 0, lp)
+    if double:
+        time.sleep(0.1)
+        user32.PostMessageW(hwnd, down, btn, lp)
+        time.sleep(delay)
+        user32.PostMessageW(hwnd, up, 0, lp)
+    log("postclick", "window" if window else "client", (x, y), "-> client", (cx, cy))
+    return cx, cy
+
+
+def post_key(name, repeat=1, hold=0.06):
+    """后台按键: PostMessage WM_KEYDOWN/WM_KEYUP, 不依赖前台焦点."""
+    w = require_window()
+    hwnd = w["hwnd"]
+    vk = VK.get(name.upper())
+    if vk is None and len(name) == 1:
+        vk = VK.get(name.upper())
+    if vk is None:
+        raise SystemExit("未知按键: %r" % name)
+    scan = user32.MapVirtualKeyW(vk, 0) & 0xFF
+    lp_down = (scan << 16) | 1
+    lp_up = 0xC0000000 | (scan << 16) | 1
+    for _ in range(repeat):
+        user32.PostMessageW(hwnd, WM_KEYDOWN, vk, lp_down)
+        time.sleep(hold)
+        user32.PostMessageW(hwnd, WM_KEYUP, vk, lp_up)
+        time.sleep(hold + 0.03)
+    log("postkey", name, "x", repeat)
 
 
 def key_combo(names, hold=0.05):
@@ -623,6 +711,14 @@ def launch(via="direct", wait=90, settle=8, args=None, exe=None, cwd=None):
         uargs = args or []
         if via == "steam":
             steam = STEAM_APPDIR / "steam.exe"
+            if not steam.exists():
+                import glob as _glob
+                cands = sorted(_glob.glob(str(STEAM_APPDIR / "steam*.exe")))
+                cands = [c for c in cands if "webhelper" not in c.lower()]
+                if not cands:
+                    raise SystemExit("找不到 steam.exe（用户可能改名/移动了 Steam 客户端）: %s" % STEAM_APPDIR)
+                steam = Path(cands[0])
+                log("steam.exe 不存在, 改用:", steam)
             cmd = [str(steam), "-applaunch", APPID] + uargs
             pid = None
         else:
@@ -823,8 +919,9 @@ def prepare_run_copy(dest=None):
 def steam_status():
     """读 Steam 连接日志, 判断客户端当前登录状态 (用于判断游戏能否启动)."""
     logp = STEAM_APPDIR / "logs/connection_log.txt"
+    running = bool(pids_by_name_prefix("steam")) or bool(game_pids_by_name("steam.exe"))
     if not logp.exists():
-        return {"running": bool(game_pids_by_name("steam.exe")), "logged_in": None, "last": []}
+        return {"running": running, "logged_in": None, "last": []}
     lines = logp.read_text(encoding="utf-8", errors="ignore").splitlines()[-4000:]
     last_logon = last_off = None
     for line in lines:
@@ -833,7 +930,10 @@ def steam_status():
         elif "[Logged Off" in line:
             last_off = line
     logged_in = bool(last_logon) and (not last_off or lines.index(last_logon) > lines.index(last_off))
-    return {"running": bool(game_pids_by_name("steam.exe")), "logged_in": logged_in,
+    names = sorted({p for p in (subprocess.run(["tasklist", "/FO", "CSV", "/NH"], capture_output=True,
+                                             text=True, timeout=20, encoding="gbk", errors="ignore").stdout.splitlines())})
+    return {"running": running, "logged_in": logged_in,
+            "steam_processes": [p.split('","')[0].strip('"') for p in names if '","' in p and p.split('","')[0].strip('"').lower().startswith('steam')][:12],
             "last_logon": last_logon, "last_off": last_off}
 
 
@@ -848,10 +948,11 @@ def run_steps(steps, shots_out=None):
             name = st.get("name") or ("step%02d" % (i + 1))
             out = st.get("out")
             capture(name=name, out=out, method=st.get("method", "auto"),
-                    window=st.get("window", True), focus=st.get("focus", True))
+                    window=st.get("window", True), focus=st.get("focus", False))
         elif op == "click":
             click(st["x"], st["y"], window=st.get("window", False),
-                  button=st.get("button", "left"), double=st.get("double", False))
+                  button=st.get("button", "left"), double=st.get("double", False),
+                  post=st.get("post", True))
         elif op == "key":
             key(st["name"], repeat=st.get("repeat", 1), hold=st.get("hold", 0.06))
         elif op == "move":
@@ -896,7 +997,8 @@ def main(argv=None):
     p.add_argument("--out", default=None, help="输出 png (相对游戏根目录或绝对路径)")
     p.add_argument("--method", choices=["auto", "printwindow", "bitblt"], default="auto")
     p.add_argument("--client", action="store_true", help="只截客户区(1280x720)")
-    p.add_argument("--nofocus", action="store_true", help="不把窗口置前(避免抢用户焦点)")
+    p.add_argument("--focus", action="store_true", help="截图前把窗口置前(默认不置前, 避免抢用户焦点)")
+    p.add_argument("--nofocus", action="store_true", help="(默认行为, 兼容旧命令)")
 
     p = sub.add_parser("click", help="鼠标点击")
     p.add_argument("x", type=int)
@@ -905,6 +1007,7 @@ def main(argv=None):
     p.add_argument("--client", action="store_true", help="(默认)客户区坐标")
     p.add_argument("--button", default="left", choices=["left", "right"])
     p.add_argument("--double", action="store_true")
+    p.add_argument("--sendinput", action="store_true", help="用 SendInput(需前台焦点, 会抢焦点); 默认 PostMessage 后台点击")
 
     p = sub.add_parser("move", help="移动鼠标")
     p.add_argument("x", type=int)
@@ -917,6 +1020,7 @@ def main(argv=None):
     p.add_argument("--repeat", type=int, default=1)
     p.add_argument("--hold", type=float, default=0.06)
     p.add_argument("--scancode", action="store_true")
+    p.add_argument("--sendinput", action="store_true", help="用 SendInput(需前台焦点, 会抢焦点); 默认 PostMessage 后台按键")
 
     p = sub.add_parser("wait", help="等待")
     p.add_argument("seconds", type=float)
@@ -972,13 +1076,14 @@ def main(argv=None):
         return 0
     if args.cmd == "shot":
         capture(name=args.name, out=args.out, method=args.method, window=not args.client,
-                focus=not args.nofocus)
+                focus=bool(args.focus))
         return 0
     if args.cmd == "click":
         win = not args.client
         if args.window:
             win = True
-        click(args.x, args.y, window=win, button=args.button, double=args.double)
+        click(args.x, args.y, window=win, button=args.button, double=args.double,
+              post=not args.sendinput)
         return 0
     if args.cmd == "move":
         win = not args.client
@@ -987,7 +1092,8 @@ def main(argv=None):
         move(args.x, args.y, window=win)
         return 0
     if args.cmd == "key":
-        key(args.name, repeat=args.repeat, hold=args.hold, scancode=args.scancode)
+        key(args.name, repeat=args.repeat, hold=args.hold, scancode=args.scancode,
+            post=not args.sendinput)
         return 0
     if args.cmd == "wait":
         time.sleep(args.seconds)
