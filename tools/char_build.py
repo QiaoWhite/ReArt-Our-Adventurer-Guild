@@ -77,10 +77,11 @@ def assemble(character, gen_dir, choice=None):
     spec = json.loads(SPEC.read_text())
     data = spec["characters"][character]
     emotions = data["emotions"]
-    atlas = data["atlas"]
     meta_path = Path("F:/dsh-tmp/guildwork/assets/characters") / character / "character.json"
+    atlas = data.get("atlas")
     if meta_path.is_file():
         meta = json.loads(meta_path.read_text())
+        atlas = atlas or meta.get("atlas")
         groups = {}
         for group_name, sprites in meta["groups"].items():
             base = re.sub(r"\d+$", "", group_name) or group_name
@@ -107,7 +108,7 @@ def assemble(character, gen_dir, choice=None):
             artworks[frame] = image
         report.setdefault(emotion, []).extend(frames)
     return {"atlas": atlas, "artworks": artworks, "share": share, "groups": report,
-            "framing": data["framing"]}
+            "framing": data.get("framing", "full body, standing")}
 
 
 def top_level_containers(atlas):

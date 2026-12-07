@@ -1,0 +1,138 @@
+# 交接文档（给下一位 ChatGPT 代理）
+
+> 交接时间：2026-12-07 深夜。上一版交接为 `全类型美术替换操作手册.md` + `完成路径.md`（ChatGPT 6.2 Astra）。
+> 本文记录本会话（DeepSeek Harness 代理 "lead"）全部工作、验证证据、踩过的坑与下一步。**先读本文，再读 `AI美术风格规范.md` 第 7 节（T2I 生产流程）。**
+
+---
+
+## 0. 一句话现状
+
+游戏本体已安装到 **8 段 UnityFS 链**（characters-04）；Fiola / Selene / Witch / Shen / Yu / Misasa 六个角色立绘已用**豆包文生图 3 姿态设定图**替换为高质量日系插画；**发现并已修复一个图集页粘贴 bug**，正在用 characters-05 重建这六个角色（修复后需重装一次）。主菜单四个人物**尚未提升**（原因见 §5）。
+
+---
+
+## 1. 本会话完成的工作（按时间顺序）
+
+### 1.1 仓库与基础设施
+- `GuildRepaint` 已 `git init` 并持续提交（工作树干净，未 push）。历史 commit 见 `git log --oneline`。
+- 三个子代理产出的基础设施（均可复用）：
+  - **资产测绘**（commit 3333673）：干净副本 217 个图集实例 → 151 目录、4075 精灵、259 页；30 个 NPC 角色图集全部导出到 `F:/dsh-tmp/guildwork/assets/characters/<角色>/`（含 character.json 表情组/尺寸）；图集外独立精灵 7564 个；台账 `Handoff/美术覆盖台账.md`；联系表 `Release/Atlas-*.jpg`。
+  - **构建流水线**（commit 62a9c14/92d93f1/ade4b1b）：`tools/stages.json` 为增量链唯一事实来源；`tools/build_lib.py`（顶层纹理 + bundle 阶段构建，自验证）、`build_stage.py`、`stage_apply.py`；`test_distribution.py` 全链路回归；发行 EXE 重建（126,102,733 字节，sha256 `46098d39…` —— 但那是 7 段链时的；characters-05 后需再重建）。
+  - **实机测试**（commit 59215f9/9ffbadf/34efb57）：`tools/gametest.py`（ctypes 启动/等待主菜单/后台 PrintWindow 截图/SendInput 前台输入/存档备份）；已拿到主菜单、公会 Hub、加载画面 3 张实机截图（`Release/InGame-*.png`）。**重要环境坑**：DSH 沙箱会给工作区文件打 Low 完整性标签，直接启动 exe 会变成 Low IL 导致 Steam overlay 崩溃；解法是从 `F:/dsh-tmp/gametest/game-run`（exe 副本 + 数据目录 junction）启动。Steam 登录态目前正常（用户已登录；`gametest.py steam-status` 可查）。
+
+### 1.2 豆包网页版图生图/文生图流水线（本会话新增，核心）
+- `tools/doubao_login.py`：打开豆包登录窗口（用户已登录，配置持久化在 `F:/dsh-tmp/doubao-profile`，可复用免登录）。
+- `tools/doubao_t2i.py`：**文生图**主力脚本。`--name --prompt-file [--ref 参考图] --wait`；自动新对话 → 输入提示词 → 等待 → 下载 `F:/dsh-tmp/doubao/t2i/<name>.png`。
+- `tools/doubao_npc_batch.py` / `_batch2.py`：图生图批量（**已被证明效果差，弃用**，见坑 1）。
+- `tools/prep_ai_art.py` / `prep_chroma_art.py`：去水印 + 白底/品红底抠图。
+- `tools/split_sheet.py`：**3 姿态设定图切列** → 去水印 → 白底抠图 → `F:/dsh-tmp/doubao/cells/<name>-cellN.png`。
+- `tools/_assign_sheets.py`：cell → 表情组的映射样例（按角色改 map 即可复用）。
+- `tools/char_art.py`：图集页绘制 + sprite 网格矩形化 + **mip 块级拼接**（只改命中块）+ 可逆 UnityFS 阶段 + 顶层 manifest/legacy 行。**本会话修复了其 letterbox bug**（见坑 2）。
+- `tools/char_build.py`：多角色一批装配：`--characters "A,B,C" --game <副本> --gen <生成目录> --batch characters-0N` → 写顶层补丁 + 追加一段 bundle 阶段 + 更新 build 副本。
+- `tools/qc_sheet.py --after <角色>`：从 clean/build 两个 bundle 读回图集 tile 生成前后对照。
+
+### 1.3 已实装的美术（角色）
+生产方法（完整版见 `Handoff/AI美术风格规范.md` §7）：
+1. 用豆包**文生图**生成"横向并排三个全身立绘"的表情设定图（请求尺寸 **1536x1024**；实测输出 2496x1664）；
+2. 表情超过 3 个时，再生成第二/三张，并把第一张作为 `--ref`（用我们自己生成的高质量图做参考，**不要用原版旧立绘做参考**）；
+3. `split_sheet.py` 切列 → 去水印 → 抠图；
+4. `_assign_sheets.py` 映射到表情文件 `generated/<角色>/<Emotion>-00-doubao.png`；
+5. `char_build.py` 装配成一段阶段 → `setup.py` 安装到游戏副本/本体 → 回读。
+
+| 批次 | 角色 | 表情数 | 状态 |
+|---|---|---|---|
+| characters-03 | Fiola | 9 组（37 sprite） | 已装但存在 letterbox bug 残留，**characters-05 修复重建中** |
+| characters-04 | Selene / Witch / Shen / Yu / Misasa | 28 sprite | 同上 |
+| characters-05 | 上述 6 角色 | 全部 | **构建完成后需安装**（修复 letterbox） |
+
+设计参考（已定稿的角色设定，后续同角色请沿用）：
+- **Fiola**：金棕色长直发 + 侧分刘海 + 两缕细麻花辫、细圆框眼镜、白泡泡袖衬衫 + 黑领结 + 橙红宝石胸针、深棕皮带、深灰长裙、黑连裤袜、深棕皮鞋。
+- **Selene**：粉色长直发 + 双麻花辫、白色狐狸耳连帽斗篷、深灰长袍 + 金色纹饰。
+- **Witch**：极长黑发遮面、苍白肤色红唇、带角白色骨质面具、深紫长袍 + 毛领 + 金色腰饰。
+- **Shen**：黑长发高马尾、白羽织 + 黑滚边 + 金饰、白色狐面（红纹）、绿宝石耳坠、蓝腰带、刀。
+- **Yu**：黑长发高马尾、白羽织 + 黑滚边、蓝腰带、抱蓝布包裹。
+- **Misasa**：古铜肤色、紫高马尾、绿色部落短装 + 毛边、皮护腕。
+
+---
+
+## 2. 关键验证证据（可直接复查）
+
+- 生产链验证（build-pipeline 代理）：`test_distribution.py` PASS（349 manifest ranges / 6 stages / 150 bundle objects / 8 file hashes）、`verify_bundle.py --chain` PASS。
+- 真实游戏安装验证（本会话）：7 段链时 bundle=`ac303f08c5af1cf7…`；8 段链时 bundle=`d1a6b251256a87d5…`；顶层 manifest 383 行全部命中 new 哈希（逐区域 SHA-256）。
+- 实机启动：安装后 32s 进主菜单，`Release/InGame-Menu-FiolaMod.png`。
+- 回读对照：`Release/NPC-Fiola-Readback.jpg`、`NPC-Selene-Readback.jpg` 等（注意：那两张暴露了 letterbox bug，characters-05 后应重新生成并替换）。
+
+---
+
+## 3. 环境与路径（重要）
+
+| 项 | 位置 |
+|---|---|
+| 干净原版副本 | `F:/dsh-tmp/guild-clean`（bundle SHA `d0c08dd80855e365…`，已验证） |
+| 构建副本（链尾状态） | `F:/dsh-tmp/build-game`（characters-05 后为最新） |
+| 豆包浏览器配置（登录态持久化） | `F:/dsh-tmp/doubao-profile` |
+| 豆包生成产物 | `F:/dsh-tmp/doubao/t2i`（设定图）、`cells`（切好的表情图）、`npc`（旧 i2i 产物，弃用） |
+| 生成好的角色表情图 | `F:/dsh-tmp/guildwork/generated/<角色>/<Emotion>-00-doubao.png` |
+| 资产测绘产物 | `F:/dsh-tmp/guildwork/assets/`（clean/characters/standalone，151+30 目录） |
+| 本地 SD 备用环境 | 模型 `F:/dsh-tmp/models/counterfeit-v2.5`、`animagine-xl-3.1`；已装 torch 2.5.1+cu121 / diffusers 0.35.2 / transformers 4.49.0（**GTX 1660S 上必须 fp32，fp16 会出黑图；fp32 约 1.4s/step**）。 |
+| 安装器 | `GuildRepaint/Release/GuildRepaint-Setup.exe`（characters-05 后需重建）；也可直接用 `python tools/setup.py --game <游戏根目录>` |
+| 实机测试 | `python tools/gametest.py`（launch/shot/kill/prepare-run-copy/steam-status） |
+
+---
+
+## 4. 踩过的坑（务必避开）
+
+1. **图生图（i2i）会把原版丑画风带进来** —— 用户明确指出。角色美术一律用**文生图**；参考图只能用我们自己生成的高质量图（作风格/角色一致性参考），不能用原版立绘。
+2. **图集页粘贴 letterbox bug（已修复，本会话最重要发现）**：`page.paste(fitted, pos, fitted)` 带 mask 粘贴时，透明 letterbox 区域不会覆盖旧像素 → 新立绘比 tile 窄时，旧画会在两侧/上下残留，出现"新旧两张画叠在一起"。修复：先 `paste(全透明画布, pos)` 清空整块，再粘贴新图（`tools/char_art.py` build_plan 中已改）。
+3. **豆包请求尺寸不要超过约 1536x1024**：3072x1024 等大尺寸会长时间无产出（不要误判为额度耗尽）。1536x1024 请求实测约 25 秒出图（输出 2496x1664）。
+4. 豆包 3 姿态设定图偶尔会在右下角带"豆包AI生成"水印：`split_sheet.py` 已做去水印（只擦右下角 12%×6% 区域，避免误擦角色）。
+5. 豆包逐张独立 T2I 会角色漂移：用"一张设定图 3 个姿态"+"第一张作 --ref 生成第二/三张"来控制一致性。
+6. 游戏本体当前安装状态与 `tools/stages.json` 必须匹配；安装/还原统一走 `python tools/setup.py --game <根目录>`，**禁止在已打补丁的游戏目录上直接跑旧的一次性脚本（scene_art 等）**。
+7. DSH 沙箱 Low IL / Steam overlay 崩溃、后台消息注入无效（Unity 新输入系统）等细节见 `Handoff/实机测试流程.md`。
+
+---
+
+## 4.5 characters-05 已安装（收尾状态）
+
+- 修复 letterbox bug 后，用 characters-05 重建 6 个角色（Fiola/Selene/Witch/Shen/Yu/Misasa，65 个 sprite、9 张图集页），已安装到游戏本体：**9 段链**，bundle = `2b67bd51682716b8b1e68fe096d6b0de507029fcd610b703a42ae91287b973e2`，顶层 manifest 383 行全部命中新哈希。
+- 回读对照 `Release/NPC-Fiola-Readback.jpg` 已更新：after 列只剩新画，无旧画残留（letterbox 修复生效）。
+- **遗留美术问题（未修）**：T2I 切出的角色图宽高比（约 0.41–0.44）比对话 tile（Fiola 0.314 / Selene 0.455）宽，`fit_art` contain 后角色在 tile 内只占约 76% 高度 → 游戏里立绘会比原版略小。修复方向（任选）：
+  1. 用"单个角色、竖版 1024x2048、全身占满画布"的 T2I 逐表情生成（每角色 9 次生成，最直接）；
+  2. 或改 `fit_art` 为 cover 模式并按角色手动调裁剪（会裁掉两侧头发，慎用）；
+  3. 或在 `char_build` 里按 tile 宽高比给 art 加左右透明边后**纵向拉伸到 tile 高度**（轻微形变，24% 以内可接受）。
+- 已知未做的验收：实机对话截图（需用户授权前台时间窗）；characters-05 后 EXE 尚未重建（发行前必须重建并跑 test_distribution / verify_bundle --chain）。
+
+## 5. 尚未完成（按优先级）
+
+1. **characters-05 安装与回读验收**（接手第一件事）：
+   ```powershell
+   cd GuildRepaint/tools
+   python setup.py --game "F:/Program Files/Steam/steamapps/common/Our Adventurer Guild"
+   python qc_sheet.py --after Fiola
+   python qc_sheet.py --after Selene
+   ```
+   然后确认 `Release/NPC-*-Readback.jpg` 里 after 一列只剩新画（没有旧画残留），再让 build-pipeline/自己重建发行 EXE 并跑 `test_distribution.py`、`verify_bundle.py --chain`。
+2. **主菜单四个人物（用户最在意）**：`MainMenuCharacter1V3..4V3` 是"多块 Layer 精灵 + 运行时 prefab 变换"拼装（帽子/披风/头发是分离动画片），不能整图替换。需要：
+   - 找到主菜单 prefab（可能在 Addressables 场景 bundle 或场景 assets），读出每个 SpriteRenderer 的 Transform localPosition/缩放与父级，重建四人合成图；
+   - 用 T2I 生成新的四人主视觉（或每人单独生成），按 prefab 位置/尺寸把新图切片回写各 Layer 纹理；
+   - 或更简单可靠：生成整张 2048x1152 新主视觉，替换全屏背景纹理 `MainMenuV3`（DXT1），并把 `MainMenuV3Grass`、`MainMenuCharacter1-4V3` 全部替换为**全透明**纹理（运行时旧角色片不可见），左侧加暗色渐变保证菜单文字可读；按钮/logo 仍由游戏绘制。**这条路线不用解 prefab，强烈建议先试**（`MainMenuV3` 的 sprite rect 为 (0,0,2048,1152) 全屏，实测截图确认背景全屏铺满）。
+   - 相关纹理导出脚本参考：`tools/_export_menu.py`（本会话临时脚本，若已删可从 git 历史或按名字重写）。
+3. **剩余 24 个 NPC 角色**：`F:/dsh-tmp/guildwork/assets/characters/` 已有全部角色数据；按 `美术覆盖台账.md` P0-1 顺序继续（建议：Barret、Merchant、Emily、Nora、Falken、Astrid、Cecilia、Eden…），每角色 1-3 张 T2I 设定图 → split → assign → `char_build --batch characters-06+`。
+4. **场景/背景与事件 CG**（P1）：酒馆（已有上一版 Alissa 版本可作参考）、铁匠铺、教堂、公会大厅、广场、森林/洞穴/遗迹战斗图、事件 CG 180 张（standalone 已导出）；用品红底/白底 T2I，保持统一画风。
+5. **UI 家族（P2）**：上一版已做部分按钮/图标，可继续按家族一次交付全部状态。
+6. **实机对话验收**：角色面板/酒馆 Alissa 对话/战斗三类截图需要用户授权前台时间窗（用户明确禁止抢焦点）；`gametest.py` 已具备能力。
+7. 发行：characters-05 之后需重建 EXE、跑 `test_distribution`/`verify_bundle --chain`、更新 `stages.json` 说明与 release 记录。
+
+---
+
+## 6. 下一次会话建议开场动作
+
+```powershell
+cd "F:/Program Files/Steam/steamapps/common/Our Adventurer Guild/GuildRepaint"
+git log --oneline | head -15           # 看本会话提交
+git status --short                     # 应干净
+cat Handoff/本次会话进展.md             # 本会话时间线
+cat Handoff/AI美术风格规范.md           # T2I 规范（§7）
+python tools/gametest.py steam-status  # Steam 登录态
+python tools/setup.py --game "F:/Program Files/Steam/steamapps/common/Our Adventurer Guild"  # 装到最新链
+```

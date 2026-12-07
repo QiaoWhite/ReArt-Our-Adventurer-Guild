@@ -179,7 +179,11 @@ def build_plan(index, artworks, share, page_loader, page_state):
         rect = sprite["rect"]
         tile = ga.sprite_rect_crop(state["image"], sprite)
         fitted = fit_art(art, tile.size)
-        state["image"].paste(fitted, (rect[0], state["image"].height - rect[1] - rect[3]), fitted)
+        position = (rect[0], state["image"].height - rect[1] - rect[3])
+        # Replace the whole tile (not just the opaque part of the fitted art):
+        # a masked paste leaves the old artwork visible in letterbox areas.
+        state["image"].paste(Image.new("RGBA", (rect[2], rect[3]), (0, 0, 0, 0)), position)
+        state["image"].paste(fitted, position)
         state.setdefault("rects", []).append(rect)
         painted[name] = (state, info, rect)
         patch = mesh_patch(sprite["sprite"])
