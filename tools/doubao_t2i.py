@@ -38,8 +38,14 @@ def generate(page, name, prompt, wait_seconds=180, ref=None):
         if inputs:
             inputs[0].set_input_files(str(ref))
             time.sleep(3.5)
-    editors = page.query_selector_all('[contenteditable="true"]')
+    editors = []
+    for _attempt in range(20):
+        editors = page.query_selector_all('[contenteditable="true"]')
+        if editors:
+            break
+        time.sleep(2)
     if not editors:
+        page.screenshot(path=str(ROOT / (name + "-noeditor.png")))
         raise RuntimeError("no chat editor")
     editor = editors[0]
     editor.click()
