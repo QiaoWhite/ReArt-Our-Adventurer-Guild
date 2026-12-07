@@ -137,7 +137,7 @@ def main():
     pipe = StableDiffusionPipeline.from_single_file(
         MODEL_DIR + "/Counterfeit-V2.5_fp16.safetensors",
         config=MODEL_DIR,
-        torch_dtype=torch.float16,
+        torch_dtype=torch.float32,  # GTX 16 series fp16 convs are broken here; fp32 is also faster
         safety_checker=None,
         requires_safety_checker=False,
     )
@@ -150,6 +150,10 @@ def main():
     torch.cuda.synchronize()
     log("cuda in", round(time.time() - t, 1))
     pipe.set_progress_bar_config(disable=True)
+    try:
+        pipe.enable_vae_slicing()
+    except Exception:
+        pass
     # guard the CLIP 77-token limit
     for job in pending:
         ids = pipe.tokenizer(job["prompt"]).input_ids

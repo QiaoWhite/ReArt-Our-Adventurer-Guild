@@ -57,7 +57,7 @@ def register(register_path, stage_file, stage, payload):
     if stage_file in names:
         raise SystemExit("阶段 %s 已在 %s 中登记" % (stage_file, register_path))
     if names:
-        chain = load_chain(payload)
+        chain = load_chain(payload, register_path)
         previous_name, previous = chain[-1]
         if stage["old"] != previous["new"]:
             raise SystemExit("新阶段 old=%s 与链尾 %s.new=%s 不连续" % (

@@ -1,11 +1,13 @@
 {
-  "version": 1,
-  "file": "StreamingAssets/aa/StandaloneWindows64/defaultlocalgroup_assets_all_6f0febe18f12f003f31c475d8d33d372.bundle",
-  "note": "Ordered UnityFS stage chain. Each entry is a stage JSON filename inside tools/payload. Append-only: a new stage must have old == previous new; the first stage old is the original whole-bundle hash. Read by setup.py, stage_apply.py, test_distribution.py, verify_bundle.py and build_stage.py --register.",
-  "stages": [
-    "bundle.json",
-    "bundle-combat.json",
-    "bundle-wolf.json",
-    "bundle-wolf-rig.json"
-  ]
+ "version": 1,
+ "file": "StreamingAssets/aa/StandaloneWindows64/defaultlocalgroup_assets_all_6f0febe18f12f003f31c475d8d33d372.bundle",
+ "note": "Ordered UnityFS stage chain. Each entry is a stage JSON filename inside tools/payload. Append-only: a new stage must have old == previous new; the first stage old is the original whole-bundle hash. Read by setup.py, stage_apply.py, test_distribution.py, verify_bundle.py and build_stage.py --register.",
+ "stages": [
+  "bundle.json",
+  "bundle-combat.json",
+  "bundle-wolf.json",
+  "bundle-wolf-rig.json",
+  "bundle-characters-01.json",
+  "bundle-characters-02.json"
+ ]
 }

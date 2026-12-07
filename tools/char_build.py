@@ -21,6 +21,8 @@ import shutil
 import zlib
 from pathlib import Path
 
+from PIL import Image
+
 import char_art
 import guild_assets as ga
 
@@ -100,11 +102,9 @@ def assemble(character, gen_dir, choice=None):
     report = {}
     for base, frames in groups.items():
         emotion = base if base in emotions else ("Normal" if "Normal" in emotions else next(iter(emotions)))
-        image = pick_image(gen_dir, emotion, choice)
-        primary = frames[0]
-        artworks[primary] = image
-        for index, frame in enumerate(frames[1:]):
-            share[frame] = (primary, INSETS[min(index, len(INSETS) - 1)])
+        image = Image.open(pick_image(gen_dir, emotion, choice)).convert("RGBA")
+        for frame in frames:
+            artworks[frame] = image
         report.setdefault(emotion, []).extend(frames)
     return {"atlas": atlas, "artworks": artworks, "share": share, "groups": report,
             "framing": data["framing"]}
@@ -119,63 +119,101 @@ def top_level_containers(atlas):
     return files
 
 
-def build(character, game, gen_dir, batch, choice=None, do_top=True, do_bundle=True):
+def build(characters, game, gen_root, batch, choice=None, do_top=True, do_bundle=True):
+    """Assemble one installable batch from one or more characters.
+
+    characters may be a single name or a list; all characters share one UnityFS
+    stage so the chain stays short and the 710 MB rebuild happens once.
+    """
+    if isinstance(characters, str):
+        characters = [characters]
     game = Path(game)
     data = game / "Our Adventuring Guild_Data"
-    plan = assemble(character, gen_dir, choice)
-    atlas = plan["atlas"]
     manifest = json.loads((PAYLOAD / "manifest.json").read_text())
     legacy = json.loads((PAYLOAD / "legacy.json").read_text())
-    result = {"character": character, "atlas": atlas, "batch": batch,
-              "emotions": {k: len(v) for k, v in plan["groups"].items()}}
+    result = {"batch": batch, "characters": characters, "per_character": {}}
+    artworks = {}
+    share = {}
+    atlas_names = set()
+    top_rows = 0
     if do_top:
-        rows_all = []
-        for assets_file in top_level_containers(atlas):
-            target = char_art.AssetsFile(data, assets_file, {atlas})
-            if not target.index:
-                continue
-            rows = target.build(plan["artworks"], PAYLOAD, manifest, legacy, plan["share"])
-            char_art.apply_rows(data, manifest, rows)
-            rows_all.extend(rows)
-        char_art.save_payload(PAYLOAD, manifest, legacy)
-        result["top_level_rows"] = len(rows_all)
+        for character in characters:
+            gen_dir = Path(gen_root) / character if Path(gen_root, character).is_dir() else Path(gen_root)
+            plan = assemble(character, gen_dir, (choice or {}).get(character))
+            atlas_names.add(plan["atlas"])
+            rows_all = []
+            for assets_file in top_level_containers(plan["atlas"]):
+                target = char_art.AssetsFile(data, assets_file, {plan["atlas"]})
+                if not target.index:
+                    continue
+                rows = target.build(plan["artworks"], PAYLOAD, manifest, legacy, plan["share"])
+                rows_all.extend(rows)
+            char_art.apply_rows(data, manifest, rows_all)
+            char_art.save_payload(PAYLOAD, manifest, legacy)
+            top_rows += len(rows_all)
+            result["per_character"][character] = {
+                "atlas": plan["atlas"],
+                "groups": {k: len(v) for k, v in plan["groups"].items()},
+                "top_level_rows": len(rows_all),
+            }
+        result["top_level_rows"] = top_rows
     if do_bundle:
+        for character in characters:
+            gen_dir = Path(gen_root) / character if Path(gen_root, character).is_dir() else Path(gen_root)
+            plan = assemble(character, gen_dir, (choice or {}).get(character))
+            atlas_names.add(plan["atlas"])
+            overlap = set(plan["artworks"]) & set(artworks)
+            if overlap:
+                raise ValueError("duplicate sprite names across characters: %s" % list(overlap)[:5])
+            artworks.update(plan["artworks"])
+            share.update(plan["share"])
+            result["per_character"].setdefault(character, {})["groups"] = {
+                k: len(v) for k, v in plan["groups"].items()}
         bundle = ga.main_bundle(data)
         stage_name = "bundle-%s.json" % batch
         stage_path = PAYLOAD / stage_name
         prefix = batch + "-block-"
         old_hash = None
-        chain_names = json.loads(STAGES.read_text()) if STAGES.is_file() else []
+        stages_doc = json.loads(STAGES.read_text()) if STAGES.is_file() else {"version": 1, "stages": []}
+        if isinstance(stages_doc, list):
+            stages_doc = {"version": 1, "stages": stages_doc}
+        chain_names = stages_doc["stages"]
         if chain_names:
             tail = json.loads((PAYLOAD / chain_names[-1]).read_text())
             old_hash = tail["new"]
+        chain_source = stages_doc
         spec = char_art.build_bundle_stage(
-            bundle, plan["artworks"], stage_path, prefix,
-            atlas_names={atlas}, share=plan["share"],
+            bundle, artworks, stage_path, prefix,
+            atlas_names=atlas_names, share=share,
             patches_dir=PAYLOAD / "patches", old_hash=old_hash)
-        # materialise the stage on the build copy
         tmp = data / "staging.bundle"
+        if tmp.exists():
+            tmp.unlink()
         from bundle_install import rebuild_bundle
-
-        rebuild_bundle(bundle, tmp, spec, PAYLOAD / "patches", False)
         import hashlib
 
+        rebuild_bundle(bundle, tmp, spec, PAYLOAD / "patches", False)
         with tmp.open("rb") as stream:
             new_hash = hashlib.file_digest(stream, "sha256").hexdigest()
+        spec["new"] = new_hash
+        stage_path.write_text(json.dumps(spec))
         if new_hash != spec["new"]:
             raise ValueError("stage materialisation hash mismatch")
         bundle.unlink()
         tmp.rename(bundle)
         chain_names = [n for n in chain_names if n != stage_name] + [stage_name]
-        STAGES.write_text(json.dumps(chain_names, indent=1))
+        chain_source["stages"] = chain_names
+        STAGES.write_text(json.dumps(chain_source, indent=1, ensure_ascii=False))
         result.update({"stage": stage_name, "stage_assets": len(spec["assets"]),
-                       "stage_regions": len(spec["regions"]), "new_bundle": new_hash})
+                       "stage_regions": len(spec["regions"]), "new_bundle": new_hash,
+                       "artworks": len(artworks)})
     return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--character", required=True)
+    parser.add_argument("--character", default=None)
+    parser.add_argument("--characters", default=None)
     parser.add_argument("--game", default="F:/dsh-tmp/build-game")
     parser.add_argument("--gen", required=True)
     parser.add_argument("--batch", required=True)
@@ -185,6 +223,7 @@ if __name__ == "__main__":
     parser.add_argument("--no-bundle", action="store_true")
     args = parser.parse_args()
     choice = json.loads(args.choice.read_text()) if args.choice else None
-    report = build(args.character, args.game, args.gen, args.batch, choice,
+    characters = args.characters.split(",") if args.characters else args.character
+    report = build(characters, args.game, args.gen, args.batch, choice,
                    not args.no_top, not args.no_bundle)
     print(json.dumps(report, indent=1, ensure_ascii=False))

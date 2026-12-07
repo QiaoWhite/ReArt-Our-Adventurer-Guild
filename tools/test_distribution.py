@@ -39,7 +39,7 @@ def main():
     if not (game / EXE_NAME).is_file() or not (game / DATA_NAME).is_dir():
         raise SystemExit("不是游戏根目录: %s" % game)
     rows = json.loads((PAYLOAD / "manifest.json").read_text(encoding="utf-8"))
-    chain = [spec for _, spec in load_chain(PAYLOAD)]
+    chain = [spec for _, spec in load_chain(PAYLOAD, ROOT / "tools/stages.json")]
     files = {row[1] for row in rows} | {chain[0]["file"]}
     portrait_bytes = (PAYLOAD / "portrait.png").read_bytes()
     with tempfile.TemporaryDirectory() as temp:
