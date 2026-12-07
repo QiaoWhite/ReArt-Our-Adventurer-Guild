@@ -1,0 +1,99 @@
+{
+ "role": "Emily",
+ "atlas": "Emily_SpriteAtlas",
+ "path_id": -1620137069120418944,
+ "containers": [
+  "main-bundle"
+ ],
+ "sprite_count": 30,
+ "page_count": 4,
+ "size_range": {
+  "width": [
+   764,
+   1116
+  ],
+  "height": [
+   1373,
+   1636
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "Custom": [
+   "Elmy_Custom01"
+  ],
+  "Happy": [
+   "EmilyHappy01",
+   "EmilyHappy02",
+   "EmilyHappy03",
+   "EmilyHappy04",
+   "EmilyHappy05"
+  ],
+  "Normal": [
+   "Elmy_Normal01",
+   "Elmy_Normal02",
+   "Elmy_Normal03",
+   "Elmy_Normal04",
+   "Elmy_Normal05"
+  ],
+  "Sad": [
+   "Emily_Sad01",
+   "Emily_Sad02",
+   "Emily_Sad03",
+   "Emily_Sad04",
+   "Emily_Sad05"
+  ],
+  "Smiling": [
+   "Emily_Smiling01",
+   "Emily_Smiling02",
+   "Emily_Smiling03",
+   "Emily_Smiling04",
+   "Emily_Smiling05"
+  ],
+  "Surprised": [
+   "Emily_Surprised01",
+   "Emily_Surprised02",
+   "Emily_Surprised03",
+   "Emily_Surprised04"
+  ],
+  "Worried": [
+   "Emily_Worried01",
+   "Emily_Worried02",
+   "Emily_Worried03",
+   "Emily_Worried04",
+   "Emily_Worried05"
+  ]
+ },
+ "sprite_files": {
+  "Elmy_Custom01": "sprites/Elmy_Custom01.png",
+  "Elmy_Normal01": "sprites/Elmy_Normal01.png",
+  "Elmy_Normal02": "sprites/Elmy_Normal02.png",
+  "Elmy_Normal03": "sprites/Elmy_Normal03.png",
+  "Elmy_Normal04": "sprites/Elmy_Normal04.png",
+  "Elmy_Normal05": "sprites/Elmy_Normal05.png",
+  "EmilyHappy01": "sprites/EmilyHappy01.png",
+  "EmilyHappy02": "sprites/EmilyHappy02.png",
+  "EmilyHappy03": "sprites/EmilyHappy03.png",
+  "EmilyHappy04": "sprites/EmilyHappy04.png",
+  "EmilyHappy05": "sprites/EmilyHappy05.png",
+  "Emily_Sad01": "sprites/Emily_Sad01.png",
+  "Emily_Sad02": "sprites/Emily_Sad02.png",
+  "Emily_Sad03": "sprites/Emily_Sad03.png",
+  "Emily_Sad04": "sprites/Emily_Sad04.png",
+  "Emily_Sad05": "sprites/Emily_Sad05.png",
+  "Emily_Smiling01": "sprites/Emily_Smiling01.png",
+  "Emily_Smiling02": "sprites/Emily_Smiling02.png",
+  "Emily_Smiling03": "sprites/Emily_Smiling03.png",
+  "Emily_Smiling04": "sprites/Emily_Smiling04.png",
+  "Emily_Smiling05": "sprites/Emily_Smiling05.png",
+  "Emily_Surprised01": "sprites/Emily_Surprised01.png",
+  "Emily_Surprised02": "sprites/Emily_Surprised02.png",
+  "Emily_Surprised03": "sprites/Emily_Surprised03.png",
+  "Emily_Surprised04": "sprites/Emily_Surprised04.png",
+  "Emily_Worried01": "sprites/Emily_Worried01.png",
+  "Emily_Worried02": "sprites/Emily_Worried02.png",
+  "Emily_Worried03": "sprites/Emily_Worried03.png",
+  "Emily_Worried04": "sprites/Emily_Worried04.png",
+  "Emily_Worried05": "sprites/Emily_Worried05.png"
+ }
+}

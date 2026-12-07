@@ -1,0 +1,65 @@
+{
+ "role": "Bai",
+ "atlas": "BaiSpriteAtlas",
+ "path_id": 6461413634466866930,
+ "containers": [
+  "main-bundle"
+ ],
+ "sprite_count": 16,
+ "page_count": 3,
+ "size_range": {
+  "width": [
+   982,
+   1074
+  ],
+  "height": [
+   1788,
+   1788
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "Confident": [
+   "Bai_Confident01",
+   "Bai_Confident02",
+   "Bai_Confident03",
+   "Bai_Confident04"
+  ],
+  "Happy": [
+   "Bai_Happy01",
+   "Bai_Happy02",
+   "Bai_Happy03",
+   "Bai_Happy04"
+  ],
+  "Normal": [
+   "Bai_Normal01",
+   "Bai_Normal02",
+   "Bai_Normal03",
+   "Bai_Normal04"
+  ],
+  "Smiling": [
+   "Bai_Smiling01",
+   "Bai_Smiling02",
+   "Bai_Smiling03",
+   "Bai_Smiling04"
+  ]
+ },
+ "sprite_files": {
+  "Bai_Confident01": "sprites/Bai_Confident01.png",
+  "Bai_Confident02": "sprites/Bai_Confident02.png",
+  "Bai_Confident03": "sprites/Bai_Confident03.png",
+  "Bai_Confident04": "sprites/Bai_Confident04.png",
+  "Bai_Happy01": "sprites/Bai_Happy01.png",
+  "Bai_Happy02": "sprites/Bai_Happy02.png",
+  "Bai_Happy03": "sprites/Bai_Happy03.png",
+  "Bai_Happy04": "sprites/Bai_Happy04.png",
+  "Bai_Normal01": "sprites/Bai_Normal01.png",
+  "Bai_Normal02": "sprites/Bai_Normal02.png",
+  "Bai_Normal03": "sprites/Bai_Normal03.png",
+  "Bai_Normal04": "sprites/Bai_Normal04.png",
+  "Bai_Smiling01": "sprites/Bai_Smiling01.png",
+  "Bai_Smiling02": "sprites/Bai_Smiling02.png",
+  "Bai_Smiling03": "sprites/Bai_Smiling03.png",
+  "Bai_Smiling04": "sprites/Bai_Smiling04.png"
+ }
+}

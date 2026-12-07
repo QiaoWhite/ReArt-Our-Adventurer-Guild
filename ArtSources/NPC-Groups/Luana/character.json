@@ -1,0 +1,73 @@
+{
+ "role": "Luana",
+ "atlas": "Luana_SpriteAtlas",
+ "path_id": -9029482264427524027,
+ "containers": [
+  "main-bundle"
+ ],
+ "sprite_count": 19,
+ "page_count": 4,
+ "size_range": {
+  "width": [
+   1245,
+   1248
+  ],
+  "height": [
+   1989,
+   1994
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "Angry": [
+   "Luana_Angry01",
+   "Luana_Angry02",
+   "Luana_Angry03"
+  ],
+  "Happy": [
+   "Luana_Happy01",
+   "Luana_Happy02",
+   "Luana_Happy03",
+   "Luana_Happy04"
+  ],
+  "Normal": [
+   "Luana_Normal01",
+   "Luana_Normal02",
+   "Luana_Normal03",
+   "Luana_Normal04"
+  ],
+  "Sad": [
+   "Luana_Sad01",
+   "Luana_Sad02",
+   "Luana_Sad03",
+   "Luana_Sad04"
+  ],
+  "Smiling": [
+   "Luana_Smiling01",
+   "Luana_Smiling02",
+   "Luana_Smiling03",
+   "Luana_Smiling04"
+  ]
+ },
+ "sprite_files": {
+  "Luana_Angry01": "sprites/Luana_Angry01.png",
+  "Luana_Angry02": "sprites/Luana_Angry02.png",
+  "Luana_Angry03": "sprites/Luana_Angry03.png",
+  "Luana_Happy01": "sprites/Luana_Happy01.png",
+  "Luana_Happy02": "sprites/Luana_Happy02.png",
+  "Luana_Happy03": "sprites/Luana_Happy03.png",
+  "Luana_Happy04": "sprites/Luana_Happy04.png",
+  "Luana_Normal01": "sprites/Luana_Normal01.png",
+  "Luana_Normal02": "sprites/Luana_Normal02.png",
+  "Luana_Normal03": "sprites/Luana_Normal03.png",
+  "Luana_Normal04": "sprites/Luana_Normal04.png",
+  "Luana_Sad01": "sprites/Luana_Sad01.png",
+  "Luana_Sad02": "sprites/Luana_Sad02.png",
+  "Luana_Sad03": "sprites/Luana_Sad03.png",
+  "Luana_Sad04": "sprites/Luana_Sad04.png",
+  "Luana_Smiling01": "sprites/Luana_Smiling01.png",
+  "Luana_Smiling02": "sprites/Luana_Smiling02.png",
+  "Luana_Smiling03": "sprites/Luana_Smiling03.png",
+  "Luana_Smiling04": "sprites/Luana_Smiling04.png"
+ }
+}

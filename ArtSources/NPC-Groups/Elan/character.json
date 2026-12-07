@@ -1,0 +1,66 @@
+{
+ "role": "Elan",
+ "atlas": "Elan_SpriteAtlas",
+ "path_id": 7087,
+ "containers": [
+  "top:sharedassets2.assets",
+  "main-bundle"
+ ],
+ "sprite_count": 16,
+ "page_count": 2,
+ "size_range": {
+  "width": [
+   911,
+   911
+  ],
+  "height": [
+   1641,
+   1641
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "Normal": [
+   "Elan_Normal01",
+   "Elan_Normal02",
+   "Elan_Normal03",
+   "Elan_Normal04"
+  ],
+  "Sad": [
+   "Elan_Sad01",
+   "Elan_Sad02",
+   "Elan_Sad03",
+   "Elan_Sad04"
+  ],
+  "Smiling": [
+   "Elan_Smiling01",
+   "Elan_Smiling02",
+   "Elan_Smiling03",
+   "Elan_Smiling04"
+  ],
+  "Worried": [
+   "Elan_Worried01",
+   "Elan_Worried02",
+   "Elan_Worried03",
+   "Elan_Worried04"
+  ]
+ },
+ "sprite_files": {
+  "Elan_Normal01": "sprites/Elan_Normal01.png",
+  "Elan_Normal02": "sprites/Elan_Normal02.png",
+  "Elan_Normal03": "sprites/Elan_Normal03.png",
+  "Elan_Normal04": "sprites/Elan_Normal04.png",
+  "Elan_Sad01": "sprites/Elan_Sad01.png",
+  "Elan_Sad02": "sprites/Elan_Sad02.png",
+  "Elan_Sad03": "sprites/Elan_Sad03.png",
+  "Elan_Sad04": "sprites/Elan_Sad04.png",
+  "Elan_Smiling01": "sprites/Elan_Smiling01.png",
+  "Elan_Smiling02": "sprites/Elan_Smiling02.png",
+  "Elan_Smiling03": "sprites/Elan_Smiling03.png",
+  "Elan_Smiling04": "sprites/Elan_Smiling04.png",
+  "Elan_Worried01": "sprites/Elan_Worried01.png",
+  "Elan_Worried02": "sprites/Elan_Worried02.png",
+  "Elan_Worried03": "sprites/Elan_Worried03.png",
+  "Elan_Worried04": "sprites/Elan_Worried04.png"
+ }
+}

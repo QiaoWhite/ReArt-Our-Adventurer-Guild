@@ -1,0 +1,129 @@
+{
+ "role": "Falken",
+ "atlas": "Falken_SpriteAtlas",
+ "path_id": -3344995924496823590,
+ "containers": [
+  "main-bundle"
+ ],
+ "sprite_count": 41,
+ "page_count": 7,
+ "size_range": {
+  "width": [
+   1074,
+   1391
+  ],
+  "height": [
+   1629,
+   1637
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "ComedicAngry": [
+   "Falken_ComedicAngry01",
+   "Falken_ComedicAngry02",
+   "Falken_ComedicAngry03",
+   "Falken_ComedicAngry04"
+  ],
+  "DrunkEyeroll": [
+   "Falken_DrunkEyeroll01",
+   "Falken_DrunkEyeroll02",
+   "Falken_DrunkEyeroll03"
+  ],
+  "DrunkHappy": [
+   "Falken_DrunkHappy01",
+   "Falken_DrunkHappy02",
+   "Falken_DrunkHappy03",
+   "Falken_DrunkHappy04"
+  ],
+  "DrunkSmiling": [
+   "Falken_DrunkSmiling01",
+   "Falken_DrunkSmiling02",
+   "Falken_DrunkSmiling03"
+  ],
+  "Eyeroll": [
+   "Falken_Eyeroll01",
+   "Falken_Eyeroll02",
+   "Falken_Eyeroll03",
+   "Falken_Eyeroll04"
+  ],
+  "Happy": [
+   "Falken_Happy01",
+   "Falken_Happy02",
+   "Falken_Happy03",
+   "Falken_Happy04"
+  ],
+  "Normal": [
+   "FalkenNormal_01",
+   "FalkenNormal_02",
+   "FalkenNormal_03",
+   "FalkenNormal_04"
+  ],
+  "Sad": [
+   "FalkenSad_01",
+   "FalkenSad_02",
+   "FalkenSad_03",
+   "FalkenSad_04"
+  ],
+  "Smiling": [
+   "Falken_Smiling01",
+   "Falken_Smiling02",
+   "Falken_Smiling03",
+   "Falken_Smiling04"
+  ],
+  "Surprised": [
+   "FalkenSurprised01",
+   "FalkenSurprised02",
+   "FalkenSurprised03"
+  ],
+  "Worried": [
+   "FalkenWorried_01",
+   "FalkenWorried_02",
+   "FalkenWorried_03",
+   "FalkenWorried_04"
+  ]
+ },
+ "sprite_files": {
+  "FalkenNormal_01": "sprites/FalkenNormal_01.png",
+  "FalkenNormal_02": "sprites/FalkenNormal_02.png",
+  "FalkenNormal_03": "sprites/FalkenNormal_03.png",
+  "FalkenNormal_04": "sprites/FalkenNormal_04.png",
+  "FalkenSad_01": "sprites/FalkenSad_01.png",
+  "FalkenSad_02": "sprites/FalkenSad_02.png",
+  "FalkenSad_03": "sprites/FalkenSad_03.png",
+  "FalkenSad_04": "sprites/FalkenSad_04.png",
+  "FalkenSurprised01": "sprites/FalkenSurprised01.png",
+  "FalkenSurprised02": "sprites/FalkenSurprised02.png",
+  "FalkenSurprised03": "sprites/FalkenSurprised03.png",
+  "FalkenWorried_01": "sprites/FalkenWorried_01.png",
+  "FalkenWorried_02": "sprites/FalkenWorried_02.png",
+  "FalkenWorried_03": "sprites/FalkenWorried_03.png",
+  "FalkenWorried_04": "sprites/FalkenWorried_04.png",
+  "Falken_ComedicAngry01": "sprites/Falken_ComedicAngry01.png",
+  "Falken_ComedicAngry02": "sprites/Falken_ComedicAngry02.png",
+  "Falken_ComedicAngry03": "sprites/Falken_ComedicAngry03.png",
+  "Falken_ComedicAngry04": "sprites/Falken_ComedicAngry04.png",
+  "Falken_DrunkEyeroll01": "sprites/Falken_DrunkEyeroll01.png",
+  "Falken_DrunkEyeroll02": "sprites/Falken_DrunkEyeroll02.png",
+  "Falken_DrunkEyeroll03": "sprites/Falken_DrunkEyeroll03.png",
+  "Falken_DrunkHappy01": "sprites/Falken_DrunkHappy01.png",
+  "Falken_DrunkHappy02": "sprites/Falken_DrunkHappy02.png",
+  "Falken_DrunkHappy03": "sprites/Falken_DrunkHappy03.png",
+  "Falken_DrunkHappy04": "sprites/Falken_DrunkHappy04.png",
+  "Falken_DrunkSmiling01": "sprites/Falken_DrunkSmiling01.png",
+  "Falken_DrunkSmiling02": "sprites/Falken_DrunkSmiling02.png",
+  "Falken_DrunkSmiling03": "sprites/Falken_DrunkSmiling03.png",
+  "Falken_Eyeroll01": "sprites/Falken_Eyeroll01.png",
+  "Falken_Eyeroll02": "sprites/Falken_Eyeroll02.png",
+  "Falken_Eyeroll03": "sprites/Falken_Eyeroll03.png",
+  "Falken_Eyeroll04": "sprites/Falken_Eyeroll04.png",
+  "Falken_Happy01": "sprites/Falken_Happy01.png",
+  "Falken_Happy02": "sprites/Falken_Happy02.png",
+  "Falken_Happy03": "sprites/Falken_Happy03.png",
+  "Falken_Happy04": "sprites/Falken_Happy04.png",
+  "Falken_Smiling01": "sprites/Falken_Smiling01.png",
+  "Falken_Smiling02": "sprites/Falken_Smiling02.png",
+  "Falken_Smiling03": "sprites/Falken_Smiling03.png",
+  "Falken_Smiling04": "sprites/Falken_Smiling04.png"
+ }
+}

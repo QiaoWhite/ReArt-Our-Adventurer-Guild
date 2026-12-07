@@ -1,0 +1,57 @@
+{
+ "role": "Alissa",
+ "atlas": "AlissaSpriteAtlas",
+ "path_id": 18569,
+ "containers": [
+  "top:resources.assets",
+  "main-bundle",
+  "dlc-bundle"
+ ],
+ "sprite_count": 12,
+ "page_count": 6,
+ "size_range": {
+  "width": [
+   886,
+   886
+  ],
+  "height": [
+   1570,
+   1572
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "Crying": [
+   "Alissa_Crying01",
+   "Alissa_Crying02",
+   "Alissa_Crying03",
+   "Alissa_Crying04"
+  ],
+  "Normal": [
+   "Alissa_Normal01",
+   "Alissa_Normal02",
+   "Alissa_Normal03",
+   "Alissa_Normal04"
+  ],
+  "Sad": [
+   "Alissa_Sad01",
+   "Alissa_Sad02",
+   "Alissa_Sad03",
+   "Alissa_Sad04"
+  ]
+ },
+ "sprite_files": {
+  "Alissa_Crying01": "sprites/Alissa_Crying01.png",
+  "Alissa_Crying02": "sprites/Alissa_Crying02.png",
+  "Alissa_Crying03": "sprites/Alissa_Crying03.png",
+  "Alissa_Crying04": "sprites/Alissa_Crying04.png",
+  "Alissa_Normal01": "sprites/Alissa_Normal01.png",
+  "Alissa_Normal02": "sprites/Alissa_Normal02.png",
+  "Alissa_Normal03": "sprites/Alissa_Normal03.png",
+  "Alissa_Normal04": "sprites/Alissa_Normal04.png",
+  "Alissa_Sad01": "sprites/Alissa_Sad01.png",
+  "Alissa_Sad02": "sprites/Alissa_Sad02.png",
+  "Alissa_Sad03": "sprites/Alissa_Sad03.png",
+  "Alissa_Sad04": "sprites/Alissa_Sad04.png"
+ }
+}

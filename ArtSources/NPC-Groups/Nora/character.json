@@ -1,0 +1,95 @@
+{
+ "role": "Nora",
+ "atlas": "Nora_SpriteAtlas",
+ "path_id": 4386161511391465604,
+ "containers": [
+  "main-bundle"
+ ],
+ "sprite_count": 28,
+ "page_count": 4,
+ "size_range": {
+  "width": [
+   862,
+   1243
+  ],
+  "height": [
+   1573,
+   1594
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "Happy": [
+   "Nora_Happy01",
+   "Nora_Happy02",
+   "Nora_Happy03",
+   "Nora_Happy04"
+  ],
+  "Normal": [
+   "Nora_Normal01",
+   "Nora_Normal02",
+   "Nora_Normal03",
+   "Nora_Normal04"
+  ],
+  "Sad": [
+   "Nora_Sad01",
+   "Nora_Sad02",
+   "Nora_Sad03",
+   "Nora_Sad04"
+  ],
+  "SadSmile": [
+   "Nora_SadSmile01",
+   "Nora_SadSmile02",
+   "Nora_SadSmile03",
+   "Nora_SadSmile04"
+  ],
+  "Smiling": [
+   "Nora_Smiling01",
+   "Nora_Smiling02",
+   "Nora_Smiling03",
+   "Nora_Smiling04"
+  ],
+  "Surprised": [
+   "Nora_Surprised01",
+   "Nora_Surprised02",
+   "Nora_Surprised03",
+   "Nora_Surprised04"
+  ],
+  "Worried": [
+   "Nora_Worried01",
+   "Nora_Worried02",
+   "Nora_Worried03",
+   "Nora_Worried04"
+  ]
+ },
+ "sprite_files": {
+  "Nora_Happy01": "sprites/Nora_Happy01.png",
+  "Nora_Happy02": "sprites/Nora_Happy02.png",
+  "Nora_Happy03": "sprites/Nora_Happy03.png",
+  "Nora_Happy04": "sprites/Nora_Happy04.png",
+  "Nora_Normal01": "sprites/Nora_Normal01.png",
+  "Nora_Normal02": "sprites/Nora_Normal02.png",
+  "Nora_Normal03": "sprites/Nora_Normal03.png",
+  "Nora_Normal04": "sprites/Nora_Normal04.png",
+  "Nora_Sad01": "sprites/Nora_Sad01.png",
+  "Nora_Sad02": "sprites/Nora_Sad02.png",
+  "Nora_Sad03": "sprites/Nora_Sad03.png",
+  "Nora_Sad04": "sprites/Nora_Sad04.png",
+  "Nora_SadSmile01": "sprites/Nora_SadSmile01.png",
+  "Nora_SadSmile02": "sprites/Nora_SadSmile02.png",
+  "Nora_SadSmile03": "sprites/Nora_SadSmile03.png",
+  "Nora_SadSmile04": "sprites/Nora_SadSmile04.png",
+  "Nora_Smiling01": "sprites/Nora_Smiling01.png",
+  "Nora_Smiling02": "sprites/Nora_Smiling02.png",
+  "Nora_Smiling03": "sprites/Nora_Smiling03.png",
+  "Nora_Smiling04": "sprites/Nora_Smiling04.png",
+  "Nora_Surprised01": "sprites/Nora_Surprised01.png",
+  "Nora_Surprised02": "sprites/Nora_Surprised02.png",
+  "Nora_Surprised03": "sprites/Nora_Surprised03.png",
+  "Nora_Surprised04": "sprites/Nora_Surprised04.png",
+  "Nora_Worried01": "sprites/Nora_Worried01.png",
+  "Nora_Worried02": "sprites/Nora_Worried02.png",
+  "Nora_Worried03": "sprites/Nora_Worried03.png",
+  "Nora_Worried04": "sprites/Nora_Worried04.png"
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "role": "Majika",
+ "atlas": "Majika_SpriteAtlas",
+ "path_id": -6123533893981057131,
+ "containers": [
+  "main-bundle"
+ ],
+ "sprite_count": 22,
+ "page_count": 3,
+ "size_range": {
+  "width": [
+   896,
+   972
+  ],
+  "height": [
+   1594,
+   1610
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "Angry": [
+   "Majika_Angry01",
+   "Majika_Angry02",
+   "Majika_Angry03"
+  ],
+  "Custom": [
+   "Majika_Custom01",
+   "Majika_Custom02",
+   "Majika_Custom03",
+   "Majika_Custom04"
+  ],
+  "Eyeroll": [
+   "Majika_Eyeroll01",
+   "Majika_Eyeroll02",
+   "Majika_Eyeroll03",
+   "Majika_Eyeroll04"
+  ],
+  "Normal": [
+   "Majika_Normal01",
+   "Majika_Normal02",
+   "Majika_Normal03",
+   "Majika_Normal04"
+  ],
+  "Smiling": [
+   "Majika_Smiling01",
+   "Majika_Smiling02",
+   "Majika_Smiling03",
+   "Majika_Smiling04"
+  ],
+  "Surprised": [
+   "Majika_Surprised01",
+   "Majika_Surprised02",
+   "Majika_Surprised03"
+  ]
+ },
+ "sprite_files": {
+  "Majika_Angry01": "sprites/Majika_Angry01.png",
+  "Majika_Angry02": "sprites/Majika_Angry02.png",
+  "Majika_Angry03": "sprites/Majika_Angry03.png",
+  "Majika_Custom01": "sprites/Majika_Custom01.png",
+  "Majika_Custom02": "sprites/Majika_Custom02.png",
+  "Majika_Custom03": "sprites/Majika_Custom03.png",
+  "Majika_Custom04": "sprites/Majika_Custom04.png",
+  "Majika_Eyeroll01": "sprites/Majika_Eyeroll01.png",
+  "Majika_Eyeroll02": "sprites/Majika_Eyeroll02.png",
+  "Majika_Eyeroll03": "sprites/Majika_Eyeroll03.png",
+  "Majika_Eyeroll04": "sprites/Majika_Eyeroll04.png",
+  "Majika_Normal01": "sprites/Majika_Normal01.png",
+  "Majika_Normal02": "sprites/Majika_Normal02.png",
+  "Majika_Normal03": "sprites/Majika_Normal03.png",
+  "Majika_Normal04": "sprites/Majika_Normal04.png",
+  "Majika_Smiling01": "sprites/Majika_Smiling01.png",
+  "Majika_Smiling02": "sprites/Majika_Smiling02.png",
+  "Majika_Smiling03": "sprites/Majika_Smiling03.png",
+  "Majika_Smiling04": "sprites/Majika_Smiling04.png",
+  "Majika_Surprised01": "sprites/Majika_Surprised01.png",
+  "Majika_Surprised02": "sprites/Majika_Surprised02.png",
+  "Majika_Surprised03": "sprites/Majika_Surprised03.png"
+ }
+}

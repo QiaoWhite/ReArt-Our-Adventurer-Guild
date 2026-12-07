@@ -1,0 +1,81 @@
+{
+ "role": "Gilbert",
+ "atlas": "Gilbert_SpriteAtlas",
+ "path_id": 2447726651874739364,
+ "containers": [
+  "main-bundle"
+ ],
+ "sprite_count": 21,
+ "page_count": 4,
+ "size_range": {
+  "width": [
+   1288,
+   1319
+  ],
+  "height": [
+   1742,
+   1742
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "DrunkHappy": [
+   "Gilbert_DrunkHappy01",
+   "Gilbert_DrunkHappy02",
+   "Gilbert_DrunkHappy03"
+  ],
+  "DrunkSmiling": [
+   "Gilbert_DrunkSmiling01",
+   "Gilbert_DrunkSmiling02",
+   "Gilbert_DrunkSmiling03"
+  ],
+  "Happy": [
+   "Gilbert_Happy01",
+   "Gilbert_Happy02",
+   "Gilbert_Happy03"
+  ],
+  "Normal": [
+   "Gilbert_Normal01",
+   "Gilbert_Normal02",
+   "Gilbert_Normal03"
+  ],
+  "SadSmile": [
+   "Gilbert_SadSmile01",
+   "Gilbert_SadSmile02",
+   "Gilbert_SadSmile03"
+  ],
+  "Smiling": [
+   "Gilbert_Smiling01",
+   "Gilbert_Smiling02",
+   "Gilbert_Smiling03"
+  ],
+  "Surprised": [
+   "Gilbert_Surprised01",
+   "Gilbert_Surprised02",
+   "Gilbert_Surprised03"
+  ]
+ },
+ "sprite_files": {
+  "Gilbert_DrunkHappy01": "sprites/Gilbert_DrunkHappy01.png",
+  "Gilbert_DrunkHappy02": "sprites/Gilbert_DrunkHappy02.png",
+  "Gilbert_DrunkHappy03": "sprites/Gilbert_DrunkHappy03.png",
+  "Gilbert_DrunkSmiling01": "sprites/Gilbert_DrunkSmiling01.png",
+  "Gilbert_DrunkSmiling02": "sprites/Gilbert_DrunkSmiling02.png",
+  "Gilbert_DrunkSmiling03": "sprites/Gilbert_DrunkSmiling03.png",
+  "Gilbert_Happy01": "sprites/Gilbert_Happy01.png",
+  "Gilbert_Happy02": "sprites/Gilbert_Happy02.png",
+  "Gilbert_Happy03": "sprites/Gilbert_Happy03.png",
+  "Gilbert_Normal01": "sprites/Gilbert_Normal01.png",
+  "Gilbert_Normal02": "sprites/Gilbert_Normal02.png",
+  "Gilbert_Normal03": "sprites/Gilbert_Normal03.png",
+  "Gilbert_SadSmile01": "sprites/Gilbert_SadSmile01.png",
+  "Gilbert_SadSmile02": "sprites/Gilbert_SadSmile02.png",
+  "Gilbert_SadSmile03": "sprites/Gilbert_SadSmile03.png",
+  "Gilbert_Smiling01": "sprites/Gilbert_Smiling01.png",
+  "Gilbert_Smiling02": "sprites/Gilbert_Smiling02.png",
+  "Gilbert_Smiling03": "sprites/Gilbert_Smiling03.png",
+  "Gilbert_Surprised01": "sprites/Gilbert_Surprised01.png",
+  "Gilbert_Surprised02": "sprites/Gilbert_Surprised02.png",
+  "Gilbert_Surprised03": "sprites/Gilbert_Surprised03.png"
+ }
+}

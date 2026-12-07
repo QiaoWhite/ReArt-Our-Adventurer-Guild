@@ -1,0 +1,57 @@
+{
+ "role": "Zoldak",
+ "atlas": "Zoldak_SpriteAtlas",
+ "path_id": 667609728378285005,
+ "containers": [
+  "main-bundle"
+ ],
+ "sprite_count": 12,
+ "page_count": 3,
+ "size_range": {
+  "width": [
+   1285,
+   1449
+  ],
+  "height": [
+   1610,
+   2048
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "Angry": [
+   "ZoldakAngry01",
+   "ZoldakAngry02",
+   "ZoldakAngry03"
+  ],
+  "EyeRoll": [
+   "ZoldakEyeRoll01",
+   "ZoldakEyeRoll02",
+   "ZoldakEyeRoll03"
+  ],
+  "Normal": [
+   "ZoldakNormal01",
+   "ZoldakNormal02",
+   "ZoldakNormal03"
+  ],
+  "Sad": [
+   "ZoldakSad01",
+   "ZoldakSad02",
+   "ZoldakSad03"
+  ]
+ },
+ "sprite_files": {
+  "ZoldakAngry01": "sprites/ZoldakAngry01.png",
+  "ZoldakAngry02": "sprites/ZoldakAngry02.png",
+  "ZoldakAngry03": "sprites/ZoldakAngry03.png",
+  "ZoldakEyeRoll01": "sprites/ZoldakEyeRoll01.png",
+  "ZoldakEyeRoll02": "sprites/ZoldakEyeRoll02.png",
+  "ZoldakEyeRoll03": "sprites/ZoldakEyeRoll03.png",
+  "ZoldakNormal01": "sprites/ZoldakNormal01.png",
+  "ZoldakNormal02": "sprites/ZoldakNormal02.png",
+  "ZoldakNormal03": "sprites/ZoldakNormal03.png",
+  "ZoldakSad01": "sprites/ZoldakSad01.png",
+  "ZoldakSad02": "sprites/ZoldakSad02.png",
+  "ZoldakSad03": "sprites/ZoldakSad03.png"
+ }
+}

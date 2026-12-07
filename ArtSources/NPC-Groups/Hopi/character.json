@@ -1,0 +1,38 @@
+{
+ "role": "Hopi",
+ "atlas": "Hopi_SpriteAtlas",
+ "path_id": 7088,
+ "containers": [
+  "top:sharedassets2.assets",
+  "main-bundle"
+ ],
+ "sprite_count": 3,
+ "page_count": 1,
+ "size_range": {
+  "width": [
+   914,
+   1368
+  ],
+  "height": [
+   1210,
+   1288
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "Happy": [
+   "HopiHappy01"
+  ],
+  "Normal": [
+   "HopiNormal01"
+  ],
+  "Sad": [
+   "HopiSad01"
+  ]
+ },
+ "sprite_files": {
+  "HopiHappy01": "sprites/HopiHappy01.png",
+  "HopiNormal01": "sprites/HopiNormal01.png",
+  "HopiSad01": "sprites/HopiSad01.png"
+ }
+}

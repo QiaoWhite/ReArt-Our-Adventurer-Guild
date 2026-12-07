@@ -1,0 +1,74 @@
+{
+ "role": "Tsuki",
+ "atlas": "TsukiSpriteAtlas",
+ "path_id": 43855,
+ "containers": [
+  "top:sharedassets1.assets",
+  "dlc-bundle"
+ ],
+ "sprite_count": 18,
+ "page_count": 3,
+ "size_range": {
+  "width": [
+   761,
+   999
+  ],
+  "height": [
+   1734,
+   1734
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "Custom01": [
+   "TsukiCustom0101",
+   "TsukiCustom0102",
+   "TsukiCustom0103"
+  ],
+  "Custom02": [
+   "TsukiCustom0201",
+   "TsukiCustom0202",
+   "TsukiCustom0203"
+  ],
+  "Happy": [
+   "TsukiHappy01",
+   "TsukiHappy02",
+   "TsukiHappy03"
+  ],
+  "Normal": [
+   "TsukiNormal01",
+   "TsukiNormal02",
+   "TsukiNormal03"
+  ],
+  "Sad": [
+   "TsukiSad01",
+   "TsukiSad02",
+   "TsukiSad03"
+  ],
+  "Smiling": [
+   "TsukiSmiling01",
+   "TsukiSmiling02",
+   "TsukiSmiling03"
+  ]
+ },
+ "sprite_files": {
+  "TsukiCustom0101": "sprites/TsukiCustom0101.png",
+  "TsukiCustom0102": "sprites/TsukiCustom0102.png",
+  "TsukiCustom0103": "sprites/TsukiCustom0103.png",
+  "TsukiCustom0201": "sprites/TsukiCustom0201.png",
+  "TsukiCustom0202": "sprites/TsukiCustom0202.png",
+  "TsukiCustom0203": "sprites/TsukiCustom0203.png",
+  "TsukiHappy01": "sprites/TsukiHappy01.png",
+  "TsukiHappy02": "sprites/TsukiHappy02.png",
+  "TsukiHappy03": "sprites/TsukiHappy03.png",
+  "TsukiNormal01": "sprites/TsukiNormal01.png",
+  "TsukiNormal02": "sprites/TsukiNormal02.png",
+  "TsukiNormal03": "sprites/TsukiNormal03.png",
+  "TsukiSad01": "sprites/TsukiSad01.png",
+  "TsukiSad02": "sprites/TsukiSad02.png",
+  "TsukiSad03": "sprites/TsukiSad03.png",
+  "TsukiSmiling01": "sprites/TsukiSmiling01.png",
+  "TsukiSmiling02": "sprites/TsukiSmiling02.png",
+  "TsukiSmiling03": "sprites/TsukiSmiling03.png"
+ }
+}

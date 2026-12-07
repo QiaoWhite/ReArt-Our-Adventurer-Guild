@@ -1,0 +1,75 @@
+{
+ "role": "Vinzent",
+ "atlas": "Vinzent_SpriteAtlas",
+ "path_id": -2795155184246350084,
+ "containers": [
+  "main-bundle"
+ ],
+ "sprite_count": 20,
+ "page_count": 4,
+ "size_range": {
+  "width": [
+   1287,
+   1543
+  ],
+  "height": [
+   1802,
+   1999
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "Confident": [
+   "Vinzent_Confident01",
+   "Vinzent_Confident02",
+   "Vinzent_Confident03",
+   "Vinzent_Confident04"
+  ],
+  "Custom1": [
+   "Vinzent_Custom101",
+   "Vinzent_Custom102",
+   "Vinzent_Custom103",
+   "Vinzent_Custom104"
+  ],
+  "Eyeroll": [
+   "Vinzent_Eyeroll01",
+   "Vinzent_Eyeroll02",
+   "Vinzent_Eyeroll03",
+   "Vinzent_Eyeroll04"
+  ],
+  "Happy": [
+   "Vinzent_Happy01",
+   "Vinzent_Happy02",
+   "Vinzent_Happy03",
+   "Vinzent_Happy04"
+  ],
+  "Smiling": [
+   "Vinzent_Smiling01",
+   "Vinzent_Smiling02",
+   "Vinzent_Smiling03",
+   "Vinzent_Smiling04"
+  ]
+ },
+ "sprite_files": {
+  "Vinzent_Confident01": "sprites/Vinzent_Confident01.png",
+  "Vinzent_Confident02": "sprites/Vinzent_Confident02.png",
+  "Vinzent_Confident03": "sprites/Vinzent_Confident03.png",
+  "Vinzent_Confident04": "sprites/Vinzent_Confident04.png",
+  "Vinzent_Custom101": "sprites/Vinzent_Custom101.png",
+  "Vinzent_Custom102": "sprites/Vinzent_Custom102.png",
+  "Vinzent_Custom103": "sprites/Vinzent_Custom103.png",
+  "Vinzent_Custom104": "sprites/Vinzent_Custom104.png",
+  "Vinzent_Eyeroll01": "sprites/Vinzent_Eyeroll01.png",
+  "Vinzent_Eyeroll02": "sprites/Vinzent_Eyeroll02.png",
+  "Vinzent_Eyeroll03": "sprites/Vinzent_Eyeroll03.png",
+  "Vinzent_Eyeroll04": "sprites/Vinzent_Eyeroll04.png",
+  "Vinzent_Happy01": "sprites/Vinzent_Happy01.png",
+  "Vinzent_Happy02": "sprites/Vinzent_Happy02.png",
+  "Vinzent_Happy03": "sprites/Vinzent_Happy03.png",
+  "Vinzent_Happy04": "sprites/Vinzent_Happy04.png",
+  "Vinzent_Smiling01": "sprites/Vinzent_Smiling01.png",
+  "Vinzent_Smiling02": "sprites/Vinzent_Smiling02.png",
+  "Vinzent_Smiling03": "sprites/Vinzent_Smiling03.png",
+  "Vinzent_Smiling04": "sprites/Vinzent_Smiling04.png"
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "role": "Tavi",
+ "atlas": "Tavi_Atlas",
+ "path_id": 6728361531651671111,
+ "containers": [
+  "main-bundle"
+ ],
+ "sprite_count": 40,
+ "page_count": 6,
+ "size_range": {
+  "width": [
+   712,
+   1231
+  ],
+  "height": [
+   1649,
+   1671
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "Confident": [
+   "Tavi_Confident01",
+   "Tavi_Confident02",
+   "Tavi_Confident03",
+   "Tavi_Confident04"
+  ],
+  "DrunkenEyeroll": [
+   "Tavi_DrunkenEyeroll01",
+   "Tavi_DrunkenEyeroll02",
+   "Tavi_DrunkenEyeroll03",
+   "Tavi_DrunkenEyeroll04"
+  ],
+  "DrunkenHappy": [
+   "Tavi_DrunkenHappy01",
+   "Tavi_DrunkenHappy02",
+   "Tavi_DrunkenHappy03",
+   "Tavi_DrunkenHappy04"
+  ],
+  "DrunkenSmiling": [
+   "Tavi_DrunkenSmiling01",
+   "Tavi_DrunkenSmiling02",
+   "Tavi_DrunkenSmiling03",
+   "Tavi_DrunkenSmiling04"
+  ],
+  "Eyeroll": [
+   "Tavi_Eyeroll01",
+   "Tavi_Eyeroll02",
+   "Tavi_Eyeroll03",
+   "Tavi_Eyeroll04"
+  ],
+  "Happy": [
+   "Tavi_Happy01",
+   "Tavi_Happy02",
+   "Tavi_Happy03",
+   "Tavi_Happy04"
+  ],
+  "Normal": [
+   "Tavi_Normal01",
+   "Tavi_Normal02",
+   "Tavi_Normal03",
+   "Tavi_Normal04"
+  ],
+  "Sad": [
+   "Tavi_Sad01",
+   "Tavi_Sad02",
+   "Tavi_Sad03",
+   "Tavi_Sad04"
+  ],
+  "Smiling": [
+   "Tavi_Smiling01",
+   "Tavi_Smiling02",
+   "Tavi_Smiling03",
+   "Tavi_Smiling04"
+  ],
+  "Surprised": [
+   "Tavi_Surprised01",
+   "Tavi_Surprised02",
+   "Tavi_Surprised03",
+   "Tavi_Surprised04"
+  ]
+ },
+ "sprite_files": {
+  "Tavi_Confident01": "sprites/Tavi_Confident01.png",
+  "Tavi_Confident02": "sprites/Tavi_Confident02.png",
+  "Tavi_Confident03": "sprites/Tavi_Confident03.png",
+  "Tavi_Confident04": "sprites/Tavi_Confident04.png",
+  "Tavi_DrunkenEyeroll01": "sprites/Tavi_DrunkenEyeroll01.png",
+  "Tavi_DrunkenEyeroll02": "sprites/Tavi_DrunkenEyeroll02.png",
+  "Tavi_DrunkenEyeroll03": "sprites/Tavi_DrunkenEyeroll03.png",
+  "Tavi_DrunkenEyeroll04": "sprites/Tavi_DrunkenEyeroll04.png",
+  "Tavi_DrunkenHappy01": "sprites/Tavi_DrunkenHappy01.png",
+  "Tavi_DrunkenHappy02": "sprites/Tavi_DrunkenHappy02.png",
+  "Tavi_DrunkenHappy03": "sprites/Tavi_DrunkenHappy03.png",
+  "Tavi_DrunkenHappy04": "sprites/Tavi_DrunkenHappy04.png",
+  "Tavi_DrunkenSmiling01": "sprites/Tavi_DrunkenSmiling01.png",
+  "Tavi_DrunkenSmiling02": "sprites/Tavi_DrunkenSmiling02.png",
+  "Tavi_DrunkenSmiling03": "sprites/Tavi_DrunkenSmiling03.png",
+  "Tavi_DrunkenSmiling04": "sprites/Tavi_DrunkenSmiling04.png",
+  "Tavi_Eyeroll01": "sprites/Tavi_Eyeroll01.png",
+  "Tavi_Eyeroll02": "sprites/Tavi_Eyeroll02.png",
+  "Tavi_Eyeroll03": "sprites/Tavi_Eyeroll03.png",
+  "Tavi_Eyeroll04": "sprites/Tavi_Eyeroll04.png",
+  "Tavi_Happy01": "sprites/Tavi_Happy01.png",
+  "Tavi_Happy02": "sprites/Tavi_Happy02.png",
+  "Tavi_Happy03": "sprites/Tavi_Happy03.png",
+  "Tavi_Happy04": "sprites/Tavi_Happy04.png",
+  "Tavi_Normal01": "sprites/Tavi_Normal01.png",
+  "Tavi_Normal02": "sprites/Tavi_Normal02.png",
+  "Tavi_Normal03": "sprites/Tavi_Normal03.png",
+  "Tavi_Normal04": "sprites/Tavi_Normal04.png",
+  "Tavi_Sad01": "sprites/Tavi_Sad01.png",
+  "Tavi_Sad02": "sprites/Tavi_Sad02.png",
+  "Tavi_Sad03": "sprites/Tavi_Sad03.png",
+  "Tavi_Sad04": "sprites/Tavi_Sad04.png",
+  "Tavi_Smiling01": "sprites/Tavi_Smiling01.png",
+  "Tavi_Smiling02": "sprites/Tavi_Smiling02.png",
+  "Tavi_Smiling03": "sprites/Tavi_Smiling03.png",
+  "Tavi_Smiling04": "sprites/Tavi_Smiling04.png",
+  "Tavi_Surprised01": "sprites/Tavi_Surprised01.png",
+  "Tavi_Surprised02": "sprites/Tavi_Surprised02.png",
+  "Tavi_Surprised03": "sprites/Tavi_Surprised03.png",
+  "Tavi_Surprised04": "sprites/Tavi_Surprised04.png"
+ }
+}

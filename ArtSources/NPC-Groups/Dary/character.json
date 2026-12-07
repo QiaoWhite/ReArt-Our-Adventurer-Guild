@@ -1,0 +1,46 @@
+{
+ "role": "Dary",
+ "atlas": "Dary_SpriteAtlas",
+ "path_id": 7086,
+ "containers": [
+  "top:sharedassets2.assets",
+  "main-bundle"
+ ],
+ "sprite_count": 8,
+ "page_count": 2,
+ "size_range": {
+  "width": [
+   1047,
+   1047
+  ],
+  "height": [
+   1681,
+   1681
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "Normal": [
+   "Daryl_Normal01",
+   "Daryl_Normal02",
+   "Daryl_Normal03",
+   "Daryl_Normal04"
+  ],
+  "Smiling": [
+   "Daryl_Smiling01",
+   "Daryl_Smiling02",
+   "Daryl_Smiling03",
+   "Daryl_Smiling04"
+  ]
+ },
+ "sprite_files": {
+  "Daryl_Normal01": "sprites/Daryl_Normal01.png",
+  "Daryl_Normal02": "sprites/Daryl_Normal02.png",
+  "Daryl_Normal03": "sprites/Daryl_Normal03.png",
+  "Daryl_Normal04": "sprites/Daryl_Normal04.png",
+  "Daryl_Smiling01": "sprites/Daryl_Smiling01.png",
+  "Daryl_Smiling02": "sprites/Daryl_Smiling02.png",
+  "Daryl_Smiling03": "sprites/Daryl_Smiling03.png",
+  "Daryl_Smiling04": "sprites/Daryl_Smiling04.png"
+ }
+}

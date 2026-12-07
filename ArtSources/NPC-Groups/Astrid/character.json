@@ -1,0 +1,61 @@
+{
+ "role": "Astrid",
+ "atlas": "Astrid_SpriteAtlas",
+ "path_id": 8595090018295089020,
+ "containers": [
+  "main-bundle"
+ ],
+ "sprite_count": 14,
+ "page_count": 2,
+ "size_range": {
+  "width": [
+   959,
+   960
+  ],
+  "height": [
+   1804,
+   1806
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "Angry": [
+   "Astrid_Angry01",
+   "Astrid_Angry02",
+   "Astrid_Angry03",
+   "Astrid_Angry04"
+  ],
+  "Normal": [
+   "Astrid_Normal01",
+   "Astrid_Normal02",
+   "Astrid_Normal03",
+   "Astrid_Normal04"
+  ],
+  "Sad": [
+   "Astrid_Sad01",
+   "Astrid_Sad02",
+   "Astrid_Sad03"
+  ],
+  "Smiling": [
+   "Astrid_Smiling01",
+   "Astrid_Smiling02",
+   "Astrid_Smiling03"
+  ]
+ },
+ "sprite_files": {
+  "Astrid_Angry01": "sprites/Astrid_Angry01.png",
+  "Astrid_Angry02": "sprites/Astrid_Angry02.png",
+  "Astrid_Angry03": "sprites/Astrid_Angry03.png",
+  "Astrid_Angry04": "sprites/Astrid_Angry04.png",
+  "Astrid_Normal01": "sprites/Astrid_Normal01.png",
+  "Astrid_Normal02": "sprites/Astrid_Normal02.png",
+  "Astrid_Normal03": "sprites/Astrid_Normal03.png",
+  "Astrid_Normal04": "sprites/Astrid_Normal04.png",
+  "Astrid_Sad01": "sprites/Astrid_Sad01.png",
+  "Astrid_Sad02": "sprites/Astrid_Sad02.png",
+  "Astrid_Sad03": "sprites/Astrid_Sad03.png",
+  "Astrid_Smiling01": "sprites/Astrid_Smiling01.png",
+  "Astrid_Smiling02": "sprites/Astrid_Smiling02.png",
+  "Astrid_Smiling03": "sprites/Astrid_Smiling03.png"
+ }
+}

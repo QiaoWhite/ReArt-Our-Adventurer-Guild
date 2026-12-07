@@ -1,0 +1,33 @@
+{
+ "role": "Merchant",
+ "atlas": "Merchant_SpriteAtlas",
+ "path_id": 6410258763326637592,
+ "containers": [
+  "main-bundle"
+ ],
+ "sprite_count": 2,
+ "page_count": 1,
+ "size_range": {
+  "width": [
+   1259,
+   1259
+  ],
+  "height": [
+   1742,
+   1742
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "Custom": [
+   "Mecan_Custom01"
+  ],
+  "Normal": [
+   "Mecan_Normal01"
+  ]
+ },
+ "sprite_files": {
+  "Mecan_Custom01": "sprites/Mecan_Custom01.png",
+  "Mecan_Normal01": "sprites/Mecan_Normal01.png"
+ }
+}

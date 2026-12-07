@@ -1,0 +1,59 @@
+{
+ "role": "Barret",
+ "atlas": "Barret_SpriteAtlas",
+ "path_id": 2794246865694454859,
+ "containers": [
+  "main-bundle"
+ ],
+ "sprite_count": 14,
+ "page_count": 3,
+ "size_range": {
+  "width": [
+   1140,
+   1140
+  ],
+  "height": [
+   1648,
+   1657
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "Normal": [
+   "Barret_Normal01",
+   "Barret_Normal02",
+   "Barret_Normal03",
+   "Barret_Normal04",
+   "Barret_Normal05"
+  ],
+  "Sad": [
+   "Barret_Sad01",
+   "Barret_Sad02",
+   "Barret_Sad03",
+   "Barret_Sad04"
+  ],
+  "Worried": [
+   "Barret_Worried01",
+   "Barret_Worried02",
+   "Barret_Worried03",
+   "Barret_Worried04",
+   "Barret_Worried05"
+  ]
+ },
+ "sprite_files": {
+  "Barret_Normal01": "sprites/Barret_Normal01.png",
+  "Barret_Normal02": "sprites/Barret_Normal02.png",
+  "Barret_Normal03": "sprites/Barret_Normal03.png",
+  "Barret_Normal04": "sprites/Barret_Normal04.png",
+  "Barret_Normal05": "sprites/Barret_Normal05.png",
+  "Barret_Sad01": "sprites/Barret_Sad01.png",
+  "Barret_Sad02": "sprites/Barret_Sad02.png",
+  "Barret_Sad03": "sprites/Barret_Sad03.png",
+  "Barret_Sad04": "sprites/Barret_Sad04.png",
+  "Barret_Worried01": "sprites/Barret_Worried01.png",
+  "Barret_Worried02": "sprites/Barret_Worried02.png",
+  "Barret_Worried03": "sprites/Barret_Worried03.png",
+  "Barret_Worried04": "sprites/Barret_Worried04.png",
+  "Barret_Worried05": "sprites/Barret_Worried05.png"
+ }
+}

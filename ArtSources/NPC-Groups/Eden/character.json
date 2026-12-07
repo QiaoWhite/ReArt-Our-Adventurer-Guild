@@ -1,0 +1,85 @@
+{
+ "role": "Eden",
+ "atlas": "Eden_SpriteAtlas",
+ "path_id": -4032044817216497368,
+ "containers": [
+  "main-bundle"
+ ],
+ "sprite_count": 24,
+ "page_count": 3,
+ "size_range": {
+  "width": [
+   912,
+   979
+  ],
+  "height": [
+   1651,
+   1661
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "Eyeroll": [
+   "Eden_Eyeroll01",
+   "Eden_Eyeroll02",
+   "Eden_Eyeroll03",
+   "Eden_Eyeroll04"
+  ],
+  "Happy": [
+   "Eden_Happy01",
+   "Eden_Happy02",
+   "Eden_Happy03",
+   "Eden_Happy04"
+  ],
+  "Normal": [
+   "Eden_Normal01",
+   "Eden_Normal02",
+   "Eden_Normal03",
+   "Eden_Normal04"
+  ],
+  "Sad": [
+   "Eden_Sad01",
+   "Eden_Sad02",
+   "Eden_Sad03",
+   "Eden_Sad04"
+  ],
+  "Smiling": [
+   "Eden_Smiling01",
+   "Eden_Smiling02",
+   "Eden_Smiling03",
+   "Eden_Smiling04"
+  ],
+  "Worried": [
+   "Eden_Worried01",
+   "Eden_Worried02",
+   "Eden_Worried03",
+   "Eden_Worried04"
+  ]
+ },
+ "sprite_files": {
+  "Eden_Eyeroll01": "sprites/Eden_Eyeroll01.png",
+  "Eden_Eyeroll02": "sprites/Eden_Eyeroll02.png",
+  "Eden_Eyeroll03": "sprites/Eden_Eyeroll03.png",
+  "Eden_Eyeroll04": "sprites/Eden_Eyeroll04.png",
+  "Eden_Happy01": "sprites/Eden_Happy01.png",
+  "Eden_Happy02": "sprites/Eden_Happy02.png",
+  "Eden_Happy03": "sprites/Eden_Happy03.png",
+  "Eden_Happy04": "sprites/Eden_Happy04.png",
+  "Eden_Normal01": "sprites/Eden_Normal01.png",
+  "Eden_Normal02": "sprites/Eden_Normal02.png",
+  "Eden_Normal03": "sprites/Eden_Normal03.png",
+  "Eden_Normal04": "sprites/Eden_Normal04.png",
+  "Eden_Sad01": "sprites/Eden_Sad01.png",
+  "Eden_Sad02": "sprites/Eden_Sad02.png",
+  "Eden_Sad03": "sprites/Eden_Sad03.png",
+  "Eden_Sad04": "sprites/Eden_Sad04.png",
+  "Eden_Smiling01": "sprites/Eden_Smiling01.png",
+  "Eden_Smiling02": "sprites/Eden_Smiling02.png",
+  "Eden_Smiling03": "sprites/Eden_Smiling03.png",
+  "Eden_Smiling04": "sprites/Eden_Smiling04.png",
+  "Eden_Worried01": "sprites/Eden_Worried01.png",
+  "Eden_Worried02": "sprites/Eden_Worried02.png",
+  "Eden_Worried03": "sprites/Eden_Worried03.png",
+  "Eden_Worried04": "sprites/Eden_Worried04.png"
+ }
+}

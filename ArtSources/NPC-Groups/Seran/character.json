@@ -1,0 +1,56 @@
+{
+ "role": "Seran",
+ "atlas": "SeranSpriteAtlas",
+ "path_id": 43854,
+ "containers": [
+  "top:sharedassets1.assets",
+  "dlc-bundle"
+ ],
+ "sprite_count": 11,
+ "page_count": 6,
+ "size_range": {
+  "width": [
+   1668,
+   1668
+  ],
+  "height": [
+   2048,
+   2048
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "Normal": [
+   "SeranNormal1",
+   "SeranNormal2",
+   "SeranNormal3"
+  ],
+  "Sad": [
+   "SeranSad01",
+   "SeranSad02",
+   "SeranSad03"
+  ],
+  "Smiling": [
+   "SeranSmiling1",
+   "SeranSmiling2"
+  ],
+  "Surprised": [
+   "SeranSurprised01",
+   "SeranSurprised02",
+   "SeranSurprised03"
+  ]
+ },
+ "sprite_files": {
+  "SeranNormal1": "sprites/SeranNormal1.png",
+  "SeranNormal2": "sprites/SeranNormal2.png",
+  "SeranNormal3": "sprites/SeranNormal3.png",
+  "SeranSad01": "sprites/SeranSad01.png",
+  "SeranSad02": "sprites/SeranSad02.png",
+  "SeranSad03": "sprites/SeranSad03.png",
+  "SeranSmiling1": "sprites/SeranSmiling1.png",
+  "SeranSmiling2": "sprites/SeranSmiling2.png",
+  "SeranSurprised01": "sprites/SeranSurprised01.png",
+  "SeranSurprised02": "sprites/SeranSurprised02.png",
+  "SeranSurprised03": "sprites/SeranSurprised03.png"
+ }
+}

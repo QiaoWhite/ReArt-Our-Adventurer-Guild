@@ -1,0 +1,78 @@
+{
+ "role": "WitchAlternate",
+ "atlas": "WitchAlternate_SpriteAtlas",
+ "path_id": 43870,
+ "containers": [
+  "top:sharedassets1.assets",
+  "main-bundle"
+ ],
+ "sprite_count": 19,
+ "page_count": 3,
+ "size_range": {
+  "width": [
+   952,
+   1065
+  ],
+  "height": [
+   1822,
+   1822
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "Angry": [
+   "WitchAlternateAngry01",
+   "WitchAlternateAngry02",
+   "WitchAlternateAngry03"
+  ],
+  "Crying": [
+   "WitchAlternateCrying01",
+   "WitchAlternateCrying02",
+   "WitchAlternateCrying03"
+  ],
+  "Custom": [
+   "WitchAlternateCustom01"
+  ],
+  "Custom2": [
+   "WitchAlternateCustom201",
+   "WitchAlternateCustom202",
+   "WitchAlternateCustom203"
+  ],
+  "Normal": [
+   "WitchAlternateNormal01",
+   "WitchAlternateNormal02",
+   "WitchAlternateNormal03"
+  ],
+  "Sad": [
+   "WitchAlternateSad01",
+   "WitchAlternateSad02",
+   "WitchAlternateSad03"
+  ],
+  "Serious": [
+   "WitchAlternateSerious01",
+   "WitchAlternateSerious02",
+   "WitchAlternateSerious03"
+  ]
+ },
+ "sprite_files": {
+  "WitchAlternateAngry01": "sprites/WitchAlternateAngry01.png",
+  "WitchAlternateAngry02": "sprites/WitchAlternateAngry02.png",
+  "WitchAlternateAngry03": "sprites/WitchAlternateAngry03.png",
+  "WitchAlternateCrying01": "sprites/WitchAlternateCrying01.png",
+  "WitchAlternateCrying02": "sprites/WitchAlternateCrying02.png",
+  "WitchAlternateCrying03": "sprites/WitchAlternateCrying03.png",
+  "WitchAlternateCustom01": "sprites/WitchAlternateCustom01.png",
+  "WitchAlternateCustom201": "sprites/WitchAlternateCustom201.png",
+  "WitchAlternateCustom202": "sprites/WitchAlternateCustom202.png",
+  "WitchAlternateCustom203": "sprites/WitchAlternateCustom203.png",
+  "WitchAlternateNormal01": "sprites/WitchAlternateNormal01.png",
+  "WitchAlternateNormal02": "sprites/WitchAlternateNormal02.png",
+  "WitchAlternateNormal03": "sprites/WitchAlternateNormal03.png",
+  "WitchAlternateSad01": "sprites/WitchAlternateSad01.png",
+  "WitchAlternateSad02": "sprites/WitchAlternateSad02.png",
+  "WitchAlternateSad03": "sprites/WitchAlternateSad03.png",
+  "WitchAlternateSerious01": "sprites/WitchAlternateSerious01.png",
+  "WitchAlternateSerious02": "sprites/WitchAlternateSerious02.png",
+  "WitchAlternateSerious03": "sprites/WitchAlternateSerious03.png"
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "role": "Saintess",
+ "atlas": "Saintess_SpriteAtlas",
+ "path_id": 18571,
+ "containers": [
+  "top:resources.assets",
+  "main-bundle",
+  "dlc-bundle"
+ ],
+ "sprite_count": 34,
+ "page_count": 12,
+ "size_range": {
+  "width": [
+   1287,
+   1322
+  ],
+  "height": [
+   2048,
+   2048
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "Confident": [
+   "Saintess_Confident01",
+   "Saintess_Confident02",
+   "Saintess_Confident03",
+   "Saintess_Confident04"
+  ],
+  "Crying": [
+   "Saintess_Crying01",
+   "Saintess_Crying02",
+   "Saintess_Crying03"
+  ],
+  "DrunkenHappy": [
+   "Saintess_DrunkenHappy01",
+   "Saintess_DrunkenHappy02",
+   "Saintess_DrunkenHappy03"
+  ],
+  "DrunkenSad": [
+   "Saintess_DrunkenSad01",
+   "Saintess_DrunkenSad02",
+   "Saintess_DrunkenSad03"
+  ],
+  "DrunkenSmiling": [
+   "Saintess_DrunkenSmiling01",
+   "Saintess_DrunkenSmiling02",
+   "Saintess_DrunkenSmiling03"
+  ],
+  "Eyeroll": [
+   "Saintess_Eyeroll01",
+   "Saintess_Eyeroll02",
+   "Saintess_Eyeroll03"
+  ],
+  "Happy": [
+   "Saintess_Happy01",
+   "Saintess_Happy02",
+   "Saintess_Happy03"
+  ],
+  "Normal": [
+   "Saintess_Normal01",
+   "Saintess_Normal02",
+   "Saintess_Normal03",
+   "Saintess_Normal04"
+  ],
+  "Sad": [
+   "Saintess_Sad01",
+   "Saintess_Sad02",
+   "Saintess_Sad03",
+   "Saintess_Sad04"
+  ],
+  "Smiling": [
+   "Saintess_Smiling01",
+   "Saintess_Smiling02",
+   "Saintess_Smiling03",
+   "Saintess_Smiling04"
+  ]
+ },
+ "sprite_files": {
+  "Saintess_Confident01": "sprites/Saintess_Confident01.png",
+  "Saintess_Confident02": "sprites/Saintess_Confident02.png",
+  "Saintess_Confident03": "sprites/Saintess_Confident03.png",
+  "Saintess_Confident04": "sprites/Saintess_Confident04.png",
+  "Saintess_Crying01": "sprites/Saintess_Crying01.png",
+  "Saintess_Crying02": "sprites/Saintess_Crying02.png",
+  "Saintess_Crying03": "sprites/Saintess_Crying03.png",
+  "Saintess_DrunkenHappy01": "sprites/Saintess_DrunkenHappy01.png",
+  "Saintess_DrunkenHappy02": "sprites/Saintess_DrunkenHappy02.png",
+  "Saintess_DrunkenHappy03": "sprites/Saintess_DrunkenHappy03.png",
+  "Saintess_DrunkenSad01": "sprites/Saintess_DrunkenSad01.png",
+  "Saintess_DrunkenSad02": "sprites/Saintess_DrunkenSad02.png",
+  "Saintess_DrunkenSad03": "sprites/Saintess_DrunkenSad03.png",
+  "Saintess_DrunkenSmiling01": "sprites/Saintess_DrunkenSmiling01.png",
+  "Saintess_DrunkenSmiling02": "sprites/Saintess_DrunkenSmiling02.png",
+  "Saintess_DrunkenSmiling03": "sprites/Saintess_DrunkenSmiling03.png",
+  "Saintess_Eyeroll01": "sprites/Saintess_Eyeroll01.png",
+  "Saintess_Eyeroll02": "sprites/Saintess_Eyeroll02.png",
+  "Saintess_Eyeroll03": "sprites/Saintess_Eyeroll03.png",
+  "Saintess_Happy01": "sprites/Saintess_Happy01.png",
+  "Saintess_Happy02": "sprites/Saintess_Happy02.png",
+  "Saintess_Happy03": "sprites/Saintess_Happy03.png",
+  "Saintess_Normal01": "sprites/Saintess_Normal01.png",
+  "Saintess_Normal02": "sprites/Saintess_Normal02.png",
+  "Saintess_Normal03": "sprites/Saintess_Normal03.png",
+  "Saintess_Normal04": "sprites/Saintess_Normal04.png",
+  "Saintess_Sad01": "sprites/Saintess_Sad01.png",
+  "Saintess_Sad02": "sprites/Saintess_Sad02.png",
+  "Saintess_Sad03": "sprites/Saintess_Sad03.png",
+  "Saintess_Sad04": "sprites/Saintess_Sad04.png",
+  "Saintess_Smiling01": "sprites/Saintess_Smiling01.png",
+  "Saintess_Smiling02": "sprites/Saintess_Smiling02.png",
+  "Saintess_Smiling03": "sprites/Saintess_Smiling03.png",
+  "Saintess_Smiling04": "sprites/Saintess_Smiling04.png"
+ }
+}

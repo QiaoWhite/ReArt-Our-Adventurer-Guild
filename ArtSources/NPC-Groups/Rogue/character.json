@@ -1,0 +1,37 @@
+{
+ "role": "Rogue",
+ "atlas": "RogueSpriteAtlas",
+ "path_id": 2834842111914992578,
+ "containers": [
+  "main-bundle"
+ ],
+ "sprite_count": 3,
+ "page_count": 1,
+ "size_range": {
+  "width": [
+   1047,
+   1506
+  ],
+  "height": [
+   1630,
+   1653
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "Custom": [
+   "RogueCustom1"
+  ],
+  "Normal": [
+   "RogueNormal"
+  ],
+  "Surprised": [
+   "RogueSurprised"
+  ]
+ },
+ "sprite_files": {
+  "RogueCustom1": "sprites/RogueCustom1.png",
+  "RogueNormal": "sprites/RogueNormal.png",
+  "RogueSurprised": "sprites/RogueSurprised.png"
+ }
+}

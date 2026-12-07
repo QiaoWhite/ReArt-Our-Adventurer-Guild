@@ -173,3 +173,14 @@ cd F:/dsh-tmp/ComfyUI && ./.venv/Scripts/python.exe -u main.py --listen 127.0.0.
 - ComfyUI 关键：**必须 `--normalvram`**（--lowvram 在机器 RAM 紧张时会因权重换页掉到 40s/it；正常 5.2s/it、144.5s/张）。
 - 最终发行候选 EXE：`F:/dsh-tmp/release-work4/release/GuildRepaint-Setup.exe`，410,697,878 B，sha256 `4d280221…d6045`；内嵌 13 段链 payload（约 403MB）。
 - 待办：payload/EXE 体积偏大（410MB）→ 后续做"未发布中间阶段折叠 + legacy 清理"；Misasa 的 DLC 容器仍未更新；剩余 NPC 正在由 npc-batch 子代理批量生成（anime-new/）。
+
+## 最终发行验收（2026-12-08 07:10，release-verify 子代理）
+
+**最终冻结发行候选验收全部 PASS，可发布**：
+- 发布物：`GuildRepaint/Release/GuildRepaint-Setup.exe`（同 F:/dsh-tmp/release-work4/release/），410,697,878 B，sha256 `4d280221f2c007d20422846fdbe84b188680e8638e3cfd3b4a93b7be656d6045`
+- payload 自洽预检 PASS（13 段 / 8,914 regions / 232 assets / 388 行逐行 XOR / 9,357 patches 无缺无余）
+- verify_bundle --chain PASS（13 段重建、232 objects 回读、整链还原回原版 d0c08dd8…）
+- EXE 内嵌核对 PASS（期望 9,375 文件 = 实际 9,375，0 缺失/0 多余/0 不符；归档 10,369 成员）
+- test_distribution 全矩阵 PASS（旧 6 段 EXE 安装 → 最终 EXE 升级 → 还原×2 → 安装×2 幂等 → 还原 → 安装）
+- 详细证据：`Handoff/发行验证-2026-12-08.md`（FINAL）、`Handoff/构建流水线说明.md` §9
+- 限制：实机画面/艺术质量不在该子代理验收范围（已由 QC 回读与截图覆盖）；旧 383 行 EXE sha 未留存。

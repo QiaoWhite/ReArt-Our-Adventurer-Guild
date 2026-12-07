@@ -1,0 +1,89 @@
+{
+ "role": "Cecilia",
+ "atlas": "Cecilia_SpriteAtlas",
+ "path_id": -5597111392317518678,
+ "containers": [
+  "main-bundle"
+ ],
+ "sprite_count": 25,
+ "page_count": 3,
+ "size_range": {
+  "width": [
+   912,
+   1239
+  ],
+  "height": [
+   1250,
+   1280
+  ]
+ },
+ "bones": 0,
+ "groups": {
+  "Angry": [
+   "Cecilia_Angry01",
+   "Cecilia_Angry02",
+   "Cecilia_Angry03"
+  ],
+  "Confident": [
+   "Cecilia_Confident01",
+   "Cecilia_Confident02",
+   "Cecilia_Confident03",
+   "Cecilia_Confident04"
+  ],
+  "Crying": [
+   "Cecilia_Crying01",
+   "Cecilia_Crying02",
+   "Cecilia_Crying03"
+  ],
+  "Happy": [
+   "Cecilia_Happy01",
+   "Cecilia_Happy02",
+   "Cecilia_Happy03"
+  ],
+  "Normal": [
+   "Cecilia_Normal01",
+   "Cecilia_Normal02",
+   "Cecilia_Normal03",
+   "Cecilia_Normal04"
+  ],
+  "Sad": [
+   "Cecilia_Sad01",
+   "Cecilia_Sad02",
+   "Cecilia_Sad03",
+   "Cecilia_Sad04"
+  ],
+  "Surprised": [
+   "Cecilia_Surprised01",
+   "Cecilia_Surprised02",
+   "Cecilia_Surprised03",
+   "Cecilia_Surprised04"
+  ]
+ },
+ "sprite_files": {
+  "Cecilia_Angry01": "sprites/Cecilia_Angry01.png",
+  "Cecilia_Angry02": "sprites/Cecilia_Angry02.png",
+  "Cecilia_Angry03": "sprites/Cecilia_Angry03.png",
+  "Cecilia_Confident01": "sprites/Cecilia_Confident01.png",
+  "Cecilia_Confident02": "sprites/Cecilia_Confident02.png",
+  "Cecilia_Confident03": "sprites/Cecilia_Confident03.png",
+  "Cecilia_Confident04": "sprites/Cecilia_Confident04.png",
+  "Cecilia_Crying01": "sprites/Cecilia_Crying01.png",
+  "Cecilia_Crying02": "sprites/Cecilia_Crying02.png",
+  "Cecilia_Crying03": "sprites/Cecilia_Crying03.png",
+  "Cecilia_Happy01": "sprites/Cecilia_Happy01.png",
+  "Cecilia_Happy02": "sprites/Cecilia_Happy02.png",
+  "Cecilia_Happy03": "sprites/Cecilia_Happy03.png",
+  "Cecilia_Normal01": "sprites/Cecilia_Normal01.png",
+  "Cecilia_Normal02": "sprites/Cecilia_Normal02.png",
+  "Cecilia_Normal03": "sprites/Cecilia_Normal03.png",
+  "Cecilia_Normal04": "sprites/Cecilia_Normal04.png",
+  "Cecilia_Sad01": "sprites/Cecilia_Sad01.png",
+  "Cecilia_Sad02": "sprites/Cecilia_Sad02.png",
+  "Cecilia_Sad03": "sprites/Cecilia_Sad03.png",
+  "Cecilia_Sad04": "sprites/Cecilia_Sad04.png",
+  "Cecilia_Surprised01": "sprites/Cecilia_Surprised01.png",
+  "Cecilia_Surprised02": "sprites/Cecilia_Surprised02.png",
+  "Cecilia_Surprised03": "sprites/Cecilia_Surprised03.png",
+  "Cecilia_Surprised04": "sprites/Cecilia_Surprised04.png"
+ }
+}
