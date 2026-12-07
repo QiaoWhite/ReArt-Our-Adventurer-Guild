@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path("F:/Program Files/Steam/steamapps/common/Our Adventurer Guild")
 TOOLS = ROOT / "GuildRepaint/tools"
 CHARS = "Fiola,Selene,Shen,Yu,Witch,Misasa"
-MATTED = "F:/dsh-tmp/npc-art/anime-matted-v2"
+MATTED = "F:/dsh-tmp/npc-art/anime-final"
 UPSCALED = "F:/dsh-tmp/npc-art/anime-2k-v2"
 FRAMES = "F:/dsh-tmp/anime-frames-09"
 WORKSPACE = "F:/dsh-tmp/char-work-09"

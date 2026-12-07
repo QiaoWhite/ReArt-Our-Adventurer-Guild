@@ -230,17 +230,17 @@ def estimate_key_color(rgb: np.ndarray, ring: int = 3) -> np.ndarray:
 def matte_keyed(path: Path, key: str, tolerance: float = 105.0) -> Image.Image:
     """Remove the rendered chroma-key background, despill and trim.
 
-    Animagine does not render an exact #00FF00 / #FF00FF: backgrounds come out
-    tinted (green ~(108,202,127), magenta ~(242,169,209)) and some sheets fade
-    into a white "floor" glow at the bottom (Shen).  Strategy:
-      1. estimate the key colour as the median of the border ring;
-      2. candidates = pixels close to that colour OR near-white;
-      3. keep only candidates connected to the image border (plus very-close
-         pixels anywhere), so white clothing inside the silhouette survives;
-      4. drop isolated near-white islands (ground shadows) that are not part of
-         the main character component;
-      5. despill only the 2px edge band (despilling the whole figure would tint
-         warm skin, e.g. Misasa's bronze skin turned olive);
+    Animagine renders tinted key backgrounds (green ~(108,202,127) or brighter
+    ~(61,232,134), magenta ~(242,169,209)) and sometimes adds pale "floor" glows.
+    Strategy:
+      1. estimate the key colour from the border ring;
+      2. candidates = RGB distance to key colour, near-white, or the strong
+         key-colour family (bright green / bright magenta);
+      3. keep the border-connected candidates and the strongly-coloured key
+         pixels anywhere (enclosed key patches between legs/arms are background
+         too), so white clothing survives;
+      4. drop isolated near-white islands (ground shadows);
+      5. despill a 4px edge band (a wider band removes green fringe from hair);
       6. trim to the alpha bounding box.
     """
     from scipy import ndimage
@@ -250,7 +250,11 @@ def matte_keyed(path: Path, key: str, tolerance: float = 105.0) -> Image.Image:
     background = estimate_key_color(rgb)
     distance = np.sqrt(np.sum((rgb - background) ** 2, axis=2))
     near_white = (rgb.min(axis=2) > 226) & ((rgb.max(axis=2) - rgb.min(axis=2)) < 26)
-    candidate = (distance < tolerance) | near_white
+    if key == "green":
+        strong = (rgb[:, :, 1] > rgb[:, :, 0] + 50) & (rgb[:, :, 1] > rgb[:, :, 2] + 35) & (rgb[:, :, 1] > 150)
+    else:
+        strong = (rgb[:, :, 0] > rgb[:, :, 1] + 50) & (rgb[:, :, 2] > rgb[:, :, 1] + 35) & (rgb[:, :, 0] > 150)
+    candidate = (distance < tolerance) | near_white | strong
     labels, _count = ndimage.label(candidate)
     border = np.concatenate([labels[0, :], labels[-1, :], labels[:, 0], labels[:, -1]])
     border_labels = {int(label) for label in border if label}
@@ -258,8 +262,8 @@ def matte_keyed(path: Path, key: str, tolerance: float = 105.0) -> Image.Image:
         background_mask = np.isin(labels, list(border_labels))
     else:
         background_mask = np.zeros(labels.shape, dtype=bool)
-    background_mask |= distance < tolerance * 0.45
-    # remove isolated near-white islands left after the background is gone
+    background_mask |= distance < tolerance * 0.75
+    background_mask |= strong
     foreground = ~background_mask
     fg_labels, fg_count = ndimage.label(foreground)
     if fg_count:
@@ -274,16 +278,17 @@ def matte_keyed(path: Path, key: str, tolerance: float = 105.0) -> Image.Image:
             values = rgb[island]
             if values.shape[0] and values.min(axis=1).mean() > 225 and (values.max(axis=1) - values.min(axis=1)).mean() < 30:
                 background_mask |= island
-    # despill only along the matte edge
-    edge = ndimage.binary_dilation(background_mask, iterations=2) & ~background_mask
+    edge = ndimage.binary_dilation(background_mask, iterations=4) & ~background_mask
     if key == "green":
-        other = np.maximum(rgb[:, :, 0], rgb[:, :, 2])
-        spill = np.clip(rgb[:, :, 1] - other, 0, None)
-        rgb[:, :, 1] = np.where(edge & (spill > 0), rgb[:, :, 1] - spill, rgb[:, :, 1])
+        for _ in range(2):
+            other = np.maximum(rgb[:, :, 0], rgb[:, :, 2])
+            spill = np.clip(rgb[:, :, 1] - other, 0, None)
+            rgb[:, :, 1] = np.where(edge & (spill > 0), rgb[:, :, 1] - spill, rgb[:, :, 1])
     else:
         for channel in (0, 2):
-            spill = np.clip(rgb[:, :, channel] - rgb[:, :, 1], 0, None)
-            rgb[:, :, channel] = np.where(edge & (spill > 0), rgb[:, :, channel] - spill, rgb[:, :, channel])
+            for _ in range(2):
+                spill = np.clip(rgb[:, :, channel] - rgb[:, :, 1], 0, None)
+                rgb[:, :, channel] = np.where(edge & (spill > 0), rgb[:, :, channel] - spill, rgb[:, :, channel])
     rgb = np.clip(rgb, 0, 255).astype(np.uint8)
     alpha = np.where(background_mask, 0, 255).astype(np.uint8)
     matted = Image.fromarray(np.dstack([rgb, alpha]), "RGBA")
