@@ -184,3 +184,11 @@ cd F:/dsh-tmp/ComfyUI && ./.venv/Scripts/python.exe -u main.py --listen 127.0.0.
 - test_distribution 全矩阵 PASS（旧 6 段 EXE 安装 → 最终 EXE 升级 → 还原×2 → 安装×2 幂等 → 还原 → 安装）
 - 详细证据：`Handoff/发行验证-2026-12-08.md`（FINAL）、`Handoff/构建流水线说明.md` §9
 - 限制：实机画面/艺术质量不在该子代理验收范围（已由 QC 回读与截图覆盖）；旧 383 行 EXE sha 未留存。
+
+## 发布体积优化（2026-12-08 07:1x 分析）
+
+payload 403MB 中 **legacy 历史补丁 153.4MB / 55 个文件**，大多是已发布 6 段版（EXE 46098d39）之后各未发布中间版本的升级路径，玩家不可能存在这些状态。新工具 **tools/slim_payload.py**（dry-run 已验证）：
+- 只保留"原版 → 已发布 6 段版"所需的历史补丁（拿 git commit 7cfc9e4 的 manifest 作为发布态基准）；
+- dry-run 结果：**50/55 个 legacy 补丁可删，节省 136.9MB**（payload 403→约 266MB，EXE 410→约 273MB）；
+- 用法：`python tools/slim_payload.py --apply --work <工作目录>`，输出到独立工作目录，配合下一次 characters-10 冻结使用；应用后必须重跑 payload 自洽预检 + test_distribution（旧 6 段 EXE 升级路径）。
+- 进一步优化（未做）：把 characters-03..09 六个未发布中间阶段折叠成一个"发布态→最终"阶段，可再省约 50–80MB；需要写 bundle 双态块级差分工具。
