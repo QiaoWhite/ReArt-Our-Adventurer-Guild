@@ -1,0 +1,64 @@
+"""Build dialogue frames from chroma-keyed anime artworks (already RGBA).
+
+The anime batch script (comfy_batch_gen.py) outputs transparent PNGs per emotion
+group.  This tool reuses one artwork for every sprite of the group and writes a
+frame plan that char_build.py can consume directly.
+"""
+import argparse
+import json
+from pathlib import Path
+
+from PIL import Image
+
+ALIASES = {"Fiola": {"Custom01": "Custom", "StandardSprite": "Normal"}}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--art-dir", default="F:/dsh-tmp/npc-art/anime-matted")
+    parser.add_argument("--atlas-exports", default=None)
+    parser.add_argument("--output", required=True)
+    parser.add_argument("--characters", default="Fiola")
+    parser.add_argument("--content-height", type=int, default=0,
+                        help="upscale art so its content height reaches this value")
+    args = parser.parse_args()
+    art_dir = Path(args.art_dir)
+    repo = Path(__file__).resolve().parents[1]
+    exports = Path(args.atlas_exports) if args.atlas_exports else repo / "ArtSources/NPC-Groups"
+    output = Path(args.output)
+    plan = {}
+    for character in [c.strip() for c in args.characters.split(",") if c.strip()]:
+        meta = json.loads((exports / character / "character.json").read_text(encoding="utf-8-sig"))
+        aliases = ALIASES.get(character, {})
+        files = {}
+        missing = []
+        for emotion, sprites in meta["groups"].items():
+            art_name = aliases.get(emotion, emotion)
+            candidates = [art_dir / character / (art_name + "-00-doubao.png"),
+                          art_dir / character / (art_name + ".png")]
+            path = next((p for p in candidates if p.is_file()), None)
+            if path is None:
+                missing.append(emotion)
+                continue
+            art = Image.open(path).convert("RGBA")
+            box = art.getchannel("A").getbbox()
+            if box:
+                art = art.crop(box)
+            if args.content_height and art.height < args.content_height:
+                scale = args.content_height / art.height
+                art = art.resize((max(1, round(art.width * scale)), args.content_height),
+                                 Image.Resampling.LANCZOS)
+            for sprite in sprites:
+                target = output / character / (sprite + ".png")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                art.save(target)
+                files[sprite] = target.relative_to(output).as_posix()
+        plan[character] = {"atlas": meta["atlas"], "frames": files, "groups": meta["groups"]}
+        print(character, len(files), "frames", ("missing " + ",".join(missing)) if missing else "")
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "frame-plan.json").write_text(json.dumps(plan, indent=2))
+    print("frame plan ->", output / "frame-plan.json")
+
+
+if __name__ == "__main__":
+    main()
