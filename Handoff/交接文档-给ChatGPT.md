@@ -165,3 +165,11 @@ python tools/setup.py --game "F:/Program Files/Steam/steamapps/common/Our Advent
 cd F:/dsh-tmp/ComfyUI && ./.venv/Scripts/python.exe -u main.py --listen 127.0.0.1 --port 8188 --normalvram --disable-auto-launch --preview-method none
 ```
 --normalvram 下 Animagine XL 4.0 832x1216/28步 稳定 144.5s/张（5.2s/it），VRAM 5.0/6GB、剩 123MB——长批处理前确认只有一个 ComfyUI 实例（曾出现 system python 双实例导致极慢），出现两个实例时：按 args[1]=='main.py' 且含 --port 精确匹配 kill，再单一启动。
+
+## characters-09（2026-12-08 06:5x，最终画质版）
+
+- **13 段链**，链尾 bundle = `023b8fc25d6be7c9…`，manifest 388 行，真实游戏已安装并整包 **SHA-256 MATCH**。
+- 修正内容：角色 08 的人物偏小问题（进游戏只占 tile 高约 52%）→ 用窄姿态 prompt（arms close to body / hands clasped / slim silhouette）重生成 19 组，再用 `pick_anime_variant.py` 在 v1/v2 两批间按屏幕高度比择优，实测回读高度比 **0.64–0.74（Fiola）/ ~0.95–1.0（Selene/Yu/Witch/Misasa）**。
+- ComfyUI 关键：**必须 `--normalvram`**（--lowvram 在机器 RAM 紧张时会因权重换页掉到 40s/it；正常 5.2s/it、144.5s/张）。
+- 最终发行候选 EXE：`F:/dsh-tmp/release-work4/release/GuildRepaint-Setup.exe`，410,697,878 B，sha256 `4d280221…d6045`；内嵌 13 段链 payload（约 403MB）。
+- 待办：payload/EXE 体积偏大（410MB）→ 后续做"未发布中间阶段折叠 + legacy 清理"；Misasa 的 DLC 容器仍未更新；剩余 NPC 正在由 npc-batch 子代理批量生成（anime-new/）。
