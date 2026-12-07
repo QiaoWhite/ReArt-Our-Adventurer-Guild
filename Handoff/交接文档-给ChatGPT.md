@@ -192,3 +192,15 @@ payload 403MB 中 **legacy 历史补丁 153.4MB / 55 个文件**，大多是已�
 - dry-run 结果：**50/55 个 legacy 补丁可删，节省 136.9MB**（payload 403→约 266MB，EXE 410→约 273MB）；
 - 用法：`python tools/slim_payload.py --apply --work <工作目录>`，输出到独立工作目录，配合下一次 characters-10 冻结使用；应用后必须重跑 payload 自洽预检 + test_distribution（旧 6 段 EXE 升级路径）。
 - 进一步优化（未做）：把 characters-03..09 六个未发布中间阶段折叠成一个"发布态→最终"阶段，可再省约 50–80MB；需要写 bundle 双态块级差分工具。
+
+## Misasa DLC 阶段（2026-12-08 07:2x 完成构建）
+
+- tools/dlc_char_build.py 在 F:/dsh-tmp/game09 上构建 DLC 独立链：`bundle-dlc-characters-dlc-01.json`（4 帧 / 92 regions，old 5e2aa62c… → new 017f5a081e…），已登记到 stages.json 的 `additional_chains`，game09 的 DLC 包已验证 MATCH。
+- 工作目录：F:/dsh-tmp/char-work-dlc（含 DLC 阶段文件与 additional_chains 的 stages.json）。
+- 冻结 characters-10 时：以 char-work-dlc 为基底（已带 DLC 链）继续构建主链阶段，安装器 setup.py 已通过 load_chains 支持 additional_chains。
+- 待安装验证：真实游戏当前尚未装 DLC 阶段（下次 setup.py 安装时会一并应用）。
+
+## characters-10 冻结流程（准备就绪）
+
+- 新 NPC 组：npc-batch 子代理正在生成（24 角色约 130 组，GPU 独占 ~5.5h）；产出在 F:/dsh-tmp/npc-art/anime-new 与 anime-new-matted。
+- 工具：`tools/freeze_characters10.py`（放大 → 口型帧 → char_build，workspace 自动继承 DLC 链）→ 之后用 `tools/slim_payload.py --apply` 裁剪 legacy（省 ~137MB）→ 重建 EXE → 全量验收。
