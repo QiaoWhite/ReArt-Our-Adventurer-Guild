@@ -56,11 +56,11 @@ def unpack_block(data, size, flags):
 
 
 def main_bundle(data=None):
-    return next((data or DATA).glob(BUNDLE_GLOB))
+    return next(Path(data or DATA).glob(BUNDLE_GLOB))
 
 
 def dlc_bundle(data=None):
-    return next((data or DATA).glob(DLC_GLOB))
+    return next(Path(data or DATA).glob(DLC_GLOB))
 
 
 class Archive:
