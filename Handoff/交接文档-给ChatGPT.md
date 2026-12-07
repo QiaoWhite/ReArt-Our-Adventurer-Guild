@@ -157,3 +157,11 @@ python tools/setup.py --game "F:/Program Files/Steam/steamapps/common/Our Advent
 4) 其余 24 个 NPC 尚未重画；场景/UI 未动。
 
 **ComfyUI 稳定性**：长批处理中进程曾两次段错误退出（6GB 显存 + SDXL 边缘压力），恢复方式：后台启动 `cd F:/dsh-tmp/ComfyUI && ./.venv/Scripts/python.exe -u main.py --listen 127.0.0.1 --port 8188 --lowvram --disable-auto-launch --preview-method none`；ESRGAN 模型放大在 6GB 上会段错误，已改用 CPU Lanczos 路径。
+
+### ComfyUI 性能关键（2026-12-08 05:4x 实测）
+
+6GB 显存 / 16GB 内存机器上，**不要用 --lowvram**：它把 SDXL 权重留在内存里逐层搬运，系统 RAM 紧张（用户其他应用占用）时会被页到 pagefile，步速从 5.2s/it 掉到 40s/it。正确启动方式：
+```
+cd F:/dsh-tmp/ComfyUI && ./.venv/Scripts/python.exe -u main.py --listen 127.0.0.1 --port 8188 --normalvram --disable-auto-launch --preview-method none
+```
+--normalvram 下 Animagine XL 4.0 832x1216/28步 稳定 144.5s/张（5.2s/it），VRAM 5.0/6GB、剩 123MB——长批处理前确认只有一个 ComfyUI 实例（曾出现 system python 双实例导致极慢），出现两个实例时：按 args[1]=='main.py' 且含 --port 精确匹配 kill，再单一启动。

@@ -100,11 +100,14 @@ def compose_chunks(cards: dict, card: dict, group: str) -> list[str]:
     else:
         expression = expression_tags(group)
     background = background_tags(card.get("key_color", "green"))
-    return [
+    chunks = [
         ", ".join(part for part in (STYLE_CORE + ", full body, standing, solo", identity) if part),
         outfit,
         ", ".join(part for part in (expression, background) if part),
     ]
+    if card.get("pose_tags"):
+        chunks.append(card["pose_tags"])
+    return chunks
 
 
 def build_workflow(model: str, prompts: list[str], negative: str, seed: int, steps: int,
@@ -356,6 +359,8 @@ def main():
     parser.add_argument("--comfy-url", default=DEFAULT_URL)
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--steps", type=int, default=28)
+    parser.add_argument("--width", type=int, default=None, help="override render width (default 832)")
+    parser.add_argument("--height", type=int, default=None, help="override render height (default 1216)")
     parser.add_argument("--cfg", type=float, default=7.0)
     parser.add_argument("--sampler", default="euler_ancestral")
     parser.add_argument("--scheduler", default="normal")
@@ -382,6 +387,12 @@ def main():
     characters = [name.strip() for name in args.characters.split(",")] if args.characters else None
     groups = [name.strip() for name in args.groups.split(",")] if args.groups else None
     jobs = build_jobs(cards, characters, groups)
+    if args.width:
+        for job in jobs:
+            job["width"] = args.width
+    if args.height:
+        for job in jobs:
+            job["height"] = args.height
     if args.seed is not None:
         for job in jobs:
             job["seed"] = args.seed
@@ -394,8 +405,9 @@ def main():
 
     pending = [job for job in jobs
                if not (args.resume and (args.out / job["role"] / (job["group"] + ".png")).exists())]
+    size = (pending[0]["width"], pending[0]["height"]) if pending else (832, 1216)
     print("jobs %d total, %d pending, model %s, %dx%d, steps %d, cfg %.1f, clip-skip %d"
-          % (len(jobs), len(pending), args.model, 832, 1216, args.steps, args.cfg, args.clip_skip))
+          % (len(jobs), len(pending), args.model, size[0], size[1], args.steps, args.cfg, args.clip_skip))
     by_key = {"green": 0, "magenta": 0}
     for job in pending:
         by_key[job["key_color"]] = by_key.get(job["key_color"], 0) + 1
@@ -412,8 +424,10 @@ def main():
     if args.dry_run or not ready:
         sample = build_workflow(args.model, pending[0]["prompts"] if pending else ["test"],
                                 cards["negative"], pending[0]["seed"] if pending else 1,
-                                args.steps, args.cfg, 832, 1216, args.sampler,
-                                args.scheduler, args.clip_skip)
+                                args.steps, args.cfg,
+                                pending[0]["width"] if pending else 832,
+                                pending[0]["height"] if pending else 1216,
+                                args.sampler, args.scheduler, args.clip_skip)
         print("server ready:", ready)
         print("workflow nodes:", list(sample))
         if args.print_workflow:
