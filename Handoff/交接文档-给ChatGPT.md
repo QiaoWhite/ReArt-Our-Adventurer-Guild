@@ -204,3 +204,9 @@ payload 403MB 中 **legacy 历史补丁 153.4MB / 55 个文件**，大多是已�
 
 - 新 NPC 组：npc-batch 子代理正在生成（24 角色约 130 组，GPU 独占 ~5.5h）；产出在 F:/dsh-tmp/npc-art/anime-new 与 anime-new-matted。
 - 工具：`tools/freeze_characters10.py`（放大 → 口型帧 → char_build，workspace 自动继承 DLC 链）→ 之后用 `tools/slim_payload.py --apply` 裁剪 legacy（省 ~137MB）→ 重建 EXE → 全量验收。
+
+## 2026-12-08 12:03 机器休眠事故记录
+
+- 约 09:00–12:02 整机休眠约 3 小时（非 ComfyUI 崩溃；服务进程 05:12:50 启动后未重启）。
+- 影响：NPC 批量生成中断在 31/130 张（已落盘 + manifest 草稿），唤醒后 ComfyUI 恢复；watcher 守护进程 12:03 起恢复轮询，见 count 未达标继续等待。
+- 处置：npc-batch 用 --resume 继续剩余 99 张（预计 ~4h）；无需重建服务。若后续机器再休眠，batch 脚本以 resume 兜底。
