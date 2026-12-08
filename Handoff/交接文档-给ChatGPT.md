@@ -210,3 +210,13 @@ payload 403MB 中 **legacy 历史补丁 153.4MB / 55 个文件**，大多是已�
 - 约 09:00–12:02 整机休眠约 3 小时（非 ComfyUI 崩溃；服务进程 05:12:50 启动后未重启）。
 - 影响：NPC 批量生成中断在 31/130 张（已落盘 + manifest 草稿），唤醒后 ComfyUI 恢复；watcher 守护进程 12:03 起恢复轮询，见 count 未达标继续等待。
 - 处置：npc-batch 用 --resume 继续剩余 99 张（预计 ~4h）；无需重建服务。若后续机器再休眠，batch 脚本以 resume 兜底。
+
+## characters-10 FINAL（2026-12-08 20:31，release-verify 验收全部 PASS）
+
+- 发布物：`Release/GuildRepaint-Setup.exe`，**580,805,043 B**，sha256 `b7769e47d9948fd43e47a4624005db1eac15c8df38f4385f25eeb7508a507c51`
+- 冻结输入：主链 **17 段**（尾 `4113a61f…`）+ DLC 链 **2 段**（尾 `db533fef…`），488 行 manifest，21,835 patches，payload **571,855,259 B / 21,858 文件**
+- 验收四项全 PASS：多链 payload_selfcheck（20,367+969 regions、488/488 行）、verify_bundle --chain（767 objects 回读、还原原版哈希）、EXE 内嵌核对（21,859 文件 0 缺 0 余 0 不符）、test_distribution 全矩阵（旧 6 段 EXE 安装→升级→还原×2→安装×2→还原→安装，21m34s）
+- **实机验证（2026-12-08 20:12–20:25，用户授权）**：主菜单（新二次元四人插画）、Hub（CityHubScene）、宿舍面板、**酒馆「塔薇」对话（新版立绘确认）**、任务地图、战斗场景共 6 张截图；游戏从 game-run 副本启动（Medium IL），焦点占用 ~2.3 分钟分批归还、未置顶，结束关闭无残留，存档已恢复校验一致。
+- **已核实非回归**：30 个 NPC 图集 100% 覆盖（Tavi_Atlas 40/40、Falken 41/41、Saintess 34/34…）；酒馆吧台的旧画角色是**另一个 NPC**（不在 30 人名单）。
+- **已知缺口**：① DLC bundle 中 90 个基础 NPC 命名对象 0 改变（历代 characters-XX 未更新 DLC 副本；本次 DLC 链仅 Misasa/Seran/Tsuki 33 个 Sprite）；② 角色头像/面板立绘仍是旧手绘风（未做）；③ 酒保等背景 NPC 不在名单；④ DLC 场景入口未实机到达。
+- 体积：EXE 568MB（4 段 characters-10 阶段补丁导致增长；可选后续"阶段折叠"压缩）。
