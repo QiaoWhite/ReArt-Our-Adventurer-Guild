@@ -1,0 +1,76 @@
+{
+ "stage": "menu-bgonly-anim-v1",
+ "mode": "top-level",
+ "description": "MainMenuV3 换成无人物背景（从 6 段发行版 legacy 差分恢复，sha b86833d6…），四人角色页 42/43/45/46 与静态草 421 不再替换（恢复原版像素）；22 个可动层与草动画重新可见。",
+ "payload_dir": "F:\\dsh-tmp\\menu-anim-fix\\payload-menu-bgonly-v1",
+ "manifest": {
+  "rows_before": 488,
+  "rows_after": 483,
+  "sha256": "8148d1056d0dcd7b5e9bb1dd148f7f7df6164739fb7d9c1a0a0fe56e987ddf39",
+  "file": "F:\\dsh-tmp\\menu-anim-fix\\payload-menu-bgonly-v1\\manifest.json"
+ },
+ "replaced_row": {
+  "name": "MainMenuV3",
+  "file": "sharedassets1.assets.resS",
+  "offset": 751166848,
+  "size": 1179648,
+  "old_sha": "537c88cbc83a84522c49e6222d0bb2f3049a6dac2d24cda260fa115fda322f73",
+  "new_sha": "b86833d63e82a7125e330bd0dbe1728f6f20740e3003ee03ce0d608713cd5635",
+  "patch_key": "sharedassets1-634-bgonly.z",
+  "source": "legacy-sharedassets1-634.z from commit c555cc3d (prev new b86833d63e82a712)"
+ },
+ "removed_rows": [
+  {
+   "name": "MainMenuV3Grass",
+   "file": "sharedassets1.assets.resS",
+   "offset": 676342464,
+   "size": 2359296,
+   "old_sha": "6bd80c70540ee0ab5f2d57e1d159afd847afad092e675aaa66ae0f2fa8b19bec",
+   "new_sha": "1fd3e48de730f832abb65fc808addf6b76e552ec47ef2751e84531d171692278",
+   "patch_key": "sharedassets1-421.z"
+  },
+  {
+   "name": "MainMenuCharacter1V3",
+   "file": "sharedassets1.assets.resS",
+   "offset": 4893504,
+   "size": 2796240,
+   "old_sha": "d4dd9598db2d6b78e84408df730bd0df8df91bcd7cbb729f79fde6241aa5dec9",
+   "new_sha": "9fc203e61d638c54b097c1f7f7dd6d808f7ba92507e87993fee2448591420cc3",
+   "patch_key": "sharedassets1-42.z"
+  },
+  {
+   "name": "MainMenuCharacter2V3",
+   "file": "sharedassets1.assets.resS",
+   "offset": 7689744,
+   "size": 5592432,
+   "old_sha": "c22122c3440e660e514b606e24b5f1aa7d98c8e20b04a02b0395b3c8860af0e3",
+   "new_sha": "e8defca594138cab0f34a7be88124cf984cd2bc09daf2254a564c6cf1919d942",
+   "patch_key": "sharedassets1-43.z"
+  },
+  {
+   "name": "MainMenuCharacter3V3",
+   "file": "sharedassets1.assets.resS",
+   "offset": 13981264,
+   "size": 2796240,
+   "old_sha": "8e15e2581cef5dc897d132a74e0c16546a1a3db23144ae52b5e6b389a1fd74ea",
+   "new_sha": "9fc203e61d638c54b097c1f7f7dd6d808f7ba92507e87993fee2448591420cc3",
+   "patch_key": "sharedassets1-45.z"
+  },
+  {
+   "name": "MainMenuCharacter4V3",
+   "file": "sharedassets1.assets.resS",
+   "offset": 16777504,
+   "size": 5592432,
+   "old_sha": "3bbdd0f9fd91fd85528b94549de763c2cb5b2ea1634e6184bd2da470d7c1ffb3",
+   "new_sha": "e8defca594138cab0f34a7be88124cf984cd2bc09daf2254a564c6cf1919d942",
+   "patch_key": "sharedassets1-46.z"
+  }
+ ],
+ "regions": 6,
+ "target_file": "Our Adventuring Guild_Data/sharedassets1.assets.resS",
+ "verification": {
+  "copy_patch_applied": true,
+  "readback_equals_golden": true
+ },
+ "render_evidence": {}
+}

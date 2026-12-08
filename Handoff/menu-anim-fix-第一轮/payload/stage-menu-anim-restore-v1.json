@@ -1,0 +1,300 @@
+{
+ "stage": "menu-anim-restore-v1",
+ "mode": "top-level-remove",
+ "description": "移除 menu-cast-v1 压平的四人物层与静态草覆盖：不再替换 MainMenuV3/MainMenuV3Grass/四人角色页，恢复原版 22 个可动层与静态草。",
+ "payload_dir": "F:\\dsh-tmp\\menu-anim-fix\\payload-menu-fix",
+ "patches_required": [],
+ "manifest": {
+  "rows_before": 488,
+  "rows_after": 482,
+  "sha256_before": "70810843f7ded08b799118910bad8459689001d870383f96bcdb6663206cdb4d",
+  "sha256_after": "def7823502d11fdda5a7ee1bd84922f555325cdd879e663f62cbdc98c34b4564",
+  "file": "F:\\dsh-tmp\\menu-anim-fix\\payload-menu-fix\\manifest.json"
+ },
+ "removed_rows": [
+  {
+   "name": "MainMenuV3",
+   "file": "sharedassets1.assets.resS",
+   "offset": 751166848,
+   "size": 1179648,
+   "old_sha": "537c88cbc83a84522c49e6222d0bb2f3049a6dac2d24cda260fa115fda322f73",
+   "new_sha": "4fe1eb03238fc54c4eaa9da4a1ec6368320311fba109a3ab2dcfa07a9eeabdd4",
+   "patch_key": "sharedassets1-634.z",
+   "installed_sha": "4fe1eb03238fc54c4eaa9da4a1ec6368320311fba109a3ab2dcfa07a9eeabdd4",
+   "clean_sha": "537c88cbc83a84522c49e6222d0bb2f3049a6dac2d24cda260fa115fda322f73",
+   "installed_matches_new": true,
+   "clean_matches_old": true
+  },
+  {
+   "name": "MainMenuV3Grass",
+   "file": "sharedassets1.assets.resS",
+   "offset": 676342464,
+   "size": 2359296,
+   "old_sha": "6bd80c70540ee0ab5f2d57e1d159afd847afad092e675aaa66ae0f2fa8b19bec",
+   "new_sha": "1fd3e48de730f832abb65fc808addf6b76e552ec47ef2751e84531d171692278",
+   "patch_key": "sharedassets1-421.z",
+   "installed_sha": "1fd3e48de730f832abb65fc808addf6b76e552ec47ef2751e84531d171692278",
+   "clean_sha": "6bd80c70540ee0ab5f2d57e1d159afd847afad092e675aaa66ae0f2fa8b19bec",
+   "installed_matches_new": true,
+   "clean_matches_old": true
+  },
+  {
+   "name": "MainMenuCharacter1V3",
+   "file": "sharedassets1.assets.resS",
+   "offset": 4893504,
+   "size": 2796240,
+   "old_sha": "d4dd9598db2d6b78e84408df730bd0df8df91bcd7cbb729f79fde6241aa5dec9",
+   "new_sha": "9fc203e61d638c54b097c1f7f7dd6d808f7ba92507e87993fee2448591420cc3",
+   "patch_key": "sharedassets1-42.z",
+   "installed_sha": "9fc203e61d638c54b097c1f7f7dd6d808f7ba92507e87993fee2448591420cc3",
+   "clean_sha": "d4dd9598db2d6b78e84408df730bd0df8df91bcd7cbb729f79fde6241aa5dec9",
+   "installed_matches_new": true,
+   "clean_matches_old": true
+  },
+  {
+   "name": "MainMenuCharacter2V3",
+   "file": "sharedassets1.assets.resS",
+   "offset": 7689744,
+   "size": 5592432,
+   "old_sha": "c22122c3440e660e514b606e24b5f1aa7d98c8e20b04a02b0395b3c8860af0e3",
+   "new_sha": "e8defca594138cab0f34a7be88124cf984cd2bc09daf2254a564c6cf1919d942",
+   "patch_key": "sharedassets1-43.z",
+   "installed_sha": "e8defca594138cab0f34a7be88124cf984cd2bc09daf2254a564c6cf1919d942",
+   "clean_sha": "c22122c3440e660e514b606e24b5f1aa7d98c8e20b04a02b0395b3c8860af0e3",
+   "installed_matches_new": true,
+   "clean_matches_old": true
+  },
+  {
+   "name": "MainMenuCharacter3V3",
+   "file": "sharedassets1.assets.resS",
+   "offset": 13981264,
+   "size": 2796240,
+   "old_sha": "8e15e2581cef5dc897d132a74e0c16546a1a3db23144ae52b5e6b389a1fd74ea",
+   "new_sha": "9fc203e61d638c54b097c1f7f7dd6d808f7ba92507e87993fee2448591420cc3",
+   "patch_key": "sharedassets1-45.z",
+   "installed_sha": "9fc203e61d638c54b097c1f7f7dd6d808f7ba92507e87993fee2448591420cc3",
+   "clean_sha": "8e15e2581cef5dc897d132a74e0c16546a1a3db23144ae52b5e6b389a1fd74ea",
+   "installed_matches_new": true,
+   "clean_matches_old": true
+  },
+  {
+   "name": "MainMenuCharacter4V3",
+   "file": "sharedassets1.assets.resS",
+   "offset": 16777504,
+   "size": 5592432,
+   "old_sha": "3bbdd0f9fd91fd85528b94549de763c2cb5b2ea1634e6184bd2da470d7c1ffb3",
+   "new_sha": "e8defca594138cab0f34a7be88124cf984cd2bc09daf2254a564c6cf1919d942",
+   "patch_key": "sharedassets1-46.z",
+   "installed_sha": "e8defca594138cab0f34a7be88124cf984cd2bc09daf2254a564c6cf1919d942",
+   "clean_sha": "3bbdd0f9fd91fd85528b94549de763c2cb5b2ea1634e6184bd2da470d7c1ffb3",
+   "installed_matches_new": true,
+   "clean_matches_old": true
+  }
+ ],
+ "regions": 6,
+ "target_file": "Our Adventuring Guild_Data/sharedassets1.assets.resS",
+ "readback": {
+  "MainMenuCharacter1V3": {
+   "name": "MainMenuCharacter1V3",
+   "installed": {
+    "size": [
+     1024,
+     2048
+    ],
+    "alpha_nonzero": 0,
+    "alpha_total": 2097152,
+    "alpha_mean": 0.0
+   },
+   "candidate": {
+    "size": [
+     1024,
+     2048
+    ],
+    "alpha_nonzero": 359261,
+    "alpha_total": 2097152,
+    "alpha_mean": 42.967
+   },
+   "clean": {
+    "size": [
+     1024,
+     2048
+    ],
+    "alpha_nonzero": 359261,
+    "alpha_total": 2097152,
+    "alpha_mean": 42.967
+   },
+   "candidate_equals_clean": true
+  },
+  "MainMenuCharacter2V3": {
+   "name": "MainMenuCharacter2V3",
+   "installed": {
+    "size": [
+     2048,
+     2048
+    ],
+    "alpha_nonzero": 0,
+    "alpha_total": 4194304,
+    "alpha_mean": 0.0
+   },
+   "candidate": {
+    "size": [
+     2048,
+     2048
+    ],
+    "alpha_nonzero": 1110077,
+    "alpha_total": 4194304,
+    "alpha_mean": 67.06
+   },
+   "clean": {
+    "size": [
+     2048,
+     2048
+    ],
+    "alpha_nonzero": 1110077,
+    "alpha_total": 4194304,
+    "alpha_mean": 67.06
+   },
+   "candidate_equals_clean": true
+  },
+  "MainMenuCharacter3V3": {
+   "name": "MainMenuCharacter3V3",
+   "installed": {
+    "size": [
+     1024,
+     2048
+    ],
+    "alpha_nonzero": 0,
+    "alpha_total": 2097152,
+    "alpha_mean": 0.0
+   },
+   "candidate": {
+    "size": [
+     1024,
+     2048
+    ],
+    "alpha_nonzero": 513770,
+    "alpha_total": 2097152,
+    "alpha_mean": 61.755
+   },
+   "clean": {
+    "size": [
+     1024,
+     2048
+    ],
+    "alpha_nonzero": 513770,
+    "alpha_total": 2097152,
+    "alpha_mean": 61.755
+   },
+   "candidate_equals_clean": true
+  },
+  "MainMenuCharacter4V3": {
+   "name": "MainMenuCharacter4V3",
+   "installed": {
+    "size": [
+     2048,
+     2048
+    ],
+    "alpha_nonzero": 0,
+    "alpha_total": 4194304,
+    "alpha_mean": 0.0
+   },
+   "candidate": {
+    "size": [
+     2048,
+     2048
+    ],
+    "alpha_nonzero": 716794,
+    "alpha_total": 4194304,
+    "alpha_mean": 43.272
+   },
+   "clean": {
+    "size": [
+     2048,
+     2048
+    ],
+    "alpha_nonzero": 716794,
+    "alpha_total": 4194304,
+    "alpha_mean": 43.272
+   },
+   "candidate_equals_clean": true
+  },
+  "MainMenuV3Grass": {
+   "name": "MainMenuV3Grass",
+   "installed": {
+    "size": [
+     2048,
+     1152
+    ],
+    "alpha_nonzero": 0,
+    "alpha_total": 2359296,
+    "alpha_mean": 0.0
+   },
+   "candidate": {
+    "size": [
+     2048,
+     1152
+    ],
+    "alpha_nonzero": 283239,
+    "alpha_total": 2359296,
+    "alpha_mean": 23.238
+   },
+   "clean": {
+    "size": [
+     2048,
+     1152
+    ],
+    "alpha_nonzero": 283239,
+    "alpha_total": 2359296,
+    "alpha_mean": 23.238
+   },
+   "candidate_equals_clean": true
+  },
+  "MainMenuV3": {
+   "name": "MainMenuV3",
+   "installed": {
+    "size": [
+     2048,
+     1152
+    ],
+    "alpha_nonzero": 2359296,
+    "alpha_total": 2359296,
+    "alpha_mean": 255.0
+   },
+   "candidate": {
+    "size": [
+     2048,
+     1152
+    ],
+    "alpha_nonzero": 2359296,
+    "alpha_total": 2359296,
+    "alpha_mean": 255.0
+   },
+   "clean": {
+    "size": [
+     2048,
+     1152
+    ],
+    "alpha_nonzero": 2359296,
+    "alpha_total": 2359296,
+    "alpha_mean": 255.0
+   },
+   "candidate_equals_clean": true
+  }
+ },
+ "verification": {
+  "installed_slices_match_patch_new": true,
+  "clean_slices_match_patch_old": true,
+  "xor_revert_on_copy": true,
+  "candidate_textures_equal_clean": true,
+  "candidate_copy_dir": "F:\\dsh-tmp\\menu-anim-fix\\game-menu-fix"
+ },
+ "render_evidence": {
+  "before": "F:/dsh-tmp/menu-anim-fix/out/render/menu-before-current.png",
+  "after_bindpose": "F:/dsh-tmp/menu-anim-fix/out/render/menu-after-bindpose-t0.png",
+  "after_anim_peak": "F:/dsh-tmp/menu-anim-fix/out/render/menu-after-anim-peak.png",
+  "motion_heatmap": "F:/dsh-tmp/menu-anim-fix/out/render/menu-after-motion-heatmap.png",
+  "motion_strip": "F:/dsh-tmp/menu-anim-fix/out/render/menu-after-motion-strip.png",
+  "before_after_sheet": "F:/dsh-tmp/menu-anim-fix/out/render/menu-before-after.png",
+  "metrics": "F:/dsh-tmp/menu-anim-fix/out/render/render-metrics.json"
+ }
+}
