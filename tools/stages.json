@@ -19,12 +19,14 @@
   "bundle-characters-10a.json",
   "bundle-characters-10b.json",
   "bundle-characters-10c.json",
-  "bundle-characters-10d.json"
+  "bundle-characters-10d.json",
+  "bundle-characters-10-fix.json"
  ],
  "additional_chains": [
   [
    "bundle-dlc-characters-dlc-01.json",
-   "bundle-dlc-characters-dlc-02.json"
+   "bundle-dlc-characters-dlc-02.json",
+   "bundle-dlc-characters-dlc-03.json"
   ]
  ]
 }
