@@ -51,11 +51,13 @@ def face_box(art):
     return int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())
 
 
-def draw_mouth(art, point, phase, face_w):
+def draw_mouth(art, point, phase, face_w, variant=0):
     image = art.copy()
     x, y = point
-    radius_x = max(3.0, face_w * 0.045)
-    radius_y = max(1.5, face_w * 0.018)
+    radius_x = max(3.0, face_w * 0.045) * (1.12 if variant else 1.0)
+    radius_y = max(1.5, face_w * 0.018) * (1.15 if variant else 1.0)
+    if variant:
+        x += int(face_w * 0.02)
     shape = Image.new("RGBA", image.size, (0, 0, 0, 0))
     draw = ImageDraw.Draw(shape)
     if phase == 0:
@@ -118,9 +120,32 @@ def main():
             fallback = (int(art.width * args.mouth_x_frac), int(art.height * args.mouth_y_frac))
             fw = max(1, int(art.width * args.face_w_frac))
             count = len(sprites)
-            for index, sprite in enumerate(sprites):
-                phase = 0 if count < 2 else min(3, round(index * 3 / (count - 1)))
-                frame = draw_mouth(art, fallback, phase, fw)
+            phases = []
+            for index in range(count):
+                if count <= 4:
+                    phases.append(0 if count < 2 else min(3, round(index * 3 / (count - 1))))
+                else:
+                    phases.append(index % 4)
+            offsets = [0, max(1, int(art.height * 0.006)), -max(1, int(art.height * 0.006)),
+                       max(2, int(art.height * 0.012))]
+            frames = {}
+            for offset in offsets:
+                frames = {}
+                digests = set()
+                unique = True
+                for index, sprite in enumerate(sprites):
+                    point = (fallback[0], fallback[1] + offset)
+                    variant = 1 if (count > 4 and index >= 4) else 0
+                    frame = draw_mouth(art, point, phases[index], fw, variant)
+                    digest = frame.tobytes()
+                    if digest in digests:
+                        unique = False
+                        break
+                    digests.add(digest)
+                    frames[sprite] = frame
+                if unique:
+                    break
+            for sprite, frame in frames.items():
                 target = output / character / (sprite + ".png")
                 target.parent.mkdir(parents=True, exist_ok=True)
                 frame.save(target)
