@@ -1,0 +1,317 @@
+{
+ "built_at": "2026-12-09 04:13:13",
+ "generator": "F:/dsh-tmp/portrait-gen phase-1 outputs (2026-12-08/09)",
+ "layers": {
+  "face09_facebase": {
+   "source": "F:\\dsh-tmp\\portrait-gen\\face\\Face09\\candidate-1.png",
+   "source_sha256": "f0dc9cbe083586cd99ff990138e8b78cc52de5b02961e9c7c947f799e902735d",
+   "derived_from": "phase-1 candidate line alpha, 2pt iris alignment",
+   "mode": "gray",
+   "box": [
+    516,
+    465,
+    199,
+    168
+   ],
+   "derived_sha256": "2247d52354a19aa683f7f748b601caec97df88db043d61111e9bcb128f6967cc",
+   "derived_pixels_sha256": "db62aeefc0d50e7c6703a7d44a148b1b8a5afeb3822463a1bb1af971b803cd8a",
+   "derived_size": [
+    1300,
+    1300
+   ],
+   "alpha_bbox": [
+    516,
+    499,
+    715,
+    633
+   ],
+   "opaque_pixels": 2034
+  },
+  "face09_eyewhite": {
+   "source": "F:\\dsh-tmp\\portrait-gen\\face\\Face09\\candidate-1.png",
+   "source_sha256": "f0dc9cbe083586cd99ff990138e8b78cc52de5b02961e9c7c947f799e902735d",
+   "derived_from": "phase-1 Face09 candidate re-projected with pprocess alignment",
+   "mode": "white",
+   "grid_crop": [
+    22,
+    39,
+    170,
+    57
+   ],
+   "box": [
+    538,
+    504,
+    170,
+    57
+   ],
+   "mask_pixels": 2439,
+   "sclera_mask_pixels": 1415,
+   "eye_white_mask_pixels": 2439,
+   "derived_sha256": "f40730ab2be8cf4d79a857a68737de0046840b1dccf7bacb24922231826fcb80",
+   "derived_pixels_sha256": "4e13c34b4cd30d6631b56a207a934d5d06617cf10aafbee4aef0693785b389a8",
+   "derived_size": [
+    1300,
+    1300
+   ],
+   "alpha_bbox": [
+    551,
+    512,
+    708,
+    546
+   ],
+   "opaque_pixels": 1658
+  },
+  "face09_eyecolor": {
+   "source": "F:\\dsh-tmp\\portrait-gen\\face\\Face09\\candidate-1.png",
+   "source_sha256": "f0dc9cbe083586cd99ff990138e8b78cc52de5b02961e9c7c947f799e902735d",
+   "derived_from": "phase-1 Face09 candidate re-projected with pprocess alignment",
+   "mode": "gray",
+   "grid_crop": [
+    42,
+    44,
+    137,
+    48
+   ],
+   "box": [
+    558,
+    509,
+    137,
+    48
+   ],
+   "mask_pixels": 1070,
+   "iris_mask_pixels": 1070,
+   "derived_sha256": "1dad2173af8f1b081db1fa931adcebbaaa2150087767d7a84c6ee4321632b28b",
+   "derived_pixels_sha256": "7616caa590176f37c47c1ada1b4fecd9f9ca98e893393d900eee1bfc1fcd2651",
+   "derived_size": [
+    1300,
+    1300
+   ],
+   "alpha_bbox": [
+    564,
+    518,
+    695,
+    543
+   ],
+   "opaque_pixels": 686
+  },
+  "face09_eyeglow": {
+   "source": "F:\\dsh-tmp\\paperdoll-writeback\\evidence\\originals\\face09_eyeglow.png",
+   "source_sha256": "a2d65fab3e91c4599eed6a48cf424490e962576df00b02c7e85146433e941543",
+   "derived_from": "phase-1 candidate had 0 white specular pixels inside the iris; slot keeps the original EyeGlow sprite for this sample",
+   "mode": "white",
+   "box": [
+    550,
+    526,
+    136,
+    20
+   ],
+   "mask_pixels": 181,
+   "derived_sha256": "6822b043184d350224f153131d704a689d788f02c82deddf83297dfc9644c360",
+   "derived_pixels_sha256": "de43aaccd735b84dc5b4473b071214c4bab874ab77a6a9951688aa9619aa9dee",
+   "derived_size": [
+    1300,
+    1300
+   ],
+   "alpha_bbox": [
+    552,
+    528,
+    684,
+    544
+   ],
+   "opaque_pixels": 181
+  },
+  "_alignment": {
+   "method": "two-point iris centroid -> game EyeColor centroids",
+   "matrix": [
+    4.1402394944805785,
+    0.027728329652150604,
+    32.843774519808505,
+    -0.027728329652150604,
+    4.1402394944805785,
+    231.39043353065819
+   ],
+   "scale": 0.24152650476612558,
+   "rotation_deg": 0.383719954269045,
+   "source_points": [
+    [
+     291.70862884160755,
+     509.0598896769109
+    ],
+    [
+     733.1503127443315,
+     508.91282251759185
+    ]
+   ],
+   "target_points": [
+    [
+     62.07218167072182,
+     67.48175182481761
+    ],
+    [
+     168.68989547038328,
+     68.16027874564469
+    ]
+   ],
+   "game_iris_blobs": [
+    {
+     "n": 1233,
+     "cx": 20.07,
+     "cy": 23.48
+    },
+    {
+     "n": 287,
+     "cx": 126.69,
+     "cy": 24.16
+    }
+   ],
+   "phase1_align_scale": 0.4437,
+   "phase1_issue": "pprocess eye detection left the irises at the face-grid edges; the four face slots would be empty"
+  },
+  "hair07_front": {
+   "source": "F:\\dsh-tmp\\portrait-gen\\hair\\Hair_07\\processed-Female_Front.png",
+   "source_sha256": "5aaf3bccf5077736849c86d632b062e1ce94d5d2d20bd98bd0d100a3e5a3959c",
+   "mode": "gray",
+   "box": [
+    304,
+    242,
+    303,
+    298
+   ],
+   "derived_sha256": "c83b7981a190fd13ccdcee3261cede50be1ccd335521137b058240182502a15c",
+   "derived_pixels_sha256": "7eb642e539c6c4247b73a9f9482d24e7380c1ec0241b85f0250ff291bb12f52e",
+   "derived_size": [
+    1024,
+    1024
+   ],
+   "alpha_bbox": [
+    304,
+    242,
+    607,
+    540
+   ],
+   "opaque_pixels": 38414
+  },
+  "hair07_shadow": {
+   "source": "F:\\dsh-tmp\\portrait-gen\\hair\\Hair_07\\processed-shadow.png",
+   "source_sha256": "145c64d68dde7990a6e2ef65de3c9df009d1dc693058a253f9099d8c2689cd27",
+   "mode": "white",
+   "box": [
+    378,
+    310,
+    186,
+    110
+   ],
+   "derived_sha256": "eed437113033aff533f1a396bd01019f94a2863fbd914f74221df794e780e317",
+   "derived_pixels_sha256": "e88115894ea39b9e64e4bd6a6415f4a6a437b8866dda2d2232405bae744b45a3",
+   "derived_size": [
+    1024,
+    1024
+   ],
+   "alpha_bbox": [
+    378,
+    310,
+    564,
+    396
+   ],
+   "opaque_pixels": 1785
+  },
+  "hair07_glow": {
+   "source": "F:\\dsh-tmp\\portrait-gen\\hair\\Hair_07\\processed-glow.png",
+   "source_sha256": "3a76740721be4457f31a04bc0b3fa06fc9ea7d3c54867716c303f8249d7ddb9e",
+   "mode": "white",
+   "box": [
+    311,
+    279,
+    295,
+    129
+   ],
+   "derived_sha256": "201039109ba02787df763c3bbdaf46125b73ef33a43a7e2d798a85783317689e",
+   "derived_pixels_sha256": "bd47513920e05b9ca769de5d280f2a58006c787951d1c373d5bf8a959fbda2bc",
+   "derived_size": [
+    1024,
+    1024
+   ],
+   "alpha_bbox": [
+    411,
+    280,
+    606,
+    376
+   ],
+   "opaque_pixels": 242
+  },
+  "priest_body": {
+   "source": "F:\\dsh-tmp\\portrait-gen\\body\\PriestFemalePortrait\\processed.png",
+   "source_sha256": "68febc27bd9bab0bb9b1a8a7891b80acf3a9cd54ffa6f24ddfde2a1f340e61a9",
+   "mode": "none",
+   "box": [
+    175,
+    89,
+    1020,
+    1211
+   ],
+   "derived_sha256": "b1c3648e41a3151432d7c3ac3b2d06877db5c92a0c4c816ec86295734444cd5f",
+   "derived_pixels_sha256": "d984b691ee9a1eeb469c12e3305eb7ec55728b409cdd5deb90085e7aa9dcc48b",
+   "derived_size": [
+    1300,
+    1300
+   ],
+   "alpha_bbox": [
+    177,
+    91,
+    1192,
+    1300
+   ],
+   "opaque_pixels": 428267
+  },
+  "priest_skinbase": {
+   "source": "F:\\dsh-tmp\\portrait-gen\\body\\PriestFemalePortrait\\processed-skinbase.png",
+   "source_sha256": "09959d182ad17b066f4722dac5fb32608e1da1582977cb660cbc6dcc42b777f9",
+   "mode": "white",
+   "box": [
+    489,
+    495,
+    478,
+    509
+   ],
+   "derived_sha256": "5763bd7746385493fdd610ab54b8fc202dc16a15f79a58cf29655db96ee12ac6",
+   "derived_pixels_sha256": "9daf677dc091c2af1fd9d2ae224bb7c418ffa5f1dad79e56ac957361a3654c4c",
+   "derived_size": [
+    1300,
+    1300
+   ],
+   "alpha_bbox": [
+    489,
+    718,
+    967,
+    1004
+   ],
+   "opaque_pixels": 15057
+  },
+  "priest_skinshade": {
+   "source": "F:\\dsh-tmp\\portrait-gen\\body\\PriestFemalePortrait\\processed-skinshade.png",
+   "source_sha256": "5cf1847e254a2cde0883ea60cc4f6f46d88fbbcb064129339246c17ddabed408",
+   "mode": "white",
+   "box": [
+    490,
+    496,
+    476,
+    508
+   ],
+   "derived_sha256": "5161e0fd8ce8d6dbe924e8f7e96d0dcd87b0c5c60bbc62059da4c5c85002e0f3",
+   "derived_pixels_sha256": "a668080b30387cdbe0b479cad2654e828878247d43cfb94ae737416776654d2c",
+   "derived_size": [
+    1300,
+    1300
+   ],
+   "alpha_bbox": [
+    490,
+    718,
+    966,
+    1004
+   ],
+   "opaque_pixels": 4653
+  }
+ },
+ "bindings": "F:\\dsh-tmp\\paperdoll-writeback\\bindings.json",
+ "parts": 10
+}

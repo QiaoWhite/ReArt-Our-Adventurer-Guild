@@ -1,0 +1,116 @@
+{
+ "stage": "paperdoll-parts-01",
+ "payload": "F:\\Program Files\\Steam\\steamapps\\common\\Our Adventurer Guild\\GuildRepaint\\tools\\payload",
+ "base": "F:\\dsh-tmp\\portrait-integrate\\work\\state-base",
+ "clean": "F:\\dsh-tmp\\guild-clean\\Our Adventuring Guild_Data",
+ "counts": {
+  "append": 2,
+  "update-with-legacy": 2
+ },
+ "rows": [
+  {
+   "texture": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "file": "resources.assets.resS",
+   "offset": 197955840,
+   "size": 5592432,
+   "stage_key": "paperdoll-parts-01-resources.assets-p223-197955840.z",
+   "base_sha_ok": true,
+   "final_sha_ok": true,
+   "status": "append",
+   "merge_row": [
+    "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "resources.assets.resS",
+    197955840,
+    5592432,
+    "74d8acaa642e2f20758ba99491ef0fe5f9844ee8549e0c272301927edfe6233f",
+    "efa0f5381abe443bf98854ba3363c3b575576918cbe1c4c4723a6333e939a3a6",
+    "paperdoll-parts-01-197955840.z"
+   ],
+   "clean_matches_base": true
+  },
+  {
+   "texture": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "file": "resources.assets.resS",
+   "offset": 365728672,
+   "size": 5592432,
+   "stage_key": "paperdoll-parts-01-resources.assets-p245-365728672.z",
+   "base_sha_ok": true,
+   "final_sha_ok": true,
+   "status": "append",
+   "merge_row": [
+    "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "resources.assets.resS",
+    365728672,
+    5592432,
+    "02b3b62d1695e9a8522023f6f1e68acbcb7ea1caff2bcee9560827108367329d",
+    "872215a16b5ca85a2a9bae61b80caf776e0d33dbaad07ba74a4bc24fdfe23a98",
+    "paperdoll-parts-01-365728672.z"
+   ],
+   "clean_matches_base": true
+  },
+  {
+   "texture": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+   "file": "sharedassets2.assets.resS",
+   "offset": 46683216,
+   "size": 699088,
+   "stage_key": "paperdoll-parts-01-sharedassets2.assets-p91-46683216.z",
+   "base_sha_ok": true,
+   "final_sha_ok": true,
+   "shipped": {
+    "key": "sharedassets2-91.z",
+    "old": "f4f5bcc8216ed3eab3c5fcbf25046cedb54ac5f873cba327517e17b52280339c",
+    "new": "32d2d17f532dfe0f4ffe8fab574f9a6db5767bafffafce79eeac8f741511e29a",
+    "known_legacy": false
+   },
+   "shipped_patch_ok": true,
+   "clean_matches_shipped_old": true,
+   "status": "update-with-legacy",
+   "legacy": {
+    "file": "legacy-sharedassets2-91.z",
+    "previous_new": "32d2d17f532dfe0f4ffe8fab574f9a6db5767bafffafce79eeac8f741511e29a",
+    "clean_ok": true
+   },
+   "merge_row": [
+    "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+    "sharedassets2.assets.resS",
+    46683216,
+    699088,
+    "f4f5bcc8216ed3eab3c5fcbf25046cedb54ac5f873cba327517e17b52280339c",
+    "78bf429328cacf944704da07e3053197db66cac680dcf790d311e0c00c466515",
+    "sharedassets2-91.z"
+   ]
+  },
+  {
+   "texture": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+   "file": "sharedassets2.assets.resS",
+   "offset": 71150128,
+   "size": 174800,
+   "stage_key": "paperdoll-parts-01-sharedassets2.assets-p95-71150128.z",
+   "base_sha_ok": true,
+   "final_sha_ok": true,
+   "shipped": {
+    "key": "sharedassets2-95.z",
+    "old": "77a6452cea69519cd06ad2901ba9a351d450038ef3509ccffe1149e659d4ae07",
+    "new": "466a5214994b50a3ac997f6f1a6a9f0213cb07faf1baf5b2732dca2619074005",
+    "known_legacy": false
+   },
+   "shipped_patch_ok": true,
+   "clean_matches_shipped_old": true,
+   "status": "update-with-legacy",
+   "legacy": {
+    "file": "legacy-sharedassets2-95.z",
+    "previous_new": "466a5214994b50a3ac997f6f1a6a9f0213cb07faf1baf5b2732dca2619074005",
+    "clean_ok": true
+   },
+   "merge_row": [
+    "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+    "sharedassets2.assets.resS",
+    71150128,
+    174800,
+    "77a6452cea69519cd06ad2901ba9a351d450038ef3509ccffe1149e659d4ae07",
+    "09ab660a9f487ce63db53cbbc77cb23a44e9ac4ea78e909ab5eda02194ed5684",
+    "sharedassets2-95.z"
+   ]
+  }
+ ]
+}

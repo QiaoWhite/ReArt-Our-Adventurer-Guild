@@ -1,0 +1,1220 @@
+{
+ "stage": "paperdoll-parts-01",
+ "created": "2026-12-09 04:12:44",
+ "stage_sha256": "5f6a48c4b7fa40276c1686ffd960e8e8bfe55acc6cbab7cb7a3f707cfcfe4b70",
+ "stage_size": 166295,
+ "rows": [
+  {
+   "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "stream": "resources.assets.resS",
+   "offset": 197955840,
+   "size": 5592432,
+   "old": "74d8acaa642e2f20758ba99491ef0fe5f9844ee8549e0c272301927edfe6233f",
+   "new": "efa0f5381abe443bf98854ba3363c3b575576918cbe1c4c4723a6333e939a3a6",
+   "patch": "paperdoll-parts-01-resources.assets-p223-197955840.z",
+   "patch_bytes": 381072,
+   "container": "sharedassets2.assets",
+   "page_path_id": 95,
+   "width": 256,
+   "height": 512,
+   "format": 12,
+   "mips": 10
+  },
+  {
+   "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "stream": "resources.assets.resS",
+   "offset": 365728672,
+   "size": 5592432,
+   "old": "02b3b62d1695e9a8522023f6f1e68acbcb7ea1caff2bcee9560827108367329d",
+   "new": "872215a16b5ca85a2a9bae61b80caf776e0d33dbaad07ba74a4bc24fdfe23a98",
+   "patch": "paperdoll-parts-01-resources.assets-p245-365728672.z",
+   "patch_bytes": 90309,
+   "container": "sharedassets2.assets",
+   "page_path_id": 91,
+   "width": 512,
+   "height": 1024,
+   "format": 12,
+   "mips": 11
+  },
+  {
+   "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+   "stream": "sharedassets2.assets.resS",
+   "offset": 46683216,
+   "size": 699088,
+   "old": "32d2d17f532dfe0f4ffe8fab574f9a6db5767bafffafce79eeac8f741511e29a",
+   "new": "78bf429328cacf944704da07e3053197db66cac680dcf790d311e0c00c466515",
+   "patch": "paperdoll-parts-01-sharedassets2.assets-p91-46683216.z",
+   "patch_bytes": 73325,
+   "container": "resources.assets",
+   "page_path_id": 223,
+   "width": 2048,
+   "height": 2048,
+   "format": 12,
+   "mips": 12
+  },
+  {
+   "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+   "stream": "sharedassets2.assets.resS",
+   "offset": 71150128,
+   "size": 174800,
+   "old": "466a5214994b50a3ac997f6f1a6a9f0213cb07faf1baf5b2732dca2619074005",
+   "new": "09ab660a9f487ce63db53cbbc77cb23a44e9ac4ea78e909ab5eda02194ed5684",
+   "patch": "paperdoll-parts-01-sharedassets2.assets-p95-71150128.z",
+   "patch_bytes": 19760,
+   "container": "resources.assets",
+   "page_path_id": 245,
+   "width": 2048,
+   "height": 2048,
+   "format": 12,
+   "mips": 12
+  }
+ ],
+ "patch_total": 564466,
+ "file_hashes": {
+  "resources.assets.resS": {
+   "old": "847786ae41a96165f98e64f6a735c52049bffc693185f3d75f57e1663b0e15b8",
+   "new": "033acb2f1dc7a1114294f32a9bbc6f2438f35950e8f21c4201039278ceeec28a",
+   "changed_bytes": 8552881,
+   "size": 563917968
+  },
+  "sharedassets2.assets.resS": {
+   "old": "488553e4b14802233b99d950216893f2f1354d186d0e05b649e298c9092e74a4",
+   "new": "af86b4bcfb7500628884b737560d4c97825a2e9eb47afad7b9481d526b5e46ff",
+   "changed_bytes": 320526,
+   "size": 451186736
+  }
+ },
+ "sprites": [
+  {
+   "id": "face09_eyewhite",
+   "sprite": "Face09_Female_EyeWhiteBase",
+   "sprite_path_id": 1832,
+   "page_path_id": 95,
+   "render_key": {
+    "guid_words": [
+     1926374761,
+     1246318676,
+     688605074,
+     3926540565
+    ],
+    "local_id": 21300000
+   },
+   "role": "eye_white",
+   "mask": "white",
+   "rect": [
+    0.03,
+    172.03,
+    169.93,
+    56.9
+   ],
+   "image_sha": "4e13c34b4cd30d6631b56a207a934d5d06617cf10aafbee4aef0693785b389a8"
+  },
+  {
+   "id": "face09_eyecolor",
+   "sprite": "Face09_Female_EyeColor",
+   "sprite_path_id": 1417,
+   "page_path_id": 95,
+   "render_key": {
+    "guid_words": [
+     1867740355,
+     1320691412,
+     2493086337,
+     2767420320
+    ],
+    "local_id": 21300000
+   },
+   "role": "eye_color",
+   "mask": "gray",
+   "rect": [
+    0.08,
+    233.03,
+    136.85,
+    47.9
+   ],
+   "image_sha": "7616caa590176f37c47c1ada1b4fecd9f9ca98e893393d900eee1bfc1fcd2651"
+  },
+  {
+   "id": "face09_facebase",
+   "sprite": "Face09_FemalePortrait_Base",
+   "sprite_path_id": 1914,
+   "page_path_id": 95,
+   "render_key": {
+    "guid_words": [
+     825792106,
+     1217620524,
+     930210442,
+     713364495
+    ],
+    "local_id": 21300000
+   },
+   "role": "face_base",
+   "mask": "gray",
+   "rect": [
+    0.08,
+    0.08,
+    198.9,
+    167.85
+   ],
+   "image_sha": "db62aeefc0d50e7c6703a7d44a148b1b8a5afeb3822463a1bb1af971b803cd8a"
+  },
+  {
+   "id": "face09_eyeglow",
+   "sprite": "Face09_FemalePortrait_EyeGlow",
+   "sprite_path_id": 2076,
+   "page_path_id": 95,
+   "render_key": {
+    "guid_words": [
+     2168731836,
+     1264650598,
+     2990777753,
+     1862064823
+    ],
+    "local_id": 21300000
+   },
+   "role": "eye_glow",
+   "mask": "white",
+   "rect": [
+    0.08,
+    285.03,
+    135.85,
+    19.95
+   ],
+   "image_sha": "de43aaccd735b84dc5b4473b071214c4bab874ab77a6a9951688aa9619aa9dee"
+  },
+  {
+   "id": "hair07_shadow",
+   "sprite": "Hair_07_Portrait_Female_Shadow",
+   "sprite_path_id": 1441,
+   "page_path_id": 91,
+   "render_key": {
+    "guid_words": [
+     3489316388,
+     1296385357,
+     3571835795,
+     163617168
+    ],
+    "local_id": 21300000
+   },
+   "role": "hair_shadow",
+   "mask": "white",
+   "rect": [
+    307.04,
+    0.08,
+    185.93,
+    109.87
+   ],
+   "image_sha": "e88115894ea39b9e64e4bd6a6415f4a6a437b8866dda2d2232405bae744b45a3"
+  },
+  {
+   "id": "hair07_front",
+   "sprite": "Hair_07_Portrait_Female_Front_Base",
+   "sprite_path_id": 1220,
+   "page_path_id": 91,
+   "render_key": {
+    "guid_words": [
+     3533322497,
+     1186022565,
+     4037632651,
+     3391559160
+    ],
+    "local_id": 21300000
+   },
+   "role": "hair_base",
+   "mask": "gray",
+   "rect": [
+    0.08,
+    302.08,
+    302.85,
+    297.85
+   ],
+   "image_sha": "7eb642e539c6c4247b73a9f9482d24e7380c1ec0241b85f0250ff291bb12f52e"
+  },
+  {
+   "id": "hair07_glow",
+   "sprite": "Hair_07_Portrait_Female_Glow",
+   "sprite_path_id": 1863,
+   "page_path_id": 91,
+   "render_key": {
+    "guid_words": [
+     181822425,
+     1252151223,
+     3594162351,
+     729353738
+    ],
+    "local_id": 21300000
+   },
+   "role": "hair_glow",
+   "mask": "white",
+   "rect": [
+    0.04,
+    604.08,
+    294.88,
+    128.85
+   ],
+   "image_sha": "bd47513920e05b9ca769de5d280f2a58006c787951d1c373d5bf8a959fbda2bc"
+  },
+  {
+   "id": "priest_body",
+   "sprite": "PriestFemalePortrait",
+   "sprite_path_id": 2826,
+   "page_path_id": 223,
+   "render_key": {
+    "guid_words": [
+     4083049268,
+     1133094412,
+     940691902,
+     3109653878
+    ],
+    "local_id": 21300000
+   },
+   "role": "body",
+   "mask": "none",
+   "rect": [
+    0.08,
+    0.0,
+    1019.85,
+    1210.92
+   ],
+   "image_sha": "d984b691ee9a1eeb469c12e3305eb7ec55728b409cdd5deb90085e7aa9dcc48b"
+  },
+  {
+   "id": "priest_skinbase",
+   "sprite": "PriestFemalePortrait_SkinColorBase",
+   "sprite_path_id": 3009,
+   "page_path_id": 245,
+   "render_key": {
+    "guid_words": [
+     1747866822,
+     1271328317,
+     1455613344,
+     713317069
+    ],
+    "local_id": 21300000
+   },
+   "role": "skinbase",
+   "mask": "white",
+   "rect": [
+    789.08,
+    1025.08,
+    477.85,
+    508.89
+   ],
+   "image_sha": "9daf677dc091c2af1fd9d2ae224bb7c418ffa5f1dad79e56ac957361a3654c4c"
+  },
+  {
+   "id": "priest_skinshade",
+   "sprite": "PriestFemalePortrait_SkinColorShade",
+   "sprite_path_id": 3501,
+   "page_path_id": 245,
+   "render_key": {
+    "guid_words": [
+     2855236157,
+     1099788106,
+     625686685,
+     2568258162
+    ],
+    "local_id": 21300000
+   },
+   "role": "skinshade",
+   "mask": "white",
+   "rect": [
+    1275.03,
+    1025.08,
+    475.9,
+    507.89
+   ],
+   "image_sha": "a668080b30387cdbe0b479cad2654e828878247d43cfb94ae737416776654d2c"
+  }
+ ],
+ "mask": [
+  {
+   "id": "face09_eyewhite",
+   "sprite": "Face09_Female_EyeWhiteBase",
+   "role": "eye_white",
+   "mode": "white",
+   "opaque_pixels": 1658,
+   "rgb_spread_mean": 0.0,
+   "rgb_spread_max": 0,
+   "gray_fraction": 1.0,
+   "white_fraction": 1.0,
+   "dark_fraction": 0.0,
+   "luma_mean": 255.0,
+   "alpha_mean": 255.0,
+   "luma_delta_vs_original": 0.0,
+   "alpha_corr_original": 0.4137,
+   "checks": {
+    "white_rgb_255": true
+   }
+  },
+  {
+   "id": "face09_eyecolor",
+   "sprite": "Face09_Female_EyeColor",
+   "role": "eye_color",
+   "mode": "gray",
+   "opaque_pixels": 686,
+   "rgb_spread_mean": 2.01,
+   "rgb_spread_max": 6,
+   "gray_fraction": 0.9956,
+   "white_fraction": 0.0,
+   "dark_fraction": 0.0598,
+   "luma_mean": 144.7,
+   "alpha_mean": 255.0,
+   "luma_delta_vs_original": -20.3,
+   "alpha_corr_original": 0.3682,
+   "checks": {
+    "gray_no_chroma": true,
+    "no_baked_tint": true
+   }
+  },
+  {
+   "id": "face09_facebase",
+   "sprite": "Face09_FemalePortrait_Base",
+   "role": "face_base",
+   "mode": "gray",
+   "opaque_pixels": 1963,
+   "rgb_spread_mean": 2.31,
+   "rgb_spread_max": 4,
+   "gray_fraction": 1.0,
+   "white_fraction": 0.0,
+   "dark_fraction": 1.0,
+   "luma_mean": 29.6,
+   "alpha_mean": 220.9,
+   "luma_delta_vs_original": 29.6,
+   "alpha_corr_original": 0.2563,
+   "checks": {
+    "gray_no_chroma": true,
+    "no_baked_tint": true
+   }
+  },
+  {
+   "id": "face09_eyeglow",
+   "sprite": "Face09_FemalePortrait_EyeGlow",
+   "role": "eye_glow",
+   "mode": "white",
+   "opaque_pixels": 181,
+   "rgb_spread_mean": 0.0,
+   "rgb_spread_max": 0,
+   "gray_fraction": 1.0,
+   "white_fraction": 1.0,
+   "dark_fraction": 0.0,
+   "luma_mean": 255.0,
+   "alpha_mean": 163.9,
+   "luma_delta_vs_original": 0.0,
+   "alpha_corr_original": 1.0,
+   "checks": {
+    "white_rgb_255": true
+   }
+  },
+  {
+   "id": "hair07_shadow",
+   "sprite": "Hair_07_Portrait_Female_Shadow",
+   "role": "hair_shadow",
+   "mode": "white",
+   "opaque_pixels": 1635,
+   "rgb_spread_mean": 0.02,
+   "rgb_spread_max": 4,
+   "gray_fraction": 1.0,
+   "white_fraction": 0.9957,
+   "dark_fraction": 0.0,
+   "luma_mean": 255.0,
+   "alpha_mean": 177.9,
+   "luma_delta_vs_original": -0.0,
+   "alpha_corr_original": 0.0175,
+   "checks": {
+    "white_rgb_255": true
+   }
+  },
+  {
+   "id": "hair07_front",
+   "sprite": "Hair_07_Portrait_Female_Front_Base",
+   "role": "hair_base",
+   "mode": "gray",
+   "opaque_pixels": 37760,
+   "rgb_spread_mean": 1.91,
+   "rgb_spread_max": 8,
+   "gray_fraction": 0.9999,
+   "white_fraction": 0.0482,
+   "dark_fraction": 0.1213,
+   "luma_mean": 189.3,
+   "alpha_mean": 239.7,
+   "luma_delta_vs_original": 11.1,
+   "alpha_corr_original": 0.3456,
+   "checks": {
+    "gray_no_chroma": true,
+    "no_baked_tint": true
+   }
+  },
+  {
+   "id": "hair07_glow",
+   "sprite": "Hair_07_Portrait_Female_Glow",
+   "role": "hair_glow",
+   "mode": "white",
+   "opaque_pixels": 224,
+   "rgb_spread_mean": 0.0,
+   "rgb_spread_max": 0,
+   "gray_fraction": 1.0,
+   "white_fraction": 1.0,
+   "dark_fraction": 0.0,
+   "luma_mean": 255.0,
+   "alpha_mean": 76.1,
+   "luma_delta_vs_original": 0.0,
+   "alpha_corr_original": 0.0086,
+   "checks": {
+    "white_rgb_255": true
+   }
+  },
+  {
+   "id": "priest_body",
+   "sprite": "PriestFemalePortrait",
+   "role": "body",
+   "mode": "none",
+   "opaque_pixels": 428238,
+   "rgb_spread_mean": 68.96,
+   "rgb_spread_max": 243,
+   "gray_fraction": 0.3036,
+   "white_fraction": 0.1739,
+   "dark_fraction": 0.1983,
+   "luma_mean": 146.5,
+   "alpha_mean": 250.7,
+   "luma_delta_vs_original": -21.1,
+   "alpha_corr_original": 0.9994,
+   "checks": {}
+  },
+  {
+   "id": "priest_skinbase",
+   "sprite": "PriestFemalePortrait_SkinColorBase",
+   "role": "skinbase",
+   "mode": "white",
+   "opaque_pixels": 15057,
+   "rgb_spread_mean": 0.0,
+   "rgb_spread_max": 0,
+   "gray_fraction": 1.0,
+   "white_fraction": 1.0,
+   "dark_fraction": 0.0,
+   "luma_mean": 255.0,
+   "alpha_mean": 255.0,
+   "luma_delta_vs_original": 0.0,
+   "alpha_corr_original": -0.1109,
+   "checks": {
+    "white_rgb_255": true
+   }
+  },
+  {
+   "id": "priest_skinshade",
+   "sprite": "PriestFemalePortrait_SkinColorShade",
+   "role": "skinshade",
+   "mode": "white",
+   "opaque_pixels": 4653,
+   "rgb_spread_mean": 0.0,
+   "rgb_spread_max": 0,
+   "gray_fraction": 1.0,
+   "white_fraction": 1.0,
+   "dark_fraction": 0.0,
+   "luma_mean": 255.0,
+   "alpha_mean": 255.0,
+   "luma_delta_vs_original": -0.0,
+   "alpha_corr_original": -0.026,
+   "checks": {
+    "white_rgb_255": true
+   }
+  }
+ ],
+ "neighbours": [
+  {
+   "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+   "page_path_id": 95,
+   "unexpected": 0,
+   "low_mip": 0,
+   "referrers": 4
+  },
+  {
+   "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+   "page_path_id": 91,
+   "unexpected": 0,
+   "low_mip": 0,
+   "referrers": 6
+  },
+  {
+   "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "page_path_id": 223,
+   "unexpected": 0,
+   "low_mip": 0,
+   "referrers": 19
+  },
+  {
+   "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "page_path_id": 245,
+   "unexpected": 0,
+   "low_mip": 0,
+   "referrers": 32
+  }
+ ],
+ "mips": [
+  {
+   "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+   "levels_changed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "levels": 10,
+   "decoded_level": 4,
+   "outside_diff": 0
+  },
+  {
+   "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+   "levels_changed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "levels": 11,
+   "decoded_level": 4,
+   "outside_diff": 0
+  },
+  {
+   "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "levels_changed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "levels": 12,
+   "decoded_level": 4,
+   "outside_diff": 0
+  },
+  {
+   "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "levels_changed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "levels": 12,
+   "decoded_level": 4,
+   "outside_diff": 0
+  }
+ ],
+ "disk": {
+  "resources.assets.resS": {
+   "forward_ok": true,
+   "reverse_ok": true,
+   "decode_ok": true
+  },
+  "sharedassets2.assets.resS": {
+   "forward_ok": true,
+   "reverse_ok": true,
+   "decode_ok": true
+  }
+ },
+ "alignment": [
+  {
+   "id": "face09_eyewhite",
+   "sprite": "Face09_Female_EyeWhiteBase",
+   "roundtrip": {
+    "centroid_dx_px": 0.0,
+    "centroid_dy_px": 0.0,
+    "alpha_iou": 1.0
+   },
+   "vs_original": {
+    "offset_dx_px": 5,
+    "offset_dy_px": -1,
+    "best_iou": 0.3514,
+    "zero_shift_iou": 0.3391
+   }
+  },
+  {
+   "id": "face09_eyecolor",
+   "sprite": "Face09_Female_EyeColor",
+   "roundtrip": {
+    "centroid_dx_px": 0.0,
+    "centroid_dy_px": 0.0,
+    "alpha_iou": 1.0
+   },
+   "vs_original": {
+    "offset_dx_px": -5,
+    "offset_dy_px": -3,
+    "best_iou": 0.308,
+    "zero_shift_iou": 0.2664
+   }
+  },
+  {
+   "id": "face09_facebase",
+   "sprite": "Face09_FemalePortrait_Base",
+   "roundtrip": {
+    "centroid_dx_px": -0.006,
+    "centroid_dy_px": 0.162,
+    "alpha_iou": 0.9729
+   },
+   "vs_original": {
+    "offset_dx_px": -5,
+    "offset_dy_px": 0,
+    "best_iou": 0.1964,
+    "zero_shift_iou": 0.1666
+   }
+  },
+  {
+   "id": "face09_eyeglow",
+   "sprite": "Face09_FemalePortrait_EyeGlow",
+   "roundtrip": {
+    "centroid_dx_px": 0.0,
+    "centroid_dy_px": 0.0,
+    "alpha_iou": 1.0
+   },
+   "vs_original": {
+    "offset_dx_px": 0,
+    "offset_dy_px": 0,
+    "best_iou": 1.0,
+    "zero_shift_iou": 1.0
+   }
+  },
+  {
+   "id": "hair07_shadow",
+   "sprite": "Hair_07_Portrait_Female_Shadow",
+   "roundtrip": {
+    "centroid_dx_px": 0.79,
+    "centroid_dy_px": 0.076,
+    "alpha_iou": 0.9271
+   },
+   "vs_original": {
+    "offset_dx_px": -4,
+    "offset_dy_px": -3,
+    "best_iou": 0.0832,
+    "zero_shift_iou": 0.0517
+   }
+  },
+  {
+   "id": "hair07_front",
+   "sprite": "Hair_07_Portrait_Female_Front_Base",
+   "roundtrip": {
+    "centroid_dx_px": -0.238,
+    "centroid_dy_px": 1.083,
+    "alpha_iou": 0.988
+   },
+   "vs_original": {
+    "offset_dx_px": -12,
+    "offset_dy_px": -3,
+    "best_iou": 0.4335,
+    "zero_shift_iou": 0.4128
+   }
+  },
+  {
+   "id": "hair07_glow",
+   "sprite": "Hair_07_Portrait_Female_Glow",
+   "roundtrip": {
+    "centroid_dx_px": 0.817,
+    "centroid_dy_px": 0.479,
+    "alpha_iou": 0.9695
+   },
+   "vs_original": {
+    "offset_dx_px": 2,
+    "offset_dy_px": -12,
+    "best_iou": 0.0193,
+    "zero_shift_iou": 0.0122
+   }
+  },
+  {
+   "id": "priest_body",
+   "sprite": "PriestFemalePortrait",
+   "roundtrip": {
+    "centroid_dx_px": 0.006,
+    "centroid_dy_px": -0.0,
+    "alpha_iou": 1.0
+   },
+   "vs_original": {
+    "offset_dx_px": 0,
+    "offset_dy_px": 0,
+    "best_iou": 1.0,
+    "zero_shift_iou": 1.0
+   }
+  },
+  {
+   "id": "priest_skinbase",
+   "sprite": "PriestFemalePortrait_SkinColorBase",
+   "roundtrip": {
+    "centroid_dx_px": 0.0,
+    "centroid_dy_px": 0.0,
+    "alpha_iou": 1.0
+   },
+   "vs_original": {
+    "offset_dx_px": -12,
+    "offset_dy_px": -12,
+    "best_iou": 0.0129,
+    "zero_shift_iou": 0.0025
+   }
+  },
+  {
+   "id": "priest_skinshade",
+   "sprite": "PriestFemalePortrait_SkinColorShade",
+   "roundtrip": {
+    "centroid_dx_px": 0.0,
+    "centroid_dy_px": 0.0,
+    "alpha_iou": 1.0
+   },
+   "vs_original": {
+    "offset_dx_px": -12,
+    "offset_dy_px": 12,
+    "best_iou": 0.0217,
+    "zero_shift_iou": 0.0043
+   }
+  }
+ ],
+ "composite": {
+  "recipe": {
+   "gender": "FEMALE",
+   "face": "Face09",
+   "hair": "Hair_07",
+   "skin": "PALE",
+   "hair_rgb": [
+    0.29,
+    0.3,
+    0.32,
+    1.0
+   ],
+   "eye_rgb": [
+    0.1,
+    0.55,
+    0.5,
+    1.0
+   ],
+   "body": "PriestFemalePortrait",
+   "body_atlas_path_id": 18559
+  },
+  "sheet": "F:\\dsh-tmp\\paperdoll-writeback\\out\\compare\\paperdoll-parts-01-before-after.jpg",
+  "diff": "F:\\dsh-tmp\\paperdoll-writeback\\out\\compare\\paperdoll-parts-01-diff.jpg",
+  "avatar": "F:\\dsh-tmp\\paperdoll-writeback\\out\\compare\\paperdoll-parts-01-avatar-before-after.jpg",
+  "panel64": "F:\\dsh-tmp\\paperdoll-writeback\\out\\compare\\paperdoll-parts-01-panel64.jpg",
+  "avatar_changed_fraction": 0.29188,
+  "avatar_mean_abs_delta": 18.13
+ },
+ "composition": {
+  "pages": 4,
+  "page_name_collisions": {},
+  "deduped_identical_bindings": [],
+  "warnings": [],
+  "checks": {
+   "sprite_identity": "path_id + page identity",
+   "rect_overlap": "rejected",
+   "page_stream_ranges": "rejected",
+   "duplicate_identity": "identical merged, conflicting rejected"
+  },
+  "pages_detail": [
+   {
+    "identity": [
+     "sharedassets2.assets",
+     95
+    ],
+    "name": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+    "container": "sharedassets2.assets",
+    "page_h": 512,
+    "rects": [
+     [
+      0,
+      172,
+      170,
+      57
+     ],
+     [
+      0,
+      233,
+      137,
+      48
+     ],
+     [
+      0,
+      0,
+      199,
+      168
+     ],
+     [
+      0,
+      285,
+      136,
+      20
+     ]
+    ],
+    "boxes": [
+     [
+      0,
+      283,
+      170,
+      57
+     ],
+     [
+      0,
+      231,
+      137,
+      48
+     ],
+     [
+      0,
+      344,
+      199,
+      168
+     ],
+     [
+      0,
+      207,
+      136,
+      20
+     ]
+    ],
+    "jobs": [
+     "face09_eyewhite",
+     "face09_eyecolor",
+     "face09_facebase",
+     "face09_eyeglow"
+    ]
+   },
+   {
+    "identity": [
+     "sharedassets2.assets",
+     91
+    ],
+    "name": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+    "container": "sharedassets2.assets",
+    "page_h": 1024,
+    "rects": [
+     [
+      307,
+      0,
+      186,
+      110
+     ],
+     [
+      0,
+      302,
+      303,
+      298
+     ],
+     [
+      0,
+      604,
+      295,
+      129
+     ]
+    ],
+    "boxes": [
+     [
+      307,
+      914,
+      186,
+      110
+     ],
+     [
+      0,
+      424,
+      303,
+      298
+     ],
+     [
+      0,
+      291,
+      295,
+      129
+     ]
+    ],
+    "jobs": [
+     "hair07_shadow",
+     "hair07_front",
+     "hair07_glow"
+    ]
+   },
+   {
+    "identity": [
+     "resources.assets",
+     223
+    ],
+    "name": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "container": "resources.assets",
+    "page_h": 2048,
+    "rects": [
+     [
+      0,
+      0,
+      1020,
+      1211
+     ]
+    ],
+    "boxes": [
+     [
+      0,
+      837,
+      1020,
+      1211
+     ]
+    ],
+    "jobs": [
+     "priest_body"
+    ]
+   },
+   {
+    "identity": [
+     "resources.assets",
+     245
+    ],
+    "name": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "container": "resources.assets",
+    "page_h": 2048,
+    "rects": [
+     [
+      789,
+      1025,
+      478,
+      509
+     ],
+     [
+      1275,
+      1025,
+      476,
+      508
+     ]
+    ],
+    "boxes": [
+     [
+      789,
+      514,
+      478,
+      509
+     ],
+     [
+      1275,
+      515,
+      476,
+      508
+     ]
+    ],
+    "jobs": [
+     "priest_skinbase",
+     "priest_skinshade"
+    ]
+   }
+  ]
+ },
+ "integration": {
+  "stage_written": true,
+  "mergeable": false,
+  "gate_errors": [
+   "registration_shift",
+   "registration_shift",
+   "roundtrip_iou",
+   "registration_shift",
+   "roundtrip_shift",
+   "roundtrip_iou",
+   "registration_shift",
+   "roundtrip_shift",
+   "roundtrip_iou",
+   "registration_shift",
+   "roundtrip_shift",
+   "roundtrip_iou",
+   "registration_shift",
+   "registration_shift",
+   "registration_shift"
+  ],
+  "gate_error_count": 15,
+  "gate_warnings": [],
+  "missing_required": []
+ },
+ "merge_check": {
+  "append": 2,
+  "update-with-legacy": 2
+ },
+ "snapshot_verify": {
+  "ok": true,
+  "manifest_rows": 488,
+  "snapshot_rows_new_match": 488,
+  "installed_rows_new_match": 488,
+  "elapsed_s": 204.2
+ },
+ "qc": {
+  "eye_color_orig": [
+   {
+    "n": 1261,
+    "cx": 20.0,
+    "cy": 23.1,
+    "bbox": [
+     2,
+     2,
+     40,
+     45
+    ]
+   },
+   {
+    "n": 295,
+    "cx": 126.7,
+    "cy": 24.0,
+    "bbox": [
+     121,
+     9,
+     133,
+     41
+    ]
+   }
+  ],
+  "eye_color_new": [
+   {
+    "n": 359,
+    "cx": 20.6,
+    "cy": 22.4,
+    "bbox": [
+     6,
+     9,
+     35,
+     32
+    ]
+   },
+   {
+    "n": 327,
+    "cx": 123.8,
+    "cy": 23.9,
+    "bbox": [
+     111,
+     10,
+     136,
+     33
+    ]
+   }
+  ],
+  "eye_white_orig": [
+   {
+    "n": 2771,
+    "cx": 40.4,
+    "cy": 29.1,
+    "bbox": [
+     2,
+     2,
+     85,
+     54
+    ]
+   },
+   {
+    "n": 706,
+    "cx": 150.3,
+    "cy": 29.0,
+    "bbox": [
+     136,
+     10,
+     167,
+     47
+    ]
+   }
+  ],
+  "eye_white_new": [
+   {
+    "n": 835,
+    "cx": 37.2,
+    "cy": 26.7,
+    "bbox": [
+     13,
+     8,
+     63,
+     40
+    ]
+   },
+   {
+    "n": 823,
+    "cx": 147.5,
+    "cy": 27.8,
+    "bbox": [
+     123,
+     9,
+     169,
+     41
+    ]
+   }
+  ],
+  "colours": {
+   "face_cheek": {
+    "before": [
+     253.0,
+     225.0,
+     207.0
+    ],
+    "after": [
+     253.0,
+     225.0,
+     207.0
+    ]
+   },
+   "hand": {
+    "before": [
+     189.5,
+     178.0,
+     75.0
+    ],
+    "after": [
+     185.0,
+     174.0,
+     74.0
+    ]
+   },
+   "neck": {
+    "before": [
+     214.0,
+     215.0,
+     214.0
+    ],
+    "after": [
+     255.0,
+     255.0,
+     255.0
+    ]
+   },
+   "robe": {
+    "before": [
+     244.0,
+     244.0,
+     244.0
+    ],
+    "after": [
+     167.0,
+     153.0,
+     99.5
+    ]
+   }
+  }
+ },
+ "evidence_images": {
+  "qc-face-neck.png": "306a229304b14692629a4bb8c9ee2aaa4707cc40fa917caf26106a433c75d0b8",
+  "qc-panel64.png": "0d33aca0b1c9d01880fe9de3fb16aa35abbb123124db460cda29be56b7b6a738",
+  "hair-compare.png": "a4427ef25f8e8d49c11e49dd5c695c026792a63f6784442fa2e9e79169626151",
+  "phase1-face-hair.png": "63c4349d174112bbd567b66d8de9e20abd94f56d6a8802184d41ac23f70881f2",
+  "priest-body-big.png": "7956c08d265c31e24f21ffe42f6983785298753baa90b08808222f3470ac6db4",
+  "priest-alpha.png": "46a54a3fdcee8231ce7e14c376dc8f7dd55f71f07e996766e10722609fe26d42",
+  "before-original-1300.png": "90a49cbed48f8858c0af6c755faa54c4580df8f82b71bc830325ce0c6f43a806",
+  "after-render-1300.png": "c8d1573789de5953fd9886eca4c83deb4b0e3927d3106656bb44bb32d7ed3252"
+ }
+}

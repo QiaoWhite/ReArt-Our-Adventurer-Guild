@@ -1,0 +1,73 @@
+{
+ "ok": false,
+ "errors": [
+  {
+   "code": "registration_shift",
+   "message": "sprite 'Face09_Female_EyeWhiteBase' sits 5px off the original part (best offset 5,-1); >=2px is rejected"
+  },
+  {
+   "code": "registration_shift",
+   "message": "sprite 'Face09_Female_EyeColor' sits 5px off the original part (best offset -5,-3); >=2px is rejected"
+  },
+  {
+   "code": "roundtrip_iou",
+   "message": "sprite 'Face09_FemalePortrait_Base' round-trip alpha IoU 0.9729 < 0.99"
+  },
+  {
+   "code": "registration_shift",
+   "message": "sprite 'Face09_FemalePortrait_Base' sits 5px off the original part (best offset -5,0); >=2px is rejected"
+  },
+  {
+   "code": "roundtrip_shift",
+   "message": "sprite 'Hair_07_Portrait_Female_Shadow' round-trip centroid shift (0.79, 0.076) > 0.5px"
+  },
+  {
+   "code": "roundtrip_iou",
+   "message": "sprite 'Hair_07_Portrait_Female_Shadow' round-trip alpha IoU 0.9271 < 0.99"
+  },
+  {
+   "code": "registration_shift",
+   "message": "sprite 'Hair_07_Portrait_Female_Shadow' sits 4px off the original part (best offset -4,-3); >=2px is rejected"
+  },
+  {
+   "code": "roundtrip_shift",
+   "message": "sprite 'Hair_07_Portrait_Female_Front_Base' round-trip centroid shift (-0.238, 1.083) > 0.5px"
+  },
+  {
+   "code": "roundtrip_iou",
+   "message": "sprite 'Hair_07_Portrait_Female_Front_Base' round-trip alpha IoU 0.988 < 0.99"
+  },
+  {
+   "code": "registration_shift",
+   "message": "sprite 'Hair_07_Portrait_Female_Front_Base' sits 12px off the original part (best offset -12,-3); >=2px is rejected"
+  },
+  {
+   "code": "roundtrip_shift",
+   "message": "sprite 'Hair_07_Portrait_Female_Glow' round-trip centroid shift (0.817, 0.479) > 0.5px"
+  },
+  {
+   "code": "roundtrip_iou",
+   "message": "sprite 'Hair_07_Portrait_Female_Glow' round-trip alpha IoU 0.9695 < 0.99"
+  },
+  {
+   "code": "registration_shift",
+   "message": "sprite 'Hair_07_Portrait_Female_Glow' sits 12px off the original part (best offset 2,-12); >=2px is rejected"
+  },
+  {
+   "code": "registration_shift",
+   "message": "sprite 'PriestFemalePortrait_SkinColorBase' sits 12px off the original part (best offset -12,-12); >=2px is rejected"
+  },
+  {
+   "code": "registration_shift",
+   "message": "sprite 'PriestFemalePortrait_SkinColorShade' sits 12px off the original part (best offset -12,12); >=2px is rejected"
+  }
+ ],
+ "warnings": [],
+ "checks": {
+  "rows": 4,
+  "sprites": 10,
+  "pages": 4,
+  "composite": true
+ }
+}
+RC=1

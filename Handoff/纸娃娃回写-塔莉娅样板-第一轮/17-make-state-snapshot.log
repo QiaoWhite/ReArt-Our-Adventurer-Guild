@@ -1,0 +1,81 @@
+stream resources.assets rows=50 8da30d4d44fb -> 7a6ef094aa47
+stream resources.assets.resS rows=85 eff175045c53 -> 847786ae41a9
+stream sharedassets0.assets.resS rows=2 9e29a58e7eaf -> b1d05fff72ad
+stream sharedassets1.assets rows=80 66c8b6d9209c -> 41904f27a7c4
+stream sharedassets1.assets.resS rows=72 d95c53a3e42d -> 03bff7fac884
+stream sharedassets2.assets rows=27 9e41da63b17a -> 9581384d0b64
+stream sharedassets2.assets.resS rows=140 a8ea7ec8feb9 -> 488553e4b148
+stream sharedassets3.assets.resS rows=32 a8728d4d8bbf -> e9c2027df4e8
+{
+ "clean": "F:\\dsh-tmp\\guild-clean\\Our Adventuring Guild_Data",
+ "payload": "F:\\Program Files\\Steam\\steamapps\\common\\Our Adventurer Guild\\GuildRepaint\\tools\\payload",
+ "out": "work\\state-base",
+ "files": {
+  "globalgamemanagers.assets": {
+   "size": 926144
+  },
+  "globalgamemanagers.assets.resS": {
+   "linked": true,
+   "size": 3948032
+  },
+  "sharedassets0.assets": {
+   "size": 31903612
+  },
+  "sharedassets3.assets": {
+   "size": 2497544
+  },
+  "sharedassets4.assets": {
+   "size": 950393
+  },
+  "resources.assets": {
+   "size": 69545712,
+   "rows": 50,
+   "before": "8da30d4d44fb862b659125a345e8b74e6bfb8ade138c71d50d9adc32a3961cd1",
+   "after": "7a6ef094aa47db8a5b4a60d863fbbcc785a3d5c32923e29775bcaa5e9dc20dad"
+  },
+  "sharedassets1.assets": {
+   "size": 51678252,
+   "rows": 80,
+   "before": "66c8b6d9209c1cfc06c7aa31992e8a0cec69015df1d98aa271699d2f069b8ecf",
+   "after": "41904f27a7c457e93b67f613bc888330eb9b7ae9e367ed8aef4b60cc380856fb"
+  },
+  "sharedassets2.assets": {
+   "size": 34123864,
+   "rows": 27,
+   "before": "9e41da63b17a6536a1e7f8e1c3a74fff37efd0bd6554aae586fde7604405a285",
+   "after": "9581384d0b640eaf9fa10ad3caa89dea59c2e0557228f3999857df342b3b5de6"
+  },
+  "resources.assets.resS": {
+   "size": 563917968,
+   "rows": 85,
+   "before": "eff175045c53a300587ffb4a6a581f29dc320c7a668817e2e23e7d4d5a83ddf6",
+   "after": "847786ae41a96165f98e64f6a735c52049bffc693185f3d75f57e1663b0e15b8"
+  },
+  "sharedassets0.assets.resS": {
+   "size": 21643984,
+   "rows": 2,
+   "before": "9e29a58e7eaf4cb238c021f6fff5c60ef6f4f7a5bb0521951787d1c6d82b438f",
+   "after": "b1d05fff72ad8b9288508ec21a4d47dcdafd49e6bdacb507a578a18e4e53d1cb"
+  },
+  "sharedassets1.assets.resS": {
+   "size": 955271904,
+   "rows": 72,
+   "before": "d95c53a3e42d67bdc01a1f9f760f1b098388751f4c9b6e5f83ec81a39ca0441d",
+   "after": "03bff7fac8845b2401a2c0ae86543a791cbd60f02ca2110973cb7a02bc1e67f7"
+  },
+  "sharedassets2.assets.resS": {
+   "size": 451186736,
+   "rows": 140,
+   "before": "a8ea7ec8feb9f6817ee977d7208079ed2e48a72795d901054a0753b9b4edc862",
+   "after": "488553e4b14802233b99d950216893f2f1354d186d0e05b649e298c9092e74a4"
+  },
+  "sharedassets3.assets.resS": {
+   "size": 64128768,
+   "rows": 32,
+   "before": "a8728d4d8bbf9d7ae4373714296f116916db7eeddcd63e1888d64979fb938e17",
+   "after": "e9c2027df4e8df973ea4769b055e886a1b0902bd5d4549dbee2436104492bede"
+  }
+ }
+}
+{'clean': 'F:\\dsh-tmp\\guild-clean\\Our Adventuring Guild_Data', 'payload': 'F:\\Program Files\\Steam\\steamapps\\common\\Our Adventurer Guild\\GuildRepaint\\tools\\payload', 'out': 'work\\state-base', 'files': {'globalgamemanagers.assets': {'size': 926144}, 'globalgamemanagers.assets.resS': {'linked': True, 'size': 3948032}, 'sharedassets0.assets': {'size': 31903612}, 'sharedassets3.assets': {'size': 2497544}, 'sharedassets4.assets': {'size': 950393}, 'resources.assets': {'size': 69545712, 'rows': 50, 'before': '8da30d4d44fb862b659125a345e8b74e6bfb8ade138c71d50d9adc32a3961cd1', 'after': '7a6ef094aa47db8a5b4a60d863fbbcc785a3d5c32923e29775bcaa5e9dc20dad'}, 'sharedassets1.assets': {'size': 51678252, 'rows': 80, 'before': '66c8b6d9209c1cfc06c7aa31992e8a0cec69015df1d98aa271699d2f069b8ecf', 'after': '41904f27a7c457e93b67f613bc888330eb9b7ae9e367ed8aef4b60cc380856fb'}, 'sharedassets2.assets': {'size': 34123864, 'rows': 27, 'before': '9e41da63b17a6536a1e7f8e1c3a74fff37efd0bd6554aae586fde7604405a285', 'after': '9581384d0b640eaf9fa10ad3caa89dea59c2e0557228f3999857df342b3b5de6'}, 'resources.assets.resS': {'size': 563917968, 'rows': 85, 'before': 'eff175045c53a300587ffb4a6a581f29dc320c7a668817e2e23e7d4d5a83ddf6', 'after': '847786ae41a96165f98e64f6a735c52049bffc693185f3d75f57e1663b0e15b8'}, 'sharedassets0.assets.resS': {'size': 21643984, 'rows': 2, 'before': '9e29a58e7eaf4cb238c021f6fff5c60ef6f4f7a5bb0521951787d1c6d82b438f', 'after': 'b1d05fff72ad8b9288508ec21a4d47dcdafd49e6bdacb507a578a18e4e53d1cb'}, 'sharedassets1.assets.resS': {'size': 955271904, 'rows': 72, 'before': 'd95c53a3e42d67bdc01a1f9f760f1b098388751f4c9b6e5f83ec81a39ca0441d', 'after': '03bff7fac8845b2401a2c0ae86543a791cbd60f02ca2110973cb7a02bc1e67f7'}, 'sharedassets2.assets.resS': {'size': 451186736, 'rows': 140, 'before': 'a8ea7ec8feb9f6817ee977d7208079ed2e48a72795d901054a0753b9b4edc862', 'after': '488553e4b14802233b99d950216893f2f1354d186d0e05b649e298c9092e74a4'}, 'sharedassets3.assets.resS': {'size': 64128768, 'rows': 32, 'before': 'a8728d4d8bbf9d7ae4373714296f116916db7eeddcd63e1888d64979fb938e17', 'after': 'e9c2027df4e8df973ea4769b055e886a1b0902bd5d4549dbee2436104492bede'}}}
+RC=1
