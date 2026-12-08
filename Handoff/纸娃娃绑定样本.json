@@ -1,0 +1,1796 @@
+{
+  "steam_build_id": 22403730,
+  "assembly_csharp_sha256": "1fd9327b3946ac6dd6fec37ee8573b82e505d13594902d8b226207d94f6aaae7",
+  "hair": [
+    {
+      "container": "sharedassets2.assets",
+      "path_id": 7493,
+      "name": "Hair_07",
+      "fields": {
+        "HairPrefab": {
+          "container": "sharedassets2.assets",
+          "path_id": 3960,
+          "name": "Hair_07"
+        },
+        "FrontPortraitMale": [
+          {
+            "container": "sharedassets2.assets",
+            "path_id": 2121,
+            "name": "Hair_07_Portrait_Male_Shadow",
+            "atlas": {
+              "container": "sharedassets2.assets",
+              "path_id": 7045,
+              "name": "Hair_07_SpriteAtlas"
+            },
+            "render_key": {
+              "guid_words": [
+                2970047069,
+                1146822485,
+                897853628,
+                1589203470
+              ],
+              "local_id": 21300000
+            },
+            "page": {
+              "container": "sharedassets2.assets",
+              "path_id": 91,
+              "name": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0"
+            },
+            "rect_xywh": [
+              0.0,
+              0.0,
+              1024.0,
+              1024.0
+            ],
+            "atlas_rect_xywh": [
+              0.04290771484375,
+              870.076171875,
+              185.93035888671875,
+              109.87255859375
+            ],
+            "trim_offset_xy": [
+              378.04290771484375,
+              604.0761108398438
+            ],
+            "pivot_xy": [
+              0.5,
+              0.5
+            ],
+            "pixels_per_unit": 78.76923370361328,
+            "packing_settings_raw": 67
+          },
+          {
+            "container": "sharedassets2.assets",
+            "path_id": 2117,
+            "name": "Hair_07_Portrait_Male_Front_Base",
+            "atlas": {
+              "container": "sharedassets2.assets",
+              "path_id": 7045,
+              "name": "Hair_07_SpriteAtlas"
+            },
+            "render_key": {
+              "guid_words": [
+                165134925,
+                1319333805,
+                2840851107,
+                350607847
+              ],
+              "local_id": 21300000
+            },
+            "page": {
+              "container": "sharedassets2.assets",
+              "path_id": 91,
+              "name": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0"
+            },
+            "rect_xywh": [
+              0.0,
+              0.0,
+              1024.0,
+              1024.0
+            ],
+            "atlas_rect_xywh": [
+              0.07611083984375,
+              0.07611083984375,
+              302.8477783203125,
+              297.8477783203125
+            ],
+            "trim_offset_xy": [
+              304.07611083984375,
+              484.07611083984375
+            ],
+            "pivot_xy": [
+              0.5,
+              0.5
+            ],
+            "pixels_per_unit": 78.76923370361328,
+            "packing_settings_raw": 67
+          },
+          {
+            "container": "sharedassets2.assets",
+            "path_id": 1906,
+            "name": "Hair_07_Portrait_Male_Glow",
+            "atlas": {
+              "container": "sharedassets2.assets",
+              "path_id": 7045,
+              "name": "Hair_07_SpriteAtlas"
+            },
+            "render_key": {
+              "guid_words": [
+                2706909786,
+                1205285114,
+                3573798572,
+                1496350615
+              ],
+              "local_id": 21300000
+            },
+            "page": {
+              "container": "sharedassets2.assets",
+              "path_id": 91,
+              "name": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0"
+            },
+            "rect_xywh": [
+              0.0,
+              0.0,
+              1024.0,
+              1024.0
+            ],
+            "atlas_rect_xywh": [
+              0.04290771484375,
+              737.076171875,
+              294.8809814453125,
+              128.8477783203125
+            ],
+            "trim_offset_xy": [
+              311.04290771484375,
+              616.0761108398438
+            ],
+            "pivot_xy": [
+              0.5,
+              0.5
+            ],
+            "pixels_per_unit": 78.76923370361328,
+            "packing_settings_raw": 67
+          }
+        ],
+        "FrontPortraitFemale": [
+          {
+            "container": "sharedassets2.assets",
+            "path_id": 1441,
+            "name": "Hair_07_Portrait_Female_Shadow",
+            "atlas": {
+              "container": "sharedassets2.assets",
+              "path_id": 7045,
+              "name": "Hair_07_SpriteAtlas"
+            },
+            "render_key": {
+              "guid_words": [
+                3489316388,
+                1296385357,
+                3571835795,
+                163617168
+              ],
+              "local_id": 21300000
+            },
+            "page": {
+              "container": "sharedassets2.assets",
+              "path_id": 91,
+              "name": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0"
+            },
+            "rect_xywh": [
+              0.0,
+              0.0,
+              1024.0,
+              1024.0
+            ],
+            "atlas_rect_xywh": [
+              307.04290771484375,
+              0.07611083984375,
+              185.93035888671875,
+              109.87255859375
+            ],
+            "trim_offset_xy": [
+              378.04290771484375,
+              604.0761108398438
+            ],
+            "pivot_xy": [
+              0.5,
+              0.5
+            ],
+            "pixels_per_unit": 78.76923370361328,
+            "packing_settings_raw": 67
+          },
+          {
+            "container": "sharedassets2.assets",
+            "path_id": 1220,
+            "name": "Hair_07_Portrait_Female_Front_Base",
+            "atlas": {
+              "container": "sharedassets2.assets",
+              "path_id": 7045,
+              "name": "Hair_07_SpriteAtlas"
+            },
+            "render_key": {
+              "guid_words": [
+                3533322497,
+                1186022565,
+                4037632651,
+                3391559160
+              ],
+              "local_id": 21300000
+            },
+            "page": {
+              "container": "sharedassets2.assets",
+              "path_id": 91,
+              "name": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0"
+            },
+            "rect_xywh": [
+              0.0,
+              0.0,
+              1024.0,
+              1024.0
+            ],
+            "atlas_rect_xywh": [
+              0.07611083984375,
+              302.07611083984375,
+              302.8477783203125,
+              297.8477783203125
+            ],
+            "trim_offset_xy": [
+              304.07611083984375,
+              484.07611083984375
+            ],
+            "pivot_xy": [
+              0.5,
+              0.5
+            ],
+            "pixels_per_unit": 78.76923370361328,
+            "packing_settings_raw": 67
+          },
+          {
+            "container": "sharedassets2.assets",
+            "path_id": 1863,
+            "name": "Hair_07_Portrait_Female_Glow",
+            "atlas": {
+              "container": "sharedassets2.assets",
+              "path_id": 7045,
+              "name": "Hair_07_SpriteAtlas"
+            },
+            "render_key": {
+              "guid_words": [
+                181822425,
+                1252151223,
+                3594162351,
+                729353738
+              ],
+              "local_id": 21300000
+            },
+            "page": {
+              "container": "sharedassets2.assets",
+              "path_id": 91,
+              "name": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0"
+            },
+            "rect_xywh": [
+              0.0,
+              0.0,
+              1024.0,
+              1024.0
+            ],
+            "atlas_rect_xywh": [
+              0.04290771484375,
+              604.076171875,
+              294.8809814453125,
+              128.8477783203125
+            ],
+            "trim_offset_xy": [
+              311.04290771484375,
+              616.0761108398438
+            ],
+            "pivot_xy": [
+              0.5,
+              0.5
+            ],
+            "pixels_per_unit": 78.76923370361328,
+            "packing_settings_raw": 67
+          }
+        ],
+        "MiddlePortraitMale": null,
+        "MiddlePortraitFemale": null,
+        "BackPortraitMale": [],
+        "BackPortraitFemale": [],
+        "UseAlternateHead": false,
+        "HairGenderState": 0,
+        "Name": "Hair 07"
+      }
+    },
+    {
+      "container": "sharedassets2.assets",
+      "path_id": 7502,
+      "name": "Hair16",
+      "fields": {
+        "HairPrefab": {
+          "container": "sharedassets2.assets",
+          "path_id": 2884,
+          "name": "Hair_16"
+        },
+        "FrontPortraitMale": [],
+        "FrontPortraitFemale": [
+          {
+            "container": "sharedassets2.assets",
+            "path_id": 1578,
+            "name": "Hair_16_Portrait_Female_Shadow",
+            "atlas": {
+              "container": "sharedassets2.assets",
+              "path_id": 7054,
+              "name": "Hair_16_SpriteAtlas"
+            },
+            "render_key": {
+              "guid_words": [
+                4277301526,
+                1210437102,
+                900972210,
+                3191500287
+              ],
+              "local_id": 21300000
+            },
+            "page": {
+              "container": "sharedassets2.assets",
+              "path_id": 133,
+              "name": "sactx-0-1024x1024-DXT5|BC3-Hair_16_SpriteAtlas-ee679bf8"
+            },
+            "rect_xywh": [
+              0.0,
+              0.0,
+              1300.0,
+              1300.0
+            ],
+            "atlas_rect_xywh": [
+              415.07611083984375,
+              470.076171875,
+              195.89715576171875,
+              220.8809814453125
+            ],
+            "trim_offset_xy": [
+              511.07611083984375,
+              668.0761108398438
+            ],
+            "pivot_xy": [
+              0.5,
+              0.5
+            ],
+            "pixels_per_unit": 100.0,
+            "packing_settings_raw": 67
+          },
+          {
+            "container": "sharedassets2.assets",
+            "path_id": 2017,
+            "name": "Hair_16_Portrait_Female_Front_Base",
+            "atlas": {
+              "container": "sharedassets2.assets",
+              "path_id": 7054,
+              "name": "Hair_16_SpriteAtlas"
+            },
+            "render_key": {
+              "guid_words": [
+                2083246795,
+                1245276185,
+                3950121857,
+                678127091
+              ],
+              "local_id": 21300000
+            },
+            "page": {
+              "container": "sharedassets2.assets",
+              "path_id": 133,
+              "name": "sactx-0-1024x1024-DXT5|BC3-Hair_16_SpriteAtlas-ee679bf8"
+            },
+            "rect_xywh": [
+              0.0,
+              0.0,
+              1300.0,
+              1300.0
+            ],
+            "atlas_rect_xywh": [
+              0.07611083984375,
+              0.07611083984375,
+              410.8697509765625,
+              565.8477172851562
+            ],
+            "trim_offset_xy": [
+              320.07611083984375,
+              528.0761108398438
+            ],
+            "pivot_xy": [
+              0.5,
+              0.5
+            ],
+            "pixels_per_unit": 100.0,
+            "packing_settings_raw": 67
+          },
+          {
+            "container": "sharedassets2.assets",
+            "path_id": 2048,
+            "name": "Hair_16_Portrait_Female_Glow",
+            "atlas": {
+              "container": "sharedassets2.assets",
+              "path_id": 7054,
+              "name": "Hair_16_SpriteAtlas"
+            },
+            "render_key": {
+              "guid_words": [
+                1271786076,
+                1083871155,
+                1543423376,
+                2636459949
+              ],
+              "local_id": 21300000
+            },
+            "page": {
+              "container": "sharedassets2.assets",
+              "path_id": 133,
+              "name": "sactx-0-1024x1024-DXT5|BC3-Hair_16_SpriteAtlas-ee679bf8"
+            },
+            "rect_xywh": [
+              0.0,
+              0.0,
+              1300.0,
+              1300.0
+            ],
+            "atlas_rect_xywh": [
+              0.07611083984375,
+              570.076171875,
+              362.8477783203125,
+              28.8477783203125
+            ],
+            "trim_offset_xy": [
+              382.07611083984375,
+              890.0761108398438
+            ],
+            "pivot_xy": [
+              0.5,
+              0.5
+            ],
+            "pixels_per_unit": 100.0,
+            "packing_settings_raw": 67
+          }
+        ],
+        "MiddlePortraitMale": null,
+        "MiddlePortraitFemale": null,
+        "BackPortraitMale": [],
+        "BackPortraitFemale": [
+          {
+            "container": "sharedassets2.assets",
+            "path_id": 1858,
+            "name": "Hair_16_Portrait_Female_Back_Base",
+            "atlas": {
+              "container": "sharedassets2.assets",
+              "path_id": 7054,
+              "name": "Hair_16_SpriteAtlas"
+            },
+            "render_key": {
+              "guid_words": [
+                3272047033,
+                1226431575,
+                1601377697,
+                702261493
+              ],
+              "local_id": 21300000
+            },
+            "page": {
+              "container": "sharedassets2.assets",
+              "path_id": 133,
+              "name": "sactx-0-1024x1024-DXT5|BC3-Hair_16_SpriteAtlas-ee679bf8"
+            },
+            "rect_xywh": [
+              0.0,
+              0.0,
+              1300.0,
+              1300.0
+            ],
+            "atlas_rect_xywh": [
+              415.07611083984375,
+              0.07611083984375,
+              446.8477783203125,
+              465.8477783203125
+            ],
+            "trim_offset_xy": [
+              306.07611083984375,
+              511.07611083984375
+            ],
+            "pivot_xy": [
+              0.5,
+              0.5
+            ],
+            "pixels_per_unit": 100.0,
+            "packing_settings_raw": 67
+          }
+        ],
+        "UseAlternateHead": false,
+        "HairGenderState": 1,
+        "Name": "Hair16"
+      }
+    }
+  ],
+  "face": [
+    {
+      "container": "sharedassets2.assets",
+      "path_id": 7476,
+      "name": "Face09",
+      "fields": {
+        "Name": "Face09",
+        "BattlePrefab": {
+          "container": "sharedassets2.assets",
+          "path_id": 3243,
+          "name": "Face09"
+        },
+        "GenderState": 0,
+        "MaleFaceImages": [
+          null,
+          {
+            "container": "sharedassets2.assets",
+            "path_id": 1492,
+            "name": "Face09_Male_EyeWhiteBase",
+            "atlas": {
+              "container": "sharedassets2.assets",
+              "path_id": 7032,
+              "name": "Face09_MaleSpriteAtlas"
+            },
+            "render_key": {
+              "guid_words": [
+                2937567716,
+                1240515649,
+                516106644,
+                3243140790
+              ],
+              "local_id": 21300000
+            },
+            "page": {
+              "container": "sharedassets2.assets",
+              "path_id": 124,
+              "name": "sactx-0-256x512-DXT5|BC3-Face09_MaleSpriteAtlas-daf29a9d"
+            },
+            "rect_xywh": [
+              0.0,
+              0.0,
+              1300.0,
+              1300.0
+            ],
+            "atlas_rect_xywh": [
+              0.0267333984375,
+              172.0267333984375,
+              169.93035888671875,
+              50.89715576171875
+            ],
+            "trim_offset_xy": [
+              538.0267333984375,
+              745.0267333984375
+            ],
+            "pivot_xy": [
+              0.5,
+              0.5
+            ],
+            "pixels_per_unit": 100.0,
+            "packing_settings_raw": 67
+          },
+          {
+            "container": "sharedassets2.assets",
+            "path_id": 1603,
+            "name": "Face09_Male_EyeColor",
+            "atlas": {
+              "container": "sharedassets2.assets",
+              "path_id": 7032,
+              "name": "Face09_MaleSpriteAtlas"
+            },
+            "render_key": {
+              "guid_words": [
+                1211897462,
+                1204393602,
+                380619179,
+                625957390
+              ],
+              "local_id": 21300000
+            },
+            "page": {
+              "container": "sharedassets2.assets",
+              "path_id": 124,
+              "name": "sactx-0-256x512-DXT5|BC3-Face09_MaleSpriteAtlas-daf29a9d"
+            },
+            "rect_xywh": [
+              0.0,
+              0.0,
+              1300.0,
+              1300.0
+            ],
+            "atlas_rect_xywh": [
+              0.07611083984375,
+              227.0111083984375,
+              132.8477783203125,
+              41.91278076171875
+            ],
+            "trim_offset_xy": [
+              563.0761108398438,
+              749.0111083984375
+            ],
+            "pivot_xy": [
+              0.5,
+              0.5
+            ],
+            "pixels_per_unit": 100.0,
+            "packing_settings_raw": 67
+          },
+          {
+            "container": "sharedassets2.assets",
+            "path_id": 2085,
+            "name": "Face09_MalePortrait_Base",
+            "atlas": {
+              "container": "sharedassets2.assets",
+              "path_id": 7032,
+              "name": "Face09_MaleSpriteAtlas"
+            },
+            "render_key": {
+              "guid_words": [
+                3089459676,
+                1179914456,
+                1537130377,
+                4203856179
+              ],
+              "local_id": 21300000
+            },
+            "page": {
+              "container": "sharedassets2.assets",
+              "path_id": 124,
+              "name": "sactx-0-256x512-DXT5|BC3-Face09_MaleSpriteAtlas-daf29a9d"
+            },
+            "rect_xywh": [
+              0.0,
+              0.0,
+              1300.0,
+              1300.0
+            ],
+            "atlas_rect_xywh": [
+              0.07611083984375,
+              0.07611083984375,
+              198.8809814453125,
+              167.8477783203125
+            ],
+            "trim_offset_xy": [
+              516.0761108398438,
+              667.0761108398438
+            ],
+            "pivot_xy": [
+              0.5,
+              0.5
+            ],
+            "pixels_per_unit": 100.0,
+            "packing_settings_raw": 67
+          },
+          {
+            "container": "sharedassets2.assets",
+            "path_id": 2250,
+            "name": "Face09_MalePortrait_EyeGlow",
+            "atlas": {
+              "container": "sharedassets2.assets",
+              "path_id": 7032,
+              "name": "Face09_MaleSpriteAtlas"
+            },
+            "render_key": {
+              "guid_words": [
+                249349135,
+                1077783009,
+                1338771352,
+                4193307549
+              ],
+              "local_id": 21300000
+            },
+            "page": {
+              "container": "sharedassets2.assets",
+              "path_id": 124,
+              "name": "sactx-0-256x512-DXT5|BC3-Face09_MaleSpriteAtlas-daf29a9d"
+            },
+            "rect_xywh": [
+              0.0,
+              0.0,
+              1300.0,
+              1300.0
+            ],
+            "atlas_rect_xywh": [
+              0.04290771484375,
+              273.0477294921875,
+              130.8809814453125,
+              11.87615966796875
+            ],
+            "trim_offset_xy": [
+              558.0429077148438,
+              758.0477294921875
+            ],
+            "pivot_xy": [
+              0.5,
+              0.5
+            ],
+            "pixels_per_unit": 100.0,
+            "packing_settings_raw": 67
+          }
+        ],
+        "FemaleFaceImage": [
+          null,
+          {
+            "container": "sharedassets2.assets",
+            "path_id": 1832,
+            "name": "Face09_Female_EyeWhiteBase",
+            "atlas": {
+              "container": "sharedassets2.assets",
+              "path_id": 7031,
+              "name": "Face09_FemaleSpriteAtlas"
+            },
+            "render_key": {
+              "guid_words": [
+                1926374761,
+                1246318676,
+                688605074,
+                3926540565
+              ],
+              "local_id": 21300000
+            },
+            "page": {
+              "container": "sharedassets2.assets",
+              "path_id": 95,
+              "name": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a"
+            },
+            "rect_xywh": [
+              0.0,
+              0.0,
+              1300.0,
+              1300.0
+            ],
+            "atlas_rect_xywh": [
+              0.0267333984375,
+              172.0267333984375,
+              169.93035888671875,
+              56.89715576171875
+            ],
+            "trim_offset_xy": [
+              538.0267333984375,
+              739.0267333984375
+            ],
+            "pivot_xy": [
+              0.5,
+              0.5
+            ],
+            "pixels_per_unit": 100.0,
+            "packing_settings_raw": 67
+          },
+          {
+            "container": "sharedassets2.assets",
+            "path_id": 1417,
+            "name": "Face09_Female_EyeColor",
+            "atlas": {
+              "container": "sharedassets2.assets",
+              "path_id": 7031,
+              "name": "Face09_FemaleSpriteAtlas"
+            },
+            "render_key": {
+              "guid_words": [
+                1867740355,
+                1320691412,
+                2493086337,
+                2767420320
+              ],
+              "local_id": 21300000
+            },
+            "page": {
+              "container": "sharedassets2.assets",
+              "path_id": 95,
+              "name": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a"
+            },
+            "rect_xywh": [
+              0.0,
+              0.0,
+              1300.0,
+              1300.0
+            ],
+            "atlas_rect_xywh": [
+              0.07611083984375,
+              233.0267333984375,
+              136.8477783203125,
+              47.89715576171875
+            ],
+            "trim_offset_xy": [
+              558.0761108398438,
+              743.0267333984375
+            ],
+            "pivot_xy": [
+              0.5,
+              0.5
+            ],
+            "pixels_per_unit": 100.0,
+            "packing_settings_raw": 67
+          },
+          {
+            "container": "sharedassets2.assets",
+            "path_id": 1914,
+            "name": "Face09_FemalePortrait_Base",
+            "atlas": {
+              "container": "sharedassets2.assets",
+              "path_id": 7031,
+              "name": "Face09_FemaleSpriteAtlas"
+            },
+            "render_key": {
+              "guid_words": [
+                825792106,
+                1217620524,
+                930210442,
+                713364495
+              ],
+              "local_id": 21300000
+            },
+            "page": {
+              "container": "sharedassets2.assets",
+              "path_id": 95,
+              "name": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a"
+            },
+            "rect_xywh": [
+              0.0,
+              0.0,
+              1300.0,
+              1300.0
+            ],
+            "atlas_rect_xywh": [
+              0.07611083984375,
+              0.07611083984375,
+              198.89715576171875,
+              167.8477783203125
+            ],
+            "trim_offset_xy": [
+              516.0761108398438,
+              667.0761108398438
+            ],
+            "pivot_xy": [
+              0.5,
+              0.5
+            ],
+            "pixels_per_unit": 100.0,
+            "packing_settings_raw": 67
+          },
+          {
+            "container": "sharedassets2.assets",
+            "path_id": 2076,
+            "name": "Face09_FemalePortrait_EyeGlow",
+            "atlas": {
+              "container": "sharedassets2.assets",
+              "path_id": 7031,
+              "name": "Face09_FemaleSpriteAtlas"
+            },
+            "render_key": {
+              "guid_words": [
+                2168731836,
+                1264650598,
+                2990777753,
+                1862064823
+              ],
+              "local_id": 21300000
+            },
+            "page": {
+              "container": "sharedassets2.assets",
+              "path_id": 95,
+              "name": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a"
+            },
+            "rect_xywh": [
+              0.0,
+              0.0,
+              1300.0,
+              1300.0
+            ],
+            "atlas_rect_xywh": [
+              0.07611083984375,
+              285.0267333984375,
+              135.8477783203125,
+              19.946533203125
+            ],
+            "trim_offset_xy": [
+              550.0761108398438,
+              754.0267333984375
+            ],
+            "pivot_xy": [
+              0.5,
+              0.5
+            ],
+            "pixels_per_unit": 100.0,
+            "packing_settings_raw": 67
+          }
+        ],
+        "BaseWeight": 10.0
+      }
+    },
+    {
+      "container": "sharedassets2.assets",
+      "path_id": 7481,
+      "name": "Face14",
+      "fields": {
+        "Name": "FACE_14",
+        "BattlePrefab": {
+          "container": "sharedassets2.assets",
+          "path_id": 3648,
+          "name": "Face14"
+        },
+        "GenderState": 0,
+        "MaleFaceImages": [
+          null,
+          {
+            "container": "sharedassets2.assets",
+            "path_id": 2043,
+            "name": "Face14_Portrait_WhiteBase",
+            "atlas": {
+              "container": "sharedassets2.assets",
+              "path_id": 7039,
+              "name": "Faces14_SpriteAtlas"
+            },
+            "render_key": {
+              "guid_words": [
+                2111062604,
+                1267928870,
+                1091661454,
+                2946082590
+              ],
+              "local_id": 21300000
+            },
+            "page": {
+              "container": "sharedassets2.assets",
+              "path_id": 74,
+              "name": "sactx-0-256x256-DXT5|BC3-Faces14_SpriteAtlas-3abba26d"
+            },
+            "rect_xywh": [
+              0.0,
+              0.0,
+              1024.0,
+              1024.0
+            ],
+            "atlas_rect_xywh": [
+              0.07611083984375,
+              140.0267333984375,
+              129.8477783203125,
+              37.89715576171875
+            ],
+            "trim_offset_xy": [
+              427.07611083984375,
+              591.0267333984375
+            ],
+            "pivot_xy": [
+              0.5,
+              0.5
+            ],
+            "pixels_per_unit": 100.0,
+            "packing_settings_raw": 67
+          },
+          {
+            "container": "sharedassets2.assets",
+            "path_id": 1589,
+            "name": "Face14_Portrait_EyeColour",
+            "atlas": {
+              "container": "sharedassets2.assets",
+              "path_id": 7039,
+              "name": "Faces14_SpriteAtlas"
+            },
+            "render_key": {
+              "guid_words": [
+                207403574,
+                1162204098,
+                2364746163,
+                1194229
+              ],
+              "local_id": 21300000
+            },
+            "page": {
+              "container": "sharedassets2.assets",
+              "path_id": 74,
+              "name": "sactx-0-256x256-DXT5|BC3-Faces14_SpriteAtlas-3abba26d"
+            },
+            "rect_xywh": [
+              0.0,
+              0.0,
+              1024.0,
+              1024.0
+            ],
+            "atlas_rect_xywh": [
+              0.026763916015625,
+              182.07611083984375,
+              107.92190551757812,
+              37.89715576171875
+            ],
+            "trim_offset_xy": [
+              438.0267639160156,
+              593.0761108398438
+            ],
+            "pivot_xy": [
+              0.5,
+              0.5
+            ],
+            "pixels_per_unit": 100.0,
+            "packing_settings_raw": 67
+          },
+          {
+            "container": "sharedassets2.assets",
+            "path_id": 2005,
+            "name": "Face14_Portrait_Base",
+            "atlas": {
+              "container": "sharedassets2.assets",
+              "path_id": 7039,
+              "name": "Faces14_SpriteAtlas"
+            },
+            "render_key": {
+              "guid_words": [
+                1539644571,
+                1114041617,
+                993002153,
+                2057811063
+              ],
+              "local_id": 21300000
+            },
+            "page": {
+              "container": "sharedassets2.assets",
+              "path_id": 74,
+              "name": "sactx-0-256x256-DXT5|BC3-Faces14_SpriteAtlas-3abba26d"
+            },
+            "rect_xywh": [
+              0.0,
+              0.0,
+              1024.0,
+              1024.0
+            ],
+            "atlas_rect_xywh": [
+              0.07611083984375,
+              0.0362548828125,
+              154.81829833984375,
+              135.88763427734375
+            ],
+            "trim_offset_xy": [
+              410.07611083984375,
+              519.0362548828125
+            ],
+            "pivot_xy": [
+              0.5,
+              0.5
+            ],
+            "pixels_per_unit": 100.0,
+            "packing_settings_raw": 67
+          },
+          null
+        ],
+        "FemaleFaceImage": [
+          null,
+          {
+            "container": "sharedassets2.assets",
+            "path_id": 2043,
+            "name": "Face14_Portrait_WhiteBase",
+            "atlas": {
+              "container": "sharedassets2.assets",
+              "path_id": 7039,
+              "name": "Faces14_SpriteAtlas"
+            },
+            "render_key": {
+              "guid_words": [
+                2111062604,
+                1267928870,
+                1091661454,
+                2946082590
+              ],
+              "local_id": 21300000
+            },
+            "page": {
+              "container": "sharedassets2.assets",
+              "path_id": 74,
+              "name": "sactx-0-256x256-DXT5|BC3-Faces14_SpriteAtlas-3abba26d"
+            },
+            "rect_xywh": [
+              0.0,
+              0.0,
+              1024.0,
+              1024.0
+            ],
+            "atlas_rect_xywh": [
+              0.07611083984375,
+              140.0267333984375,
+              129.8477783203125,
+              37.89715576171875
+            ],
+            "trim_offset_xy": [
+              427.07611083984375,
+              591.0267333984375
+            ],
+            "pivot_xy": [
+              0.5,
+              0.5
+            ],
+            "pixels_per_unit": 100.0,
+            "packing_settings_raw": 67
+          },
+          {
+            "container": "sharedassets2.assets",
+            "path_id": 1589,
+            "name": "Face14_Portrait_EyeColour",
+            "atlas": {
+              "container": "sharedassets2.assets",
+              "path_id": 7039,
+              "name": "Faces14_SpriteAtlas"
+            },
+            "render_key": {
+              "guid_words": [
+                207403574,
+                1162204098,
+                2364746163,
+                1194229
+              ],
+              "local_id": 21300000
+            },
+            "page": {
+              "container": "sharedassets2.assets",
+              "path_id": 74,
+              "name": "sactx-0-256x256-DXT5|BC3-Faces14_SpriteAtlas-3abba26d"
+            },
+            "rect_xywh": [
+              0.0,
+              0.0,
+              1024.0,
+              1024.0
+            ],
+            "atlas_rect_xywh": [
+              0.026763916015625,
+              182.07611083984375,
+              107.92190551757812,
+              37.89715576171875
+            ],
+            "trim_offset_xy": [
+              438.0267639160156,
+              593.0761108398438
+            ],
+            "pivot_xy": [
+              0.5,
+              0.5
+            ],
+            "pixels_per_unit": 100.0,
+            "packing_settings_raw": 67
+          },
+          {
+            "container": "sharedassets2.assets",
+            "path_id": 2005,
+            "name": "Face14_Portrait_Base",
+            "atlas": {
+              "container": "sharedassets2.assets",
+              "path_id": 7039,
+              "name": "Faces14_SpriteAtlas"
+            },
+            "render_key": {
+              "guid_words": [
+                1539644571,
+                1114041617,
+                993002153,
+                2057811063
+              ],
+              "local_id": 21300000
+            },
+            "page": {
+              "container": "sharedassets2.assets",
+              "path_id": 74,
+              "name": "sactx-0-256x256-DXT5|BC3-Faces14_SpriteAtlas-3abba26d"
+            },
+            "rect_xywh": [
+              0.0,
+              0.0,
+              1024.0,
+              1024.0
+            ],
+            "atlas_rect_xywh": [
+              0.07611083984375,
+              0.0362548828125,
+              154.81829833984375,
+              135.88763427734375
+            ],
+            "trim_offset_xy": [
+              410.07611083984375,
+              519.0362548828125
+            ],
+            "pivot_xy": [
+              0.5,
+              0.5
+            ],
+            "pixels_per_unit": 100.0,
+            "packing_settings_raw": 67
+          },
+          null
+        ],
+        "BaseWeight": 10.0
+      }
+    }
+  ],
+  "character_class": [
+    {
+      "container": "sharedassets1.assets",
+      "path_id": 44429,
+      "name": "Priest",
+      "fields": {
+        "OutfitMale": {
+          "container": "sharedassets1.assets",
+          "path_id": 10621,
+          "name": "PriestClassMale"
+        },
+        "OutfitFemale": {
+          "container": "sharedassets1.assets",
+          "path_id": 11075,
+          "name": "PriestClassFemale"
+        },
+        "Helmet": null,
+        "PortraitMale": {
+          "container": "resources.assets",
+          "path_id": 3134,
+          "name": "PriestMalePortrait",
+          "atlas": {
+            "container": "resources.assets",
+            "path_id": 18559,
+            "name": "ClassesSpriteAtlas"
+          },
+          "render_key": {
+            "guid_words": [
+              2757010536,
+              1078712473,
+              17932686,
+              2332345168
+            ],
+            "local_id": 21300000
+          },
+          "page": {
+            "container": "resources.assets",
+            "path_id": 189,
+            "name": "sactx-0-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5"
+          },
+          "rect_xywh": [
+            0.0,
+            0.0,
+            1300.0,
+            1300.0
+          ],
+          "atlas_rect_xywh": [
+            0.07612228393554688,
+            0.0,
+            1170.84765625,
+            1289.923828125
+          ],
+          "trim_offset_xy": [
+            57.07612228393555,
+            0.0
+          ],
+          "pivot_xy": [
+            0.5,
+            0.5
+          ],
+          "pixels_per_unit": 100.0,
+          "packing_settings_raw": 67
+        },
+        "PortraitMaleFront": null,
+        "PortraitMaleSkinColorBase": {
+          "container": "resources.assets",
+          "path_id": 3288,
+          "name": "PriestMalePortrait_SkinColorBase",
+          "atlas": {
+            "container": "resources.assets",
+            "path_id": 18559,
+            "name": "ClassesSpriteAtlas"
+          },
+          "render_key": {
+            "guid_words": [
+              1534315914,
+              1248048084,
+              1204651179,
+              3171171024
+            ],
+            "local_id": 21300000
+          },
+          "page": {
+            "container": "resources.assets",
+            "path_id": 236,
+            "name": "sactx-8-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5"
+          },
+          "rect_xywh": [
+            0.0,
+            0.0,
+            1300.0,
+            1300.0
+          ],
+          "atlas_rect_xywh": [
+            1674.02685546875,
+            712.0761108398438,
+            346.9465026855469,
+            563.8477783203125
+          ],
+          "trim_offset_xy": [
+            500.0267639160156,
+            131.0761260986328
+          ],
+          "pivot_xy": [
+            0.5,
+            0.5
+          ],
+          "pixels_per_unit": 100.0,
+          "packing_settings_raw": 67
+        },
+        "PortraitMaleSkinColorShade": {
+          "container": "resources.assets",
+          "path_id": 2833,
+          "name": "PriestMalePortrait_SkinColorShade",
+          "atlas": {
+            "container": "resources.assets",
+            "path_id": 18559,
+            "name": "ClassesSpriteAtlas"
+          },
+          "render_key": {
+            "guid_words": [
+              3741722964,
+              1268105383,
+              2094415763,
+              215573659
+            ],
+            "local_id": 21300000
+          },
+          "page": {
+            "container": "resources.assets",
+            "path_id": 236,
+            "name": "sactx-8-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5"
+          },
+          "rect_xywh": [
+            0.0,
+            0.0,
+            1300.0,
+            1300.0
+          ],
+          "atlas_rect_xywh": [
+            1674.076171875,
+            1284.076171875,
+            346.89715576171875,
+            560.8809814453125
+          ],
+          "trim_offset_xy": [
+            500.07611083984375,
+            131.0761260986328
+          ],
+          "pivot_xy": [
+            0.5,
+            0.5
+          ],
+          "pixels_per_unit": 100.0,
+          "packing_settings_raw": 67
+        },
+        "PortraitFemale": {
+          "container": "resources.assets",
+          "path_id": 2826,
+          "name": "PriestFemalePortrait",
+          "atlas": {
+            "container": "resources.assets",
+            "path_id": 18559,
+            "name": "ClassesSpriteAtlas"
+          },
+          "render_key": {
+            "guid_words": [
+              4083049268,
+              1133094412,
+              940691902,
+              3109653878
+            ],
+            "local_id": 21300000
+          },
+          "page": {
+            "container": "resources.assets",
+            "path_id": 223,
+            "name": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5"
+          },
+          "rect_xywh": [
+            0.0,
+            0.0,
+            1300.0,
+            1300.0
+          ],
+          "atlas_rect_xywh": [
+            0.0761260986328125,
+            0.0,
+            1019.8477172851562,
+            1210.923828125
+          ],
+          "trim_offset_xy": [
+            175.0761260986328,
+            0.0
+          ],
+          "pivot_xy": [
+            0.5,
+            0.5
+          ],
+          "pixels_per_unit": 100.0,
+          "packing_settings_raw": 67
+        },
+        "PortraitFemaleFront": null,
+        "PortraitFemaleSkinColorBase": {
+          "container": "resources.assets",
+          "path_id": 3009,
+          "name": "PriestFemalePortrait_SkinColorBase",
+          "atlas": {
+            "container": "resources.assets",
+            "path_id": 18559,
+            "name": "ClassesSpriteAtlas"
+          },
+          "render_key": {
+            "guid_words": [
+              1747866822,
+              1271328317,
+              1455613344,
+              713317069
+            ],
+            "local_id": 21300000
+          },
+          "page": {
+            "container": "resources.assets",
+            "path_id": 245,
+            "name": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5"
+          },
+          "rect_xywh": [
+            0.0,
+            0.0,
+            1300.0,
+            1300.0
+          ],
+          "atlas_rect_xywh": [
+            789.076171875,
+            1025.076171875,
+            477.8477783203125,
+            508.89190673828125
+          ],
+          "trim_offset_xy": [
+            489.07611083984375,
+            296.07611083984375
+          ],
+          "pivot_xy": [
+            0.5,
+            0.5
+          ],
+          "pixels_per_unit": 100.0,
+          "packing_settings_raw": 67
+        },
+        "PortraitFemaleSkinColorShade": {
+          "container": "resources.assets",
+          "path_id": 3501,
+          "name": "PriestFemalePortrait_SkinColorShade",
+          "atlas": {
+            "container": "resources.assets",
+            "path_id": 18559,
+            "name": "ClassesSpriteAtlas"
+          },
+          "render_key": {
+            "guid_words": [
+              2855236157,
+              1099788106,
+              625686685,
+              2568258162
+            ],
+            "local_id": 21300000
+          },
+          "page": {
+            "container": "resources.assets",
+            "path_id": 245,
+            "name": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5"
+          },
+          "rect_xywh": [
+            0.0,
+            0.0,
+            1300.0,
+            1300.0
+          ],
+          "atlas_rect_xywh": [
+            1275.0267333984375,
+            1025.076171875,
+            475.8971252441406,
+            507.88763427734375
+          ],
+          "trim_offset_xy": [
+            490.0267639160156,
+            296.07611083984375
+          ],
+          "pivot_xy": [
+            0.5,
+            0.5
+          ],
+          "pixels_per_unit": 100.0,
+          "packing_settings_raw": 67
+        }
+      }
+    },
+    {
+      "container": "sharedassets1.assets",
+      "path_id": 44431,
+      "name": "Rogue",
+      "fields": {
+        "OutfitMale": {
+          "container": "sharedassets1.assets",
+          "path_id": 12114,
+          "name": "RogueClassMale"
+        },
+        "OutfitFemale": {
+          "container": "sharedassets1.assets",
+          "path_id": 8059,
+          "name": "RogueClassFemale"
+        },
+        "Helmet": null,
+        "PortraitMale": {
+          "container": "resources.assets",
+          "path_id": 2968,
+          "name": "Armor_04_Portrait_Male",
+          "atlas": {
+            "container": "resources.assets",
+            "path_id": 18559,
+            "name": "ClassesSpriteAtlas"
+          },
+          "render_key": {
+            "guid_words": [
+              1859275302,
+              1086579638,
+              995818398,
+              1023151264
+            ],
+            "local_id": 21300000
+          },
+          "page": {
+            "container": "resources.assets",
+            "path_id": 229,
+            "name": "sactx-5-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5"
+          },
+          "rect_xywh": [
+            0.0,
+            0.0,
+            1300.0,
+            1300.0
+          ],
+          "atlas_rect_xywh": [
+            1308.076171875,
+            1090.0,
+            733.8477783203125,
+            706.9238891601562
+          ],
+          "trim_offset_xy": [
+            155.0761260986328,
+            0.0
+          ],
+          "pivot_xy": [
+            0.5,
+            0.5
+          ],
+          "pixels_per_unit": 100.0,
+          "packing_settings_raw": 67
+        },
+        "PortraitMaleFront": null,
+        "PortraitMaleSkinColorBase": {
+          "container": "resources.assets",
+          "path_id": 3348,
+          "name": "Armor_04_Portrait_Male_SkinColorBase",
+          "atlas": {
+            "container": "resources.assets",
+            "path_id": 18559,
+            "name": "ClassesSpriteAtlas"
+          },
+          "render_key": {
+            "guid_words": [
+              1349936459,
+              1192424067,
+              3899192962,
+              908864295
+            ],
+            "local_id": 21300000
+          },
+          "page": {
+            "container": "resources.assets",
+            "path_id": 238,
+            "name": "sactx-9-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5"
+          },
+          "rect_xywh": [
+            0.0,
+            0.0,
+            1300.0,
+            1300.0
+          ],
+          "atlas_rect_xywh": [
+            800.012939453125,
+            1451.076171875,
+            164.96035766601562,
+            108.89715576171875
+          ],
+          "trim_offset_xy": [
+            483.0129089355469,
+            596.0761108398438
+          ],
+          "pivot_xy": [
+            0.5,
+            0.5
+          ],
+          "pixels_per_unit": 100.0,
+          "packing_settings_raw": 67
+        },
+        "PortraitMaleSkinColorShade": {
+          "container": "resources.assets",
+          "path_id": 3518,
+          "name": "Armor_04_Portrait_Male_SkinColorShade",
+          "atlas": {
+            "container": "resources.assets",
+            "path_id": 18559,
+            "name": "ClassesSpriteAtlas"
+          },
+          "render_key": {
+            "guid_words": [
+              1201309021,
+              1272166207,
+              1473134490,
+              341103047
+            ],
+            "local_id": 21300000
+          },
+          "page": {
+            "container": "resources.assets",
+            "path_id": 245,
+            "name": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5"
+          },
+          "rect_xywh": [
+            0.0,
+            0.0,
+            1300.0,
+            1300.0
+          ],
+          "atlas_rect_xywh": [
+            1858.012939453125,
+            715.076171875,
+            164.96035766601562,
+            108.89715576171875
+          ],
+          "trim_offset_xy": [
+            483.0129089355469,
+            596.0761108398438
+          ],
+          "pivot_xy": [
+            0.5,
+            0.5
+          ],
+          "pixels_per_unit": 100.0,
+          "packing_settings_raw": 67
+        },
+        "PortraitFemale": {
+          "container": "resources.assets",
+          "path_id": 2870,
+          "name": "Armor_04_Portrait_Female",
+          "atlas": {
+            "container": "resources.assets",
+            "path_id": 18559,
+            "name": "ClassesSpriteAtlas"
+          },
+          "render_key": {
+            "guid_words": [
+              297179588,
+              1147551186,
+              1336585377,
+              1754434500
+            ],
+            "local_id": 21300000
+          },
+          "page": {
+            "container": "resources.assets",
+            "path_id": 220,
+            "name": "sactx-2-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5"
+          },
+          "rect_xywh": [
+            0.0,
+            0.0,
+            1300.0,
+            1300.0
+          ],
+          "atlas_rect_xywh": [
+            1247.0267333984375,
+            738.0,
+            640.8970947265625,
+            700.9486694335938
+          ],
+          "trim_offset_xy": [
+            294.0267639160156,
+            0.0
+          ],
+          "pivot_xy": [
+            0.5,
+            0.5
+          ],
+          "pixels_per_unit": 100.0,
+          "packing_settings_raw": 67
+        },
+        "PortraitFemaleFront": null,
+        "PortraitFemaleSkinColorBase": {
+          "container": "resources.assets",
+          "path_id": 3319,
+          "name": "Armor_04_Portrait_Female_SkinColorBase",
+          "atlas": {
+            "container": "resources.assets",
+            "path_id": 18559,
+            "name": "ClassesSpriteAtlas"
+          },
+          "render_key": {
+            "guid_words": [
+              248580330,
+              1109407519,
+              3552966022,
+              2389981439
+            ],
+            "local_id": 21300000
+          },
+          "page": {
+            "container": "resources.assets",
+            "path_id": 189,
+            "name": "sactx-0-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5"
+          },
+          "rect_xywh": [
+            0.0,
+            0.0,
+            1300.0,
+            1300.0
+          ],
+          "atlas_rect_xywh": [
+            1179.076171875,
+            0.07612228393554688,
+            484.89715576171875,
+            641.8477783203125
+          ],
+          "trim_offset_xy": [
+            307.07611083984375,
+            46.07612228393555
+          ],
+          "pivot_xy": [
+            0.5,
+            0.5
+          ],
+          "pixels_per_unit": 100.0,
+          "packing_settings_raw": 67
+        },
+        "PortraitFemaleSkinColorShade": {
+          "container": "resources.assets",
+          "path_id": 3605,
+          "name": "Armor_04_Portrait_Female_SkinColorShade",
+          "atlas": {
+            "container": "resources.assets",
+            "path_id": 18559,
+            "name": "ClassesSpriteAtlas"
+          },
+          "render_key": {
+            "guid_words": [
+              3605075630,
+              1128469308,
+              3025966005,
+              660161738
+            ],
+            "local_id": 21300000
+          },
+          "page": {
+            "container": "resources.assets",
+            "path_id": 245,
+            "name": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5"
+          },
+          "rect_xywh": [
+            0.0,
+            0.0,
+            1300.0,
+            1300.0
+          ],
+          "atlas_rect_xywh": [
+            459.03350830078125,
+            0.065277099609375,
+            469.93975830078125,
+            642.858642578125
+          ],
+          "trim_offset_xy": [
+            322.03350830078125,
+            45.065277099609375
+          ],
+          "pivot_xy": [
+            0.5,
+            0.5
+          ],
+          "pixels_per_unit": 100.0,
+          "packing_settings_raw": 67
+        }
+      }
+    }
+  ]
+}

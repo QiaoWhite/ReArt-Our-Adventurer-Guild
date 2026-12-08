@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Alissa_Normal01",
+    "container": "main-bundle",
+    "digest": "2d175f7ba127cca6576fc3eb630bda4256cca705267843e8e6d47a63360c2aa3"
+  },
+  {
+    "name": "Alissa_Crying01",
+    "container": "main-bundle",
+    "digest": "d710da9f412dedb33d498c968f2005ca82d7bcadd769302ec50f6bb803d54c31"
+  },
+  {
+    "name": "Barret_Normal01",
+    "container": "main-bundle",
+    "digest": "fa9af11d431b1fa510ae95e84dcc82b6085ba75cd7d92d80080c2f5d1ba8f702"
+  },
+  {
+    "name": "Barret_Worried01",
+    "container": "main-bundle",
+    "digest": "88b6c9b51bd726cf6fceb95c74be8d0145c6cdb48e505c156deec358ea4e7901"
+  },
+  {
+    "name": "Cecilia_Normal01",
+    "container": "main-bundle",
+    "digest": "e708b11621f49fd3f1ddad294164aa66ae5967e95ac250de669717d5c7880a74"
+  },
+  {
+    "name": "Cecilia_Happy01",
+    "container": "main-bundle",
+    "digest": "f7567e9b26ab619d93715faf07f00488b9d671808efb1e63fc2898c059c55d39"
+  },
+  {
+    "name": "Luana_Normal01",
+    "container": "main-bundle",
+    "digest": "8a16e63913cbc79613e1c90fa3393fb6831e827fd1e0f275248ea63f7c0971e2"
+  },
+  {
+    "name": "Luana_Angry01",
+    "container": "main-bundle",
+    "digest": "03906b0474b9c85c6e130451eec5ac4bde77285ff24a8f85bd61b971b3c9a8fb"
+  },
+  {
+    "name": "Eden_Normal01",
+    "container": "main-bundle",
+    "digest": "3fd8911dcdc5e77461097a254284f2824a7f5decdeb790890bd90a0da497c0b0"
+  },
+  {
+    "name": "Eden_Worried01",
+    "container": "main-bundle",
+    "digest": "9bb14194390a04e21175f97431f78709fb4d1a432362e1193d24f5d68b5e1cb7"
+  },
+  {
+    "name": "Elmy_Normal01",
+    "container": "main-bundle",
+    "digest": "1369f53f947440d1ced9da893fac2bf1a335b7cc5ca41bd8aeed74b48a2fb097"
+  },
+  {
+    "name": "Emily_Surprised01",
+    "container": "main-bundle",
+    "digest": "fd193ec54894e74c96e466b5830b70eae3b5678ede725b47053139fbc6d3b3ea"
+  },
+  {
+    "name": "Nora_Normal01",
+    "container": "main-bundle",
+    "digest": "04afc0657961a51c0804d5dfcf61809e0af334f1cfc5db49e22f680046ebd8f6"
+  },
+  {
+    "name": "Nora_Surprised01",
+    "container": "main-bundle",
+    "digest": "923250d17a14bd9236b00eafa2532f5e1598b12dc8752ee6da58e2c84b3bffe1"
+  },
+  {
+    "name": "WitchAlternateNormal01",
+    "container": "main-bundle",
+    "digest": "c2100314702a1203dfe9b99faa402d76aa9af183184eebd635c925c320cbaf66"
+  },
+  {
+    "name": "WitchAlternateCustom01",
+    "container": "main-bundle",
+    "digest": "1286f2168352bdce40325d0b8bff9c9bb7c43d48400ef8e0bc7e26648bbae992"
+  }
+]
