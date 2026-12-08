@@ -1,0 +1,7116 @@
+{
+ "version": 2,
+ "stage": "paperdoll-parts-02",
+ "mode": "top-level-texture-stage",
+ "clean_game": "F:\\dsh-tmp\\portrait-integrate\\work\\state-base",
+ "data_dir": "F:\\dsh-tmp\\portrait-integrate\\work\\state-base",
+ "patches_dir": "../patches",
+ "created": "2026-12-09 06:24:55",
+ "note": "Talia 10-slot phase-2 mask-aware img2img repaint (2026-12-09). Candidates only; no payload/install.",
+ "spec_path": "F:\\dsh-tmp\\paperdoll-parts02\\out\\specs\\paperdoll-parts-02-spec.json",
+ "rows": [
+  [
+   "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "resources.assets.resS",
+   197955840,
+   5592432,
+   "74d8acaa642e2f20758ba99491ef0fe5f9844ee8549e0c272301927edfe6233f",
+   "86643cd61c07aab2e89f447f6e2e0d89a2ea682ac4c97c77d425989184a31073",
+   "paperdoll-parts-02-resources.assets-p223-197955840.z"
+  ],
+  [
+   "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "resources.assets.resS",
+   365728672,
+   5592432,
+   "02b3b62d1695e9a8522023f6f1e68acbcb7ea1caff2bcee9560827108367329d",
+   "8c4c9bd90e270e6fae3be4711bc1f2aa34decd641ffd1338a07cee7bd8e063f3",
+   "paperdoll-parts-02-resources.assets-p245-365728672.z"
+  ],
+  [
+   "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+   "sharedassets2.assets.resS",
+   46683216,
+   699088,
+   "32d2d17f532dfe0f4ffe8fab574f9a6db5767bafffafce79eeac8f741511e29a",
+   "9a95b9a7d674393ac10c37cbc6d0c76ddf1fc4dd812a3559e738c5c340df9d7b",
+   "paperdoll-parts-02-sharedassets2.assets-p91-46683216.z"
+  ],
+  [
+   "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+   "sharedassets2.assets.resS",
+   71150128,
+   174800,
+   "466a5214994b50a3ac997f6f1a6a9f0213cb07faf1baf5b2732dca2619074005",
+   "f76e3c32c5c86bdb5521fc7c3c3d838ba591056e9962d309994e3c6d2210cd0f",
+   "paperdoll-parts-02-sharedassets2.assets-p95-71150128.z"
+  ]
+ ],
+ "assets": [
+  {
+   "name": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+   "stream": "sharedassets2.assets.resS",
+   "offset": 71150128,
+   "size": 174800,
+   "path_id": 95,
+   "container": "sharedassets2.assets",
+   "width": 256,
+   "height": 512,
+   "format": 12,
+   "mips": 10,
+   "splice": {
+    "changed_bytes": 1987,
+    "allowed_bytes": 74864,
+    "levels": 10,
+    "block_bytes": 16
+   }
+  },
+  {
+   "name": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+   "stream": "sharedassets2.assets.resS",
+   "offset": 46683216,
+   "size": 699088,
+   "path_id": 91,
+   "container": "sharedassets2.assets",
+   "width": 512,
+   "height": 1024,
+   "format": 12,
+   "mips": 11,
+   "splice": {
+    "changed_bytes": 17229,
+    "allowed_bytes": 208944,
+    "levels": 11,
+    "block_bytes": 16
+   }
+  },
+  {
+   "name": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "stream": "resources.assets.resS",
+   "offset": 197955840,
+   "size": 5592432,
+   "path_id": 223,
+   "container": "resources.assets",
+   "width": 2048,
+   "height": 2048,
+   "format": 12,
+   "mips": 12,
+   "splice": {
+    "changed_bytes": 1265127,
+    "allowed_bytes": 1660512,
+    "levels": 12,
+    "block_bytes": 16
+   }
+  },
+  {
+   "name": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "stream": "resources.assets.resS",
+   "offset": 365728672,
+   "size": 5592432,
+   "path_id": 245,
+   "container": "resources.assets",
+   "width": 2048,
+   "height": 2048,
+   "format": 12,
+   "mips": 12,
+   "splice": {
+    "changed_bytes": 511715,
+    "allowed_bytes": 669712,
+    "levels": 12,
+    "block_bytes": 16
+   }
+  }
+ ],
+ "composition": {
+  "pages": 4,
+  "page_name_collisions": {},
+  "deduped_identical_bindings": [],
+  "warnings": [],
+  "checks": {
+   "sprite_identity": "path_id + page identity",
+   "rect_overlap": "rejected",
+   "page_stream_ranges": "rejected",
+   "duplicate_identity": "identical merged, conflicting rejected"
+  },
+  "pages_detail": [
+   {
+    "identity": [
+     "sharedassets2.assets",
+     95
+    ],
+    "name": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+    "container": "sharedassets2.assets",
+    "page_h": 512,
+    "rects": [
+     [
+      0,
+      172,
+      170,
+      57
+     ],
+     [
+      0,
+      233,
+      137,
+      48
+     ],
+     [
+      0,
+      0,
+      199,
+      168
+     ],
+     [
+      0,
+      285,
+      136,
+      20
+     ]
+    ],
+    "boxes": [
+     [
+      0,
+      283,
+      170,
+      57
+     ],
+     [
+      0,
+      231,
+      137,
+      48
+     ],
+     [
+      0,
+      344,
+      199,
+      168
+     ],
+     [
+      0,
+      207,
+      136,
+      20
+     ]
+    ],
+    "jobs": [
+     "face09_eyewhite",
+     "face09_eyecolor",
+     "face09_facebase",
+     "face09_eyeglow"
+    ]
+   },
+   {
+    "identity": [
+     "sharedassets2.assets",
+     91
+    ],
+    "name": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+    "container": "sharedassets2.assets",
+    "page_h": 1024,
+    "rects": [
+     [
+      307,
+      0,
+      186,
+      110
+     ],
+     [
+      0,
+      302,
+      303,
+      298
+     ],
+     [
+      0,
+      604,
+      295,
+      129
+     ]
+    ],
+    "boxes": [
+     [
+      307,
+      914,
+      186,
+      110
+     ],
+     [
+      0,
+      424,
+      303,
+      298
+     ],
+     [
+      0,
+      291,
+      295,
+      129
+     ]
+    ],
+    "jobs": [
+     "hair07_shadow",
+     "hair07_front",
+     "hair07_glow"
+    ]
+   },
+   {
+    "identity": [
+     "resources.assets",
+     223
+    ],
+    "name": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "container": "resources.assets",
+    "page_h": 2048,
+    "rects": [
+     [
+      0,
+      0,
+      1020,
+      1211
+     ]
+    ],
+    "boxes": [
+     [
+      0,
+      837,
+      1020,
+      1211
+     ]
+    ],
+    "jobs": [
+     "priest_body"
+    ]
+   },
+   {
+    "identity": [
+     "resources.assets",
+     245
+    ],
+    "name": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "container": "resources.assets",
+    "page_h": 2048,
+    "rects": [
+     [
+      789,
+      1025,
+      478,
+      509
+     ],
+     [
+      1275,
+      1025,
+      476,
+      508
+     ]
+    ],
+    "boxes": [
+     [
+      789,
+      514,
+      478,
+      509
+     ],
+     [
+      1275,
+      515,
+      476,
+      508
+     ]
+    ],
+    "jobs": [
+     "priest_skinbase",
+     "priest_skinshade"
+    ]
+   }
+  ]
+ },
+ "deduped_bindings": [],
+ "bindings": {
+  "parts": [
+   {
+    "id": "face09_eyewhite",
+    "slot": "face.eye_white",
+    "required": true,
+    "status": "pass",
+    "problems": [],
+    "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyewhite\\candidate-1.png",
+    "image_sha": "f9e554088897c93f734919a07795fce5821c927fc51e4fe218adbb75803f9f2c",
+    "image_size": [
+     170,
+     57
+    ],
+    "fit": "tight",
+    "sprite": "Face09_Female_EyeWhiteBase",
+    "sprite_path_id": 1832,
+    "render_key": {
+     "guid_words": [
+      1926374761,
+      1246318676,
+      688605074,
+      3926540565
+     ],
+     "local_id": 21300000
+    },
+    "render_key_str": "1926374761-1246318676-688605074-3926540565:21300000",
+    "atlas": "Face09_FemaleSpriteAtlas",
+    "atlas_path_id": 7031,
+    "atlas_container": "sharedassets2.assets",
+    "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+    "page_path_id": 95,
+    "page_container": "sharedassets2.assets",
+    "rect": [
+     0.03,
+     172.03,
+     169.93,
+     56.9
+    ],
+    "binding": {
+     "checked": [
+      "sprite_path_id",
+      "render_key",
+      "rect",
+      "m_rect",
+      "page_path_id",
+      "page_container",
+      "ppu",
+      "pivot"
+     ],
+     "warnings": []
+    }
+   },
+   {
+    "id": "face09_eyecolor",
+    "slot": "face.eye_color",
+    "required": true,
+    "status": "pass",
+    "problems": [],
+    "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyecolor\\candidate-1.png",
+    "image_sha": "a7221a87be85335af45412a22fe9336b665c11645ff1776d2e0e64256bc14f96",
+    "image_size": [
+     137,
+     48
+    ],
+    "fit": "tight",
+    "sprite": "Face09_Female_EyeColor",
+    "sprite_path_id": 1417,
+    "render_key": {
+     "guid_words": [
+      1867740355,
+      1320691412,
+      2493086337,
+      2767420320
+     ],
+     "local_id": 21300000
+    },
+    "render_key_str": "1867740355-1320691412-2493086337-2767420320:21300000",
+    "atlas": "Face09_FemaleSpriteAtlas",
+    "atlas_path_id": 7031,
+    "atlas_container": "sharedassets2.assets",
+    "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+    "page_path_id": 95,
+    "page_container": "sharedassets2.assets",
+    "rect": [
+     0.08,
+     233.03,
+     136.85,
+     47.9
+    ],
+    "binding": {
+     "checked": [
+      "sprite_path_id",
+      "render_key",
+      "rect",
+      "m_rect",
+      "page_path_id",
+      "page_container",
+      "ppu",
+      "pivot"
+     ],
+     "warnings": []
+    }
+   },
+   {
+    "id": "face09_facebase",
+    "slot": "face.lineart",
+    "required": true,
+    "status": "pass",
+    "problems": [],
+    "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_facebase\\candidate-1.png",
+    "image_sha": "77995a5d8c1891a774f8360de214fb024f253016872d0ff21c28a88d4aaccebb",
+    "image_size": [
+     199,
+     168
+    ],
+    "fit": "tight",
+    "sprite": "Face09_FemalePortrait_Base",
+    "sprite_path_id": 1914,
+    "render_key": {
+     "guid_words": [
+      825792106,
+      1217620524,
+      930210442,
+      713364495
+     ],
+     "local_id": 21300000
+    },
+    "render_key_str": "825792106-1217620524-930210442-713364495:21300000",
+    "atlas": "Face09_FemaleSpriteAtlas",
+    "atlas_path_id": 7031,
+    "atlas_container": "sharedassets2.assets",
+    "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+    "page_path_id": 95,
+    "page_container": "sharedassets2.assets",
+    "rect": [
+     0.08,
+     0.08,
+     198.9,
+     167.85
+    ],
+    "binding": {
+     "checked": [
+      "sprite_path_id",
+      "render_key",
+      "rect",
+      "m_rect",
+      "page_path_id",
+      "page_container",
+      "ppu",
+      "pivot"
+     ],
+     "warnings": []
+    }
+   },
+   {
+    "id": "face09_eyeglow",
+    "slot": "face.eye_glow",
+    "required": true,
+    "status": "pass",
+    "problems": [],
+    "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyeglow\\candidate-1.png",
+    "image_sha": "30e08b08b3b623677287c5978a1d487cb30f838ee71af06aad614e0d5f3ee515",
+    "image_size": [
+     136,
+     20
+    ],
+    "fit": "tight",
+    "sprite": "Face09_FemalePortrait_EyeGlow",
+    "sprite_path_id": 2076,
+    "render_key": {
+     "guid_words": [
+      2168731836,
+      1264650598,
+      2990777753,
+      1862064823
+     ],
+     "local_id": 21300000
+    },
+    "render_key_str": "2168731836-1264650598-2990777753-1862064823:21300000",
+    "atlas": "Face09_FemaleSpriteAtlas",
+    "atlas_path_id": 7031,
+    "atlas_container": "sharedassets2.assets",
+    "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+    "page_path_id": 95,
+    "page_container": "sharedassets2.assets",
+    "rect": [
+     0.08,
+     285.03,
+     135.85,
+     19.95
+    ],
+    "binding": {
+     "checked": [
+      "sprite_path_id",
+      "render_key",
+      "rect",
+      "m_rect",
+      "page_path_id",
+      "page_container",
+      "ppu",
+      "pivot"
+     ],
+     "warnings": []
+    }
+   },
+   {
+    "id": "hair07_shadow",
+    "slot": "hair.front_shadow",
+    "required": true,
+    "status": "pass",
+    "problems": [],
+    "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_shadow\\candidate-3.png",
+    "image_sha": "6de405aea6d65a7f4193081f41b1a330870ee8f6ce7f3b5d075c893e21e803d6",
+    "image_size": [
+     186,
+     110
+    ],
+    "fit": "tight",
+    "sprite": "Hair_07_Portrait_Female_Shadow",
+    "sprite_path_id": 1441,
+    "render_key": {
+     "guid_words": [
+      3489316388,
+      1296385357,
+      3571835795,
+      163617168
+     ],
+     "local_id": 21300000
+    },
+    "render_key_str": "3489316388-1296385357-3571835795-163617168:21300000",
+    "atlas": "Hair_07_SpriteAtlas",
+    "atlas_path_id": 7045,
+    "atlas_container": "sharedassets2.assets",
+    "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+    "page_path_id": 91,
+    "page_container": "sharedassets2.assets",
+    "rect": [
+     307.04,
+     0.08,
+     185.93,
+     109.87
+    ],
+    "binding": {
+     "checked": [
+      "sprite_path_id",
+      "render_key",
+      "rect",
+      "m_rect",
+      "page_path_id",
+      "page_container",
+      "ppu",
+      "pivot"
+     ],
+     "warnings": []
+    }
+   },
+   {
+    "id": "hair07_front",
+    "slot": "hair.front_base",
+    "required": true,
+    "status": "pass",
+    "problems": [],
+    "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_front\\candidate-3.png",
+    "image_sha": "50a90fe950dc30134de4129c0612d55bed35858863ca459a0ddc79b264794851",
+    "image_size": [
+     303,
+     298
+    ],
+    "fit": "tight",
+    "sprite": "Hair_07_Portrait_Female_Front_Base",
+    "sprite_path_id": 1220,
+    "render_key": {
+     "guid_words": [
+      3533322497,
+      1186022565,
+      4037632651,
+      3391559160
+     ],
+     "local_id": 21300000
+    },
+    "render_key_str": "3533322497-1186022565-4037632651-3391559160:21300000",
+    "atlas": "Hair_07_SpriteAtlas",
+    "atlas_path_id": 7045,
+    "atlas_container": "sharedassets2.assets",
+    "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+    "page_path_id": 91,
+    "page_container": "sharedassets2.assets",
+    "rect": [
+     0.08,
+     302.08,
+     302.85,
+     297.85
+    ],
+    "binding": {
+     "checked": [
+      "sprite_path_id",
+      "render_key",
+      "rect",
+      "m_rect",
+      "page_path_id",
+      "page_container",
+      "ppu",
+      "pivot"
+     ],
+     "warnings": []
+    }
+   },
+   {
+    "id": "hair07_glow",
+    "slot": "hair.front_glow",
+    "required": true,
+    "status": "pass",
+    "problems": [],
+    "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_glow\\candidate-3.png",
+    "image_sha": "269ceac544b09ac73b8436fa15a4628cd0ef720791c5775e333c36008dc53a69",
+    "image_size": [
+     295,
+     129
+    ],
+    "fit": "tight",
+    "sprite": "Hair_07_Portrait_Female_Glow",
+    "sprite_path_id": 1863,
+    "render_key": {
+     "guid_words": [
+      181822425,
+      1252151223,
+      3594162351,
+      729353738
+     ],
+     "local_id": 21300000
+    },
+    "render_key_str": "181822425-1252151223-3594162351-729353738:21300000",
+    "atlas": "Hair_07_SpriteAtlas",
+    "atlas_path_id": 7045,
+    "atlas_container": "sharedassets2.assets",
+    "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+    "page_path_id": 91,
+    "page_container": "sharedassets2.assets",
+    "rect": [
+     0.04,
+     604.08,
+     294.88,
+     128.85
+    ],
+    "binding": {
+     "checked": [
+      "sprite_path_id",
+      "render_key",
+      "rect",
+      "m_rect",
+      "page_path_id",
+      "page_container",
+      "ppu",
+      "pivot"
+     ],
+     "warnings": []
+    }
+   },
+   {
+    "id": "priest_body",
+    "slot": "class.body",
+    "required": true,
+    "status": "pass",
+    "problems": [],
+    "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_body\\candidate-2.png",
+    "image_sha": "ac7791d5e039510f06ddcb5fe7c08199b405b9449a5e1cb40f89b642686126dc",
+    "image_size": [
+     1020,
+     1211
+    ],
+    "fit": "tight",
+    "sprite": "PriestFemalePortrait",
+    "sprite_path_id": 2826,
+    "render_key": {
+     "guid_words": [
+      4083049268,
+      1133094412,
+      940691902,
+      3109653878
+     ],
+     "local_id": 21300000
+    },
+    "render_key_str": "4083049268-1133094412-940691902-3109653878:21300000",
+    "atlas": "ClassesSpriteAtlas",
+    "atlas_path_id": 18559,
+    "atlas_container": "resources.assets",
+    "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "page_path_id": 223,
+    "page_container": "resources.assets",
+    "rect": [
+     0.08,
+     0.0,
+     1019.85,
+     1210.92
+    ],
+    "binding": {
+     "checked": [
+      "sprite_path_id",
+      "render_key",
+      "rect",
+      "m_rect",
+      "page_path_id",
+      "page_container",
+      "ppu",
+      "pivot"
+     ],
+     "warnings": []
+    }
+   },
+   {
+    "id": "priest_skinbase",
+    "slot": "class.skin_base",
+    "required": true,
+    "status": "pass",
+    "problems": [],
+    "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_skinbase\\candidate-2.png",
+    "image_sha": "90bb39d87d0c560c6597f7539d2c72463eea36045de8814edd5dd9e92d1471df",
+    "image_size": [
+     478,
+     509
+    ],
+    "fit": "tight",
+    "sprite": "PriestFemalePortrait_SkinColorBase",
+    "sprite_path_id": 3009,
+    "render_key": {
+     "guid_words": [
+      1747866822,
+      1271328317,
+      1455613344,
+      713317069
+     ],
+     "local_id": 21300000
+    },
+    "render_key_str": "1747866822-1271328317-1455613344-713317069:21300000",
+    "atlas": "ClassesSpriteAtlas",
+    "atlas_path_id": 18559,
+    "atlas_container": "resources.assets",
+    "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "page_path_id": 245,
+    "page_container": "resources.assets",
+    "rect": [
+     789.08,
+     1025.08,
+     477.85,
+     508.89
+    ],
+    "binding": {
+     "checked": [
+      "sprite_path_id",
+      "render_key",
+      "rect",
+      "m_rect",
+      "page_path_id",
+      "page_container",
+      "ppu",
+      "pivot"
+     ],
+     "warnings": []
+    }
+   },
+   {
+    "id": "priest_skinshade",
+    "slot": "class.skin_shade",
+    "required": true,
+    "status": "pass",
+    "problems": [],
+    "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_skinshade\\candidate-2.png",
+    "image_sha": "c3a6824afcf066d139a5fd22d3540a87903519cd398ff31c3e2c384630e8da35",
+    "image_size": [
+     476,
+     508
+    ],
+    "fit": "tight",
+    "sprite": "PriestFemalePortrait_SkinColorShade",
+    "sprite_path_id": 3501,
+    "render_key": {
+     "guid_words": [
+      2855236157,
+      1099788106,
+      625686685,
+      2568258162
+     ],
+     "local_id": 21300000
+    },
+    "render_key_str": "2855236157-1099788106-625686685-2568258162:21300000",
+    "atlas": "ClassesSpriteAtlas",
+    "atlas_path_id": 18559,
+    "atlas_container": "resources.assets",
+    "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "page_path_id": 245,
+    "page_container": "resources.assets",
+    "rect": [
+     1275.03,
+     1025.08,
+     475.9,
+     507.89
+    ],
+    "binding": {
+     "checked": [
+      "sprite_path_id",
+      "render_key",
+      "rect",
+      "m_rect",
+      "page_path_id",
+      "page_container",
+      "ppu",
+      "pivot"
+     ],
+     "warnings": []
+    }
+   }
+  ],
+  "missing_required": [],
+  "source": "F:\\dsh-tmp\\paperdoll-parts02\\bindings-paperdoll-parts-02.json"
+ },
+ "excluded_failed_candidates": [],
+ "sprites": [
+  {
+   "id": "face09_eyewhite",
+   "atlas": "Face09_FemaleSpriteAtlas",
+   "atlas_path_id": 7031,
+   "container": "sharedassets2.assets",
+   "sprite": "Face09_Female_EyeWhiteBase",
+   "sprite_path_id": 1832,
+   "render_key": {
+    "guid_words": [
+     1926374761,
+     1246318676,
+     688605074,
+     3926540565
+    ],
+    "local_id": 21300000
+   },
+   "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+   "page_path_id": 95,
+   "page_container": "sharedassets2.assets",
+   "rect": [
+    0.03,
+    172.03,
+    169.93,
+    56.9
+   ],
+   "texture_rect_offset": [
+    538.03,
+    739.03
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1300.0,
+    1300.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 100.0,
+   "settings": 67,
+   "bones": 0,
+   "role": "eye_white",
+   "mask": "white",
+   "fit": {
+    "input": [
+     170,
+     57
+    ],
+    "tight": [
+     170,
+     57
+    ],
+    "canvas": [
+     1300,
+     1300
+    ],
+    "requested_fit": "tight",
+    "fit": "tight",
+    "clip": {
+     "clipped_pixels": 0,
+     "clipped_fraction": 0.0
+    },
+    "edge_contact": 0
+   },
+   "binding": {
+    "checked": [
+     "sprite_path_id",
+     "render_key",
+     "rect",
+     "page_path_id",
+     "page_container"
+    ],
+    "warnings": []
+   },
+   "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyewhite\\candidate-1.png",
+   "image_sha": "f9e554088897c93f734919a07795fce5821c927fc51e4fe218adbb75803f9f2c"
+  },
+  {
+   "id": "face09_eyecolor",
+   "atlas": "Face09_FemaleSpriteAtlas",
+   "atlas_path_id": 7031,
+   "container": "sharedassets2.assets",
+   "sprite": "Face09_Female_EyeColor",
+   "sprite_path_id": 1417,
+   "render_key": {
+    "guid_words": [
+     1867740355,
+     1320691412,
+     2493086337,
+     2767420320
+    ],
+    "local_id": 21300000
+   },
+   "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+   "page_path_id": 95,
+   "page_container": "sharedassets2.assets",
+   "rect": [
+    0.08,
+    233.03,
+    136.85,
+    47.9
+   ],
+   "texture_rect_offset": [
+    558.08,
+    743.03
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1300.0,
+    1300.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 100.0,
+   "settings": 67,
+   "bones": 0,
+   "role": "eye_color",
+   "mask": "gray",
+   "fit": {
+    "input": [
+     137,
+     48
+    ],
+    "tight": [
+     137,
+     48
+    ],
+    "canvas": [
+     1300,
+     1300
+    ],
+    "requested_fit": "tight",
+    "fit": "tight",
+    "clip": {
+     "clipped_pixels": 0,
+     "clipped_fraction": 0.0
+    },
+    "edge_contact": 0
+   },
+   "binding": {
+    "checked": [
+     "sprite_path_id",
+     "render_key",
+     "rect",
+     "page_path_id",
+     "page_container"
+    ],
+    "warnings": []
+   },
+   "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyecolor\\candidate-1.png",
+   "image_sha": "a7221a87be85335af45412a22fe9336b665c11645ff1776d2e0e64256bc14f96"
+  },
+  {
+   "id": "face09_facebase",
+   "atlas": "Face09_FemaleSpriteAtlas",
+   "atlas_path_id": 7031,
+   "container": "sharedassets2.assets",
+   "sprite": "Face09_FemalePortrait_Base",
+   "sprite_path_id": 1914,
+   "render_key": {
+    "guid_words": [
+     825792106,
+     1217620524,
+     930210442,
+     713364495
+    ],
+    "local_id": 21300000
+   },
+   "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+   "page_path_id": 95,
+   "page_container": "sharedassets2.assets",
+   "rect": [
+    0.08,
+    0.08,
+    198.9,
+    167.85
+   ],
+   "texture_rect_offset": [
+    516.08,
+    667.08
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1300.0,
+    1300.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 100.0,
+   "settings": 67,
+   "bones": 0,
+   "role": "face_base",
+   "mask": "gray",
+   "fit": {
+    "input": [
+     199,
+     168
+    ],
+    "tight": [
+     199,
+     168
+    ],
+    "canvas": [
+     1300,
+     1300
+    ],
+    "requested_fit": "tight",
+    "fit": "tight",
+    "clip": {
+     "clipped_pixels": 0,
+     "clipped_fraction": 0.0
+    },
+    "edge_contact": 0
+   },
+   "binding": {
+    "checked": [
+     "sprite_path_id",
+     "render_key",
+     "rect",
+     "page_path_id",
+     "page_container"
+    ],
+    "warnings": []
+   },
+   "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_facebase\\candidate-1.png",
+   "image_sha": "77995a5d8c1891a774f8360de214fb024f253016872d0ff21c28a88d4aaccebb"
+  },
+  {
+   "id": "face09_eyeglow",
+   "atlas": "Face09_FemaleSpriteAtlas",
+   "atlas_path_id": 7031,
+   "container": "sharedassets2.assets",
+   "sprite": "Face09_FemalePortrait_EyeGlow",
+   "sprite_path_id": 2076,
+   "render_key": {
+    "guid_words": [
+     2168731836,
+     1264650598,
+     2990777753,
+     1862064823
+    ],
+    "local_id": 21300000
+   },
+   "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+   "page_path_id": 95,
+   "page_container": "sharedassets2.assets",
+   "rect": [
+    0.08,
+    285.03,
+    135.85,
+    19.95
+   ],
+   "texture_rect_offset": [
+    550.08,
+    754.03
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1300.0,
+    1300.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 100.0,
+   "settings": 67,
+   "bones": 0,
+   "role": "eye_glow",
+   "mask": "white",
+   "fit": {
+    "input": [
+     136,
+     20
+    ],
+    "tight": [
+     136,
+     20
+    ],
+    "canvas": [
+     1300,
+     1300
+    ],
+    "requested_fit": "tight",
+    "fit": "tight",
+    "clip": {
+     "clipped_pixels": 0,
+     "clipped_fraction": 0.0
+    },
+    "edge_contact": 0
+   },
+   "binding": {
+    "checked": [
+     "sprite_path_id",
+     "render_key",
+     "rect",
+     "page_path_id",
+     "page_container"
+    ],
+    "warnings": []
+   },
+   "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyeglow\\candidate-1.png",
+   "image_sha": "30e08b08b3b623677287c5978a1d487cb30f838ee71af06aad614e0d5f3ee515"
+  },
+  {
+   "id": "hair07_shadow",
+   "atlas": "Hair_07_SpriteAtlas",
+   "atlas_path_id": 7045,
+   "container": "sharedassets2.assets",
+   "sprite": "Hair_07_Portrait_Female_Shadow",
+   "sprite_path_id": 1441,
+   "render_key": {
+    "guid_words": [
+     3489316388,
+     1296385357,
+     3571835795,
+     163617168
+    ],
+    "local_id": 21300000
+   },
+   "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+   "page_path_id": 91,
+   "page_container": "sharedassets2.assets",
+   "rect": [
+    307.04,
+    0.08,
+    185.93,
+    109.87
+   ],
+   "texture_rect_offset": [
+    378.04,
+    604.08
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1024.0,
+    1024.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 78.76923370361328,
+   "settings": 67,
+   "bones": 0,
+   "role": "hair_shadow",
+   "mask": "white",
+   "fit": {
+    "input": [
+     186,
+     110
+    ],
+    "tight": [
+     186,
+     110
+    ],
+    "canvas": [
+     1024,
+     1024
+    ],
+    "requested_fit": "tight",
+    "fit": "tight",
+    "clip": {
+     "clipped_pixels": 0,
+     "clipped_fraction": 0.0
+    },
+    "edge_contact": 0
+   },
+   "binding": {
+    "checked": [
+     "sprite_path_id",
+     "render_key",
+     "rect",
+     "page_path_id",
+     "page_container"
+    ],
+    "warnings": []
+   },
+   "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_shadow\\candidate-3.png",
+   "image_sha": "6de405aea6d65a7f4193081f41b1a330870ee8f6ce7f3b5d075c893e21e803d6"
+  },
+  {
+   "id": "hair07_front",
+   "atlas": "Hair_07_SpriteAtlas",
+   "atlas_path_id": 7045,
+   "container": "sharedassets2.assets",
+   "sprite": "Hair_07_Portrait_Female_Front_Base",
+   "sprite_path_id": 1220,
+   "render_key": {
+    "guid_words": [
+     3533322497,
+     1186022565,
+     4037632651,
+     3391559160
+    ],
+    "local_id": 21300000
+   },
+   "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+   "page_path_id": 91,
+   "page_container": "sharedassets2.assets",
+   "rect": [
+    0.08,
+    302.08,
+    302.85,
+    297.85
+   ],
+   "texture_rect_offset": [
+    304.08,
+    484.08
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1024.0,
+    1024.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 78.76923370361328,
+   "settings": 67,
+   "bones": 0,
+   "role": "hair_base",
+   "mask": "gray",
+   "fit": {
+    "input": [
+     303,
+     298
+    ],
+    "tight": [
+     303,
+     298
+    ],
+    "canvas": [
+     1024,
+     1024
+    ],
+    "requested_fit": "tight",
+    "fit": "tight",
+    "clip": {
+     "clipped_pixels": 0,
+     "clipped_fraction": 0.0
+    },
+    "edge_contact": 0
+   },
+   "binding": {
+    "checked": [
+     "sprite_path_id",
+     "render_key",
+     "rect",
+     "page_path_id",
+     "page_container"
+    ],
+    "warnings": []
+   },
+   "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_front\\candidate-3.png",
+   "image_sha": "50a90fe950dc30134de4129c0612d55bed35858863ca459a0ddc79b264794851"
+  },
+  {
+   "id": "hair07_glow",
+   "atlas": "Hair_07_SpriteAtlas",
+   "atlas_path_id": 7045,
+   "container": "sharedassets2.assets",
+   "sprite": "Hair_07_Portrait_Female_Glow",
+   "sprite_path_id": 1863,
+   "render_key": {
+    "guid_words": [
+     181822425,
+     1252151223,
+     3594162351,
+     729353738
+    ],
+    "local_id": 21300000
+   },
+   "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+   "page_path_id": 91,
+   "page_container": "sharedassets2.assets",
+   "rect": [
+    0.04,
+    604.08,
+    294.88,
+    128.85
+   ],
+   "texture_rect_offset": [
+    311.04,
+    616.08
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1024.0,
+    1024.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 78.76923370361328,
+   "settings": 67,
+   "bones": 0,
+   "role": "hair_glow",
+   "mask": "white",
+   "fit": {
+    "input": [
+     295,
+     129
+    ],
+    "tight": [
+     295,
+     129
+    ],
+    "canvas": [
+     1024,
+     1024
+    ],
+    "requested_fit": "tight",
+    "fit": "tight",
+    "clip": {
+     "clipped_pixels": 0,
+     "clipped_fraction": 0.0
+    },
+    "edge_contact": 0
+   },
+   "binding": {
+    "checked": [
+     "sprite_path_id",
+     "render_key",
+     "rect",
+     "page_path_id",
+     "page_container"
+    ],
+    "warnings": []
+   },
+   "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_glow\\candidate-3.png",
+   "image_sha": "269ceac544b09ac73b8436fa15a4628cd0ef720791c5775e333c36008dc53a69"
+  },
+  {
+   "id": "priest_body",
+   "atlas": "ClassesSpriteAtlas",
+   "atlas_path_id": 18559,
+   "container": "resources.assets",
+   "sprite": "PriestFemalePortrait",
+   "sprite_path_id": 2826,
+   "render_key": {
+    "guid_words": [
+     4083049268,
+     1133094412,
+     940691902,
+     3109653878
+    ],
+    "local_id": 21300000
+   },
+   "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "page_path_id": 223,
+   "page_container": "resources.assets",
+   "rect": [
+    0.08,
+    0.0,
+    1019.85,
+    1210.92
+   ],
+   "texture_rect_offset": [
+    175.08,
+    0.0
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1300.0,
+    1300.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 100.0,
+   "settings": 67,
+   "bones": 0,
+   "role": "body",
+   "mask": "none",
+   "fit": {
+    "input": [
+     1020,
+     1211
+    ],
+    "tight": [
+     1020,
+     1211
+    ],
+    "canvas": [
+     1300,
+     1300
+    ],
+    "requested_fit": "tight",
+    "fit": "tight",
+    "clip": {
+     "clipped_pixels": 0,
+     "clipped_fraction": 0.0
+    },
+    "edge_contact": 1
+   },
+   "binding": {
+    "checked": [
+     "sprite_path_id",
+     "render_key",
+     "rect",
+     "page_path_id",
+     "page_container"
+    ],
+    "warnings": []
+   },
+   "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_body\\candidate-2.png",
+   "image_sha": "ac7791d5e039510f06ddcb5fe7c08199b405b9449a5e1cb40f89b642686126dc"
+  },
+  {
+   "id": "priest_skinbase",
+   "atlas": "ClassesSpriteAtlas",
+   "atlas_path_id": 18559,
+   "container": "resources.assets",
+   "sprite": "PriestFemalePortrait_SkinColorBase",
+   "sprite_path_id": 3009,
+   "render_key": {
+    "guid_words": [
+     1747866822,
+     1271328317,
+     1455613344,
+     713317069
+    ],
+    "local_id": 21300000
+   },
+   "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "page_path_id": 245,
+   "page_container": "resources.assets",
+   "rect": [
+    789.08,
+    1025.08,
+    477.85,
+    508.89
+   ],
+   "texture_rect_offset": [
+    489.08,
+    296.08
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1300.0,
+    1300.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 100.0,
+   "settings": 67,
+   "bones": 0,
+   "role": "skinbase",
+   "mask": "white",
+   "fit": {
+    "input": [
+     478,
+     509
+    ],
+    "tight": [
+     478,
+     509
+    ],
+    "canvas": [
+     1300,
+     1300
+    ],
+    "requested_fit": "tight",
+    "fit": "tight",
+    "clip": {
+     "clipped_pixels": 0,
+     "clipped_fraction": 0.0
+    },
+    "edge_contact": 0
+   },
+   "binding": {
+    "checked": [
+     "sprite_path_id",
+     "render_key",
+     "rect",
+     "page_path_id",
+     "page_container"
+    ],
+    "warnings": []
+   },
+   "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_skinbase\\candidate-2.png",
+   "image_sha": "90bb39d87d0c560c6597f7539d2c72463eea36045de8814edd5dd9e92d1471df"
+  },
+  {
+   "id": "priest_skinshade",
+   "atlas": "ClassesSpriteAtlas",
+   "atlas_path_id": 18559,
+   "container": "resources.assets",
+   "sprite": "PriestFemalePortrait_SkinColorShade",
+   "sprite_path_id": 3501,
+   "render_key": {
+    "guid_words": [
+     2855236157,
+     1099788106,
+     625686685,
+     2568258162
+    ],
+    "local_id": 21300000
+   },
+   "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "page_path_id": 245,
+   "page_container": "resources.assets",
+   "rect": [
+    1275.03,
+    1025.08,
+    475.9,
+    507.89
+   ],
+   "texture_rect_offset": [
+    490.03,
+    296.08
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1300.0,
+    1300.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 100.0,
+   "settings": 67,
+   "bones": 0,
+   "role": "skinshade",
+   "mask": "white",
+   "fit": {
+    "input": [
+     476,
+     508
+    ],
+    "tight": [
+     476,
+     508
+    ],
+    "canvas": [
+     1300,
+     1300
+    ],
+    "requested_fit": "tight",
+    "fit": "tight",
+    "clip": {
+     "clipped_pixels": 0,
+     "clipped_fraction": 0.0
+    },
+    "edge_contact": 0
+   },
+   "binding": {
+    "checked": [
+     "sprite_path_id",
+     "render_key",
+     "rect",
+     "page_path_id",
+     "page_container"
+    ],
+    "warnings": []
+   },
+   "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_skinshade\\candidate-2.png",
+   "image_sha": "c3a6824afcf066d139a5fd22d3540a87903519cd398ff31c3e2c384630e8da35"
+  }
+ ],
+ "verification": {
+  "rows": [
+   {
+    "name": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "key": "paperdoll-parts-02-resources.assets-p223-197955840.z",
+    "size": 5592432,
+    "old_len_ok": true,
+    "old_sha_ok": true,
+    "delta_len_ok": true,
+    "new_sha_ok": true,
+    "reverse_ok": true,
+    "forward_ok": true,
+    "patch_bytes": 351656
+   },
+   {
+    "name": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "key": "paperdoll-parts-02-resources.assets-p245-365728672.z",
+    "size": 5592432,
+    "old_len_ok": true,
+    "old_sha_ok": true,
+    "delta_len_ok": true,
+    "new_sha_ok": true,
+    "reverse_ok": true,
+    "forward_ok": true,
+    "patch_bytes": 52261
+   },
+   {
+    "name": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+    "key": "paperdoll-parts-02-sharedassets2.assets-p91-46683216.z",
+    "size": 699088,
+    "old_len_ok": true,
+    "old_sha_ok": true,
+    "delta_len_ok": true,
+    "new_sha_ok": true,
+    "reverse_ok": true,
+    "forward_ok": true,
+    "patch_bytes": 26782
+   },
+   {
+    "name": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+    "key": "paperdoll-parts-02-sharedassets2.assets-p95-71150128.z",
+    "size": 174800,
+    "old_len_ok": true,
+    "old_sha_ok": true,
+    "delta_len_ok": true,
+    "new_sha_ok": true,
+    "reverse_ok": true,
+    "forward_ok": true,
+    "patch_bytes": 3107
+   }
+  ],
+  "files": {
+   "resources.assets.resS": {
+    "old": "847786ae41a96165f98e64f6a735c52049bffc693185f3d75f57e1663b0e15b8",
+    "new": "2ce6f68463622aba5ed9a3a000bfe42df5cdb368a6a58268076dc2f442494337",
+    "changed_bytes": 8532085,
+    "size": 563917968
+   },
+   "sharedassets2.assets.resS": {
+    "old": "488553e4b14802233b99d950216893f2f1354d186d0e05b649e298c9092e74a4",
+    "new": "87f9ca09478863a1caac134a6cc4a31fb031f80f1ff551428429838332d93f36",
+    "changed_bytes": 310859,
+    "size": 451186736
+   }
+  },
+  "disk": {
+   "resources.assets.resS": {
+    "copy_sha": "847786ae41a96165f98e64f6a735c52049bffc693185f3d75f57e1663b0e15b8",
+    "applied_sha": "2ce6f68463622aba5ed9a3a000bfe42df5cdb368a6a58268076dc2f442494337",
+    "restored_sha": "847786ae41a96165f98e64f6a735c52049bffc693185f3d75f57e1663b0e15b8",
+    "expected_old": "847786ae41a96165f98e64f6a735c52049bffc693185f3d75f57e1663b0e15b8",
+    "expected_new": "2ce6f68463622aba5ed9a3a000bfe42df5cdb368a6a58268076dc2f442494337",
+    "forward_ok": true,
+    "decode_ok": true,
+    "reverse_ok": true,
+    "readback": {
+     "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5": {
+      "sha_ok": true,
+      "size": 5592432,
+      "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "decoded_pixel_sha_ok": true
+     },
+     "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5": {
+      "sha_ok": true,
+      "size": 5592432,
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "decoded_pixel_sha_ok": true
+     }
+    }
+   },
+   "sharedassets2.assets.resS": {
+    "copy_sha": "488553e4b14802233b99d950216893f2f1354d186d0e05b649e298c9092e74a4",
+    "applied_sha": "87f9ca09478863a1caac134a6cc4a31fb031f80f1ff551428429838332d93f36",
+    "restored_sha": "488553e4b14802233b99d950216893f2f1354d186d0e05b649e298c9092e74a4",
+    "expected_old": "488553e4b14802233b99d950216893f2f1354d186d0e05b649e298c9092e74a4",
+    "expected_new": "87f9ca09478863a1caac134a6cc4a31fb031f80f1ff551428429838332d93f36",
+    "forward_ok": true,
+    "decode_ok": true,
+    "reverse_ok": true,
+    "readback": {
+     "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0": {
+      "sha_ok": true,
+      "size": 699088,
+      "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+      "decoded_pixel_sha_ok": true
+     },
+     "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a": {
+      "sha_ok": true,
+      "size": 174800,
+      "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+      "decoded_pixel_sha_ok": true
+     }
+    }
+   }
+  },
+  "readback": [
+   {
+    "id": "face09_eyewhite",
+    "sprite": "Face09_Female_EyeWhiteBase",
+    "sprite_path_id": 1832,
+    "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+    "page_path_id": 95,
+    "container": "sharedassets2.assets",
+    "page_raw_sha": "f76e3c32c5c86bdb5521fc7c3c3d838ba591056e9962d309994e3c6d2210cd0f",
+    "crop_size": [
+     170,
+     57
+    ],
+    "mask_metrics": {
+     "mode": "white",
+     "opaque_pixels": 3477,
+     "rgb_spread_mean": 0.0,
+     "rgb_spread_max": 0,
+     "gray_fraction": 1.0,
+     "white_fraction": 1.0,
+     "dark_fraction": 0.0,
+     "luma_mean": 255.0,
+     "alpha_mean": 239.3,
+     "luma_delta_vs_original": 0.0,
+     "alpha_corr_original": 1.0,
+     "checks": {
+      "white_rgb_255": true
+     }
+    }
+   },
+   {
+    "id": "face09_eyecolor",
+    "sprite": "Face09_Female_EyeColor",
+    "sprite_path_id": 1417,
+    "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+    "page_path_id": 95,
+    "container": "sharedassets2.assets",
+    "page_raw_sha": "f76e3c32c5c86bdb5521fc7c3c3d838ba591056e9962d309994e3c6d2210cd0f",
+    "crop_size": [
+     137,
+     48
+    ],
+    "mask_metrics": {
+     "mode": "gray",
+     "opaque_pixels": 1556,
+     "rgb_spread_mean": 1.97,
+     "rgb_spread_max": 4,
+     "gray_fraction": 1.0,
+     "white_fraction": 0.0064,
+     "dark_fraction": 0.0,
+     "luma_mean": 137.9,
+     "alpha_mean": 244.6,
+     "luma_delta_vs_original": -27.0,
+     "alpha_corr_original": 1.0,
+     "checks": {
+      "gray_no_chroma": true,
+      "no_baked_tint": true
+     }
+    }
+   },
+   {
+    "id": "face09_facebase",
+    "sprite": "Face09_FemalePortrait_Base",
+    "sprite_path_id": 1914,
+    "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+    "page_path_id": 95,
+    "container": "sharedassets2.assets",
+    "page_raw_sha": "f76e3c32c5c86bdb5521fc7c3c3d838ba591056e9962d309994e3c6d2210cd0f",
+    "crop_size": [
+     199,
+     168
+    ],
+    "mask_metrics": {
+     "mode": "gray",
+     "opaque_pixels": 2492,
+     "rgb_spread_mean": 0.0,
+     "rgb_spread_max": 0,
+     "gray_fraction": 1.0,
+     "white_fraction": 0.0,
+     "dark_fraction": 1.0,
+     "luma_mean": 0.0,
+     "alpha_mean": 196.0,
+     "luma_delta_vs_original": 0.0,
+     "alpha_corr_original": 1.0,
+     "checks": {
+      "gray_no_chroma": true,
+      "no_baked_tint": true
+     }
+    }
+   },
+   {
+    "id": "face09_eyeglow",
+    "sprite": "Face09_FemalePortrait_EyeGlow",
+    "sprite_path_id": 2076,
+    "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+    "page_path_id": 95,
+    "container": "sharedassets2.assets",
+    "page_raw_sha": "f76e3c32c5c86bdb5521fc7c3c3d838ba591056e9962d309994e3c6d2210cd0f",
+    "crop_size": [
+     136,
+     20
+    ],
+    "mask_metrics": {
+     "mode": "white",
+     "opaque_pixels": 181,
+     "rgb_spread_mean": 0.0,
+     "rgb_spread_max": 0,
+     "gray_fraction": 1.0,
+     "white_fraction": 1.0,
+     "dark_fraction": 0.0,
+     "luma_mean": 255.0,
+     "alpha_mean": 163.9,
+     "luma_delta_vs_original": 0.0,
+     "alpha_corr_original": 1.0,
+     "checks": {
+      "white_rgb_255": true
+     }
+    }
+   },
+   {
+    "id": "hair07_shadow",
+    "sprite": "Hair_07_Portrait_Female_Shadow",
+    "sprite_path_id": 1441,
+    "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+    "page_path_id": 91,
+    "container": "sharedassets2.assets",
+    "page_raw_sha": "9a95b9a7d674393ac10c37cbc6d0c76ddf1fc4dd812a3559e738c5c340df9d7b",
+    "crop_size": [
+     186,
+     110
+    ],
+    "mask_metrics": {
+     "mode": "white",
+     "opaque_pixels": 1830,
+     "rgb_spread_mean": 0.0,
+     "rgb_spread_max": 0,
+     "gray_fraction": 1.0,
+     "white_fraction": 1.0,
+     "dark_fraction": 0.0,
+     "luma_mean": 255.0,
+     "alpha_mean": 167.1,
+     "luma_delta_vs_original": 0.0,
+     "alpha_corr_original": 0.985,
+     "checks": {
+      "white_rgb_255": true
+     }
+    }
+   },
+   {
+    "id": "hair07_front",
+    "sprite": "Hair_07_Portrait_Female_Front_Base",
+    "sprite_path_id": 1220,
+    "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+    "page_path_id": 91,
+    "container": "sharedassets2.assets",
+    "page_raw_sha": "9a95b9a7d674393ac10c37cbc6d0c76ddf1fc4dd812a3559e738c5c340df9d7b",
+    "crop_size": [
+     303,
+     298
+    ],
+    "mask_metrics": {
+     "mode": "gray",
+     "opaque_pixels": 33548,
+     "rgb_spread_mean": 1.24,
+     "rgb_spread_max": 4,
+     "gray_fraction": 1.0,
+     "white_fraction": 0.4049,
+     "dark_fraction": 0.1298,
+     "luma_mean": 178.0,
+     "alpha_mean": 246.6,
+     "luma_delta_vs_original": -0.1,
+     "alpha_corr_original": 1.0,
+     "checks": {
+      "gray_no_chroma": true,
+      "no_baked_tint": true
+     }
+    }
+   },
+   {
+    "id": "hair07_glow",
+    "sprite": "Hair_07_Portrait_Female_Glow",
+    "sprite_path_id": 1863,
+    "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+    "page_path_id": 91,
+    "container": "sharedassets2.assets",
+    "page_raw_sha": "9a95b9a7d674393ac10c37cbc6d0c76ddf1fc4dd812a3559e738c5c340df9d7b",
+    "crop_size": [
+     295,
+     129
+    ],
+    "mask_metrics": {
+     "mode": "white",
+     "opaque_pixels": 937,
+     "rgb_spread_mean": 0.0,
+     "rgb_spread_max": 0,
+     "gray_fraction": 1.0,
+     "white_fraction": 1.0,
+     "dark_fraction": 0.0,
+     "luma_mean": 255.0,
+     "alpha_mean": 125.9,
+     "luma_delta_vs_original": 0.0,
+     "alpha_corr_original": 0.9915,
+     "checks": {
+      "white_rgb_255": true
+     }
+    }
+   },
+   {
+    "id": "priest_body",
+    "sprite": "PriestFemalePortrait",
+    "sprite_path_id": 2826,
+    "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "page_path_id": 223,
+    "container": "resources.assets",
+    "page_raw_sha": "86643cd61c07aab2e89f447f6e2e0d89a2ea682ac4c97c77d425989184a31073",
+    "crop_size": [
+     1020,
+     1211
+    ],
+    "mask_metrics": {
+     "mode": "none",
+     "opaque_pixels": 428238,
+     "rgb_spread_mean": 58.4,
+     "rgb_spread_max": 247,
+     "gray_fraction": 0.1927,
+     "white_fraction": 0.1084,
+     "dark_fraction": 0.0956,
+     "luma_mean": 168.6,
+     "alpha_mean": 251.8,
+     "luma_delta_vs_original": 1.0,
+     "alpha_corr_original": 1.0,
+     "checks": {}
+    }
+   },
+   {
+    "id": "priest_skinbase",
+    "sprite": "PriestFemalePortrait_SkinColorBase",
+    "sprite_path_id": 3009,
+    "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "page_path_id": 245,
+    "container": "resources.assets",
+    "page_raw_sha": "8c4c9bd90e270e6fae3be4711bc1f2aa34decd641ffd1338a07cee7bd8e063f3",
+    "crop_size": [
+     478,
+     509
+    ],
+    "mask_metrics": {
+     "mode": "white",
+     "opaque_pixels": 41339,
+     "rgb_spread_mean": 0.0,
+     "rgb_spread_max": 0,
+     "gray_fraction": 1.0,
+     "white_fraction": 1.0,
+     "dark_fraction": 0.0,
+     "luma_mean": 255.0,
+     "alpha_mean": 250.9,
+     "luma_delta_vs_original": 0.0,
+     "alpha_corr_original": 1.0,
+     "checks": {
+      "white_rgb_255": true
+     }
+    }
+   },
+   {
+    "id": "priest_skinshade",
+    "sprite": "PriestFemalePortrait_SkinColorShade",
+    "sprite_path_id": 3501,
+    "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "page_path_id": 245,
+    "container": "resources.assets",
+    "page_raw_sha": "8c4c9bd90e270e6fae3be4711bc1f2aa34decd641ffd1338a07cee7bd8e063f3",
+    "crop_size": [
+     476,
+     508
+    ],
+    "mask_metrics": {
+     "mode": "white",
+     "opaque_pixels": 15880,
+     "rgb_spread_mean": 0.0,
+     "rgb_spread_max": 0,
+     "gray_fraction": 1.0,
+     "white_fraction": 1.0,
+     "dark_fraction": 0.0,
+     "luma_mean": 255.0,
+     "alpha_mean": 202.0,
+     "luma_delta_vs_original": 0.0,
+     "alpha_corr_original": 1.0,
+     "checks": {
+      "white_rgb_255": true
+     }
+    }
+   }
+  ],
+  "alignment": [
+   {
+    "id": "face09_eyewhite",
+    "sprite": "Face09_Female_EyeWhiteBase",
+    "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+    "page_path_id": 95,
+    "container": "sharedassets2.assets",
+    "atlas": "Face09_FemaleSpriteAtlas",
+    "rect": [
+     0.03,
+     172.03,
+     169.93,
+     56.9
+    ],
+    "box": [
+     0,
+     283,
+     170,
+     57
+    ],
+    "role": "eye_white",
+    "mask": "white",
+    "fit": {
+     "input": [
+      170,
+      57
+     ],
+     "tight": [
+      170,
+      57
+     ],
+     "canvas": [
+      1300,
+      1300
+     ],
+     "requested_fit": "tight",
+     "fit": "tight",
+     "clip": {
+      "clipped_pixels": 0,
+      "clipped_fraction": 0.0
+     },
+     "edge_contact": 0
+    },
+    "roundtrip": {
+     "alpha_iou": 1.0,
+     "centroid_dx_px": 0.0,
+     "centroid_dy_px": 0.0,
+     "weighted_centroid_dx_px": 0.001,
+     "weighted_centroid_dy_px": 0.001,
+     "alpha_mae": 0.0,
+     "rgb_mae": 0.01,
+     "rgb_max_abs": 4,
+     "bbox_readback": [
+      2,
+      2,
+      168,
+      55
+     ],
+     "bbox_intended": [
+      2,
+      2,
+      168,
+      55
+     ],
+     "offset_dx_px": 0,
+     "offset_dy_px": 0,
+     "best_iou": 1.0,
+     "zero_shift_iou": 1.0
+    },
+    "vs_original": {
+     "alpha_iou": 1.0,
+     "centroid_dx_px": 0.0,
+     "centroid_dy_px": 0.0,
+     "weighted_centroid_dx_px": 0.001,
+     "weighted_centroid_dy_px": 0.001,
+     "alpha_mae": 0.0,
+     "rgb_mae": 0.04,
+     "rgb_max_abs": 8,
+     "bbox_readback": [
+      2,
+      2,
+      168,
+      55
+     ],
+     "bbox_intended": [
+      2,
+      2,
+      168,
+      55
+     ],
+     "offset_dx_px": 0,
+     "offset_dy_px": 0,
+     "best_iou": 1.0,
+     "zero_shift_iou": 1.0
+    }
+   },
+   {
+    "id": "face09_eyecolor",
+    "sprite": "Face09_Female_EyeColor",
+    "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+    "page_path_id": 95,
+    "container": "sharedassets2.assets",
+    "atlas": "Face09_FemaleSpriteAtlas",
+    "rect": [
+     0.08,
+     233.03,
+     136.85,
+     47.9
+    ],
+    "box": [
+     0,
+     231,
+     137,
+     48
+    ],
+    "role": "eye_color",
+    "mask": "gray",
+    "fit": {
+     "input": [
+      137,
+      48
+     ],
+     "tight": [
+      137,
+      48
+     ],
+     "canvas": [
+      1300,
+      1300
+     ],
+     "requested_fit": "tight",
+     "fit": "tight",
+     "clip": {
+      "clipped_pixels": 0,
+      "clipped_fraction": 0.0
+     },
+     "edge_contact": 0
+    },
+    "roundtrip": {
+     "alpha_iou": 1.0,
+     "centroid_dx_px": 0.0,
+     "centroid_dy_px": 0.0,
+     "weighted_centroid_dx_px": 0.0,
+     "weighted_centroid_dy_px": 0.0,
+     "alpha_mae": 0.0,
+     "rgb_mae": 1.48,
+     "rgb_max_abs": 12,
+     "bbox_readback": [
+      2,
+      2,
+      134,
+      46
+     ],
+     "bbox_intended": [
+      2,
+      2,
+      134,
+      46
+     ],
+     "offset_dx_px": 0,
+     "offset_dy_px": 0,
+     "best_iou": 1.0,
+     "zero_shift_iou": 1.0
+    },
+    "vs_original": {
+     "alpha_iou": 1.0,
+     "centroid_dx_px": 0.0,
+     "centroid_dy_px": 0.0,
+     "weighted_centroid_dx_px": 0.0,
+     "weighted_centroid_dy_px": 0.0,
+     "alpha_mae": 0.0,
+     "rgb_mae": 7.25,
+     "rgb_max_abs": 90,
+     "bbox_readback": [
+      2,
+      2,
+      134,
+      46
+     ],
+     "bbox_intended": [
+      2,
+      2,
+      134,
+      46
+     ],
+     "offset_dx_px": 0,
+     "offset_dy_px": 0,
+     "best_iou": 1.0,
+     "zero_shift_iou": 1.0
+    }
+   },
+   {
+    "id": "face09_facebase",
+    "sprite": "Face09_FemalePortrait_Base",
+    "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+    "page_path_id": 95,
+    "container": "sharedassets2.assets",
+    "atlas": "Face09_FemaleSpriteAtlas",
+    "rect": [
+     0.08,
+     0.08,
+     198.9,
+     167.85
+    ],
+    "box": [
+     0,
+     344,
+     199,
+     168
+    ],
+    "role": "face_base",
+    "mask": "gray",
+    "fit": {
+     "input": [
+      199,
+      168
+     ],
+     "tight": [
+      199,
+      168
+     ],
+     "canvas": [
+      1300,
+      1300
+     ],
+     "requested_fit": "tight",
+     "fit": "tight",
+     "clip": {
+      "clipped_pixels": 0,
+      "clipped_fraction": 0.0
+     },
+     "edge_contact": 0
+    },
+    "roundtrip": {
+     "alpha_iou": 1.0,
+     "centroid_dx_px": 0.0,
+     "centroid_dy_px": 0.0,
+     "weighted_centroid_dx_px": -0.009,
+     "weighted_centroid_dy_px": -0.0,
+     "alpha_mae": 0.0,
+     "rgb_mae": 0.94,
+     "rgb_max_abs": 14,
+     "bbox_readback": [
+      2,
+      2,
+      196,
+      166
+     ],
+     "bbox_intended": [
+      2,
+      2,
+      196,
+      166
+     ],
+     "offset_dx_px": 0,
+     "offset_dy_px": 0,
+     "best_iou": 1.0,
+     "zero_shift_iou": 1.0
+    },
+    "vs_original": {
+     "alpha_iou": 1.0,
+     "centroid_dx_px": 0.0,
+     "centroid_dy_px": 0.0,
+     "weighted_centroid_dx_px": -0.009,
+     "weighted_centroid_dy_px": -0.0,
+     "alpha_mae": 0.0,
+     "rgb_mae": 1.02,
+     "rgb_max_abs": 16,
+     "bbox_readback": [
+      2,
+      2,
+      196,
+      166
+     ],
+     "bbox_intended": [
+      2,
+      2,
+      196,
+      166
+     ],
+     "offset_dx_px": 0,
+     "offset_dy_px": 0,
+     "best_iou": 1.0,
+     "zero_shift_iou": 1.0
+    }
+   },
+   {
+    "id": "face09_eyeglow",
+    "sprite": "Face09_FemalePortrait_EyeGlow",
+    "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+    "page_path_id": 95,
+    "container": "sharedassets2.assets",
+    "atlas": "Face09_FemaleSpriteAtlas",
+    "rect": [
+     0.08,
+     285.03,
+     135.85,
+     19.95
+    ],
+    "box": [
+     0,
+     207,
+     136,
+     20
+    ],
+    "role": "eye_glow",
+    "mask": "white",
+    "fit": {
+     "input": [
+      136,
+      20
+     ],
+     "tight": [
+      136,
+      20
+     ],
+     "canvas": [
+      1300,
+      1300
+     ],
+     "requested_fit": "tight",
+     "fit": "tight",
+     "clip": {
+      "clipped_pixels": 0,
+      "clipped_fraction": 0.0
+     },
+     "edge_contact": 0
+    },
+    "roundtrip": {
+     "alpha_iou": 1.0,
+     "centroid_dx_px": 0.0,
+     "centroid_dy_px": 0.0,
+     "weighted_centroid_dx_px": -0.001,
+     "weighted_centroid_dy_px": -0.0,
+     "alpha_mae": 0.0,
+     "rgb_mae": 0.0,
+     "rgb_max_abs": 0,
+     "bbox_readback": [
+      2,
+      2,
+      134,
+      18
+     ],
+     "bbox_intended": [
+      2,
+      2,
+      134,
+      18
+     ],
+     "offset_dx_px": 0,
+     "offset_dy_px": 0,
+     "best_iou": 1.0,
+     "zero_shift_iou": 1.0
+    },
+    "vs_original": {
+     "alpha_iou": 1.0,
+     "centroid_dx_px": 0.0,
+     "centroid_dy_px": 0.0,
+     "weighted_centroid_dx_px": -0.001,
+     "weighted_centroid_dy_px": -0.0,
+     "alpha_mae": 0.0,
+     "rgb_mae": 0.0,
+     "rgb_max_abs": 0,
+     "bbox_readback": [
+      2,
+      2,
+      134,
+      18
+     ],
+     "bbox_intended": [
+      2,
+      2,
+      134,
+      18
+     ],
+     "offset_dx_px": 0,
+     "offset_dy_px": 0,
+     "best_iou": 1.0,
+     "zero_shift_iou": 1.0
+    }
+   },
+   {
+    "id": "hair07_shadow",
+    "sprite": "Hair_07_Portrait_Female_Shadow",
+    "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+    "page_path_id": 91,
+    "container": "sharedassets2.assets",
+    "atlas": "Hair_07_SpriteAtlas",
+    "rect": [
+     307.04,
+     0.08,
+     185.93,
+     109.87
+    ],
+    "box": [
+     307,
+     914,
+     186,
+     110
+    ],
+    "role": "hair_shadow",
+    "mask": "white",
+    "fit": {
+     "input": [
+      186,
+      110
+     ],
+     "tight": [
+      186,
+      110
+     ],
+     "canvas": [
+      1024,
+      1024
+     ],
+     "requested_fit": "tight",
+     "fit": "tight",
+     "clip": {
+      "clipped_pixels": 0,
+      "clipped_fraction": 0.0
+     },
+     "edge_contact": 0
+    },
+    "roundtrip": {
+     "alpha_iou": 0.9982,
+     "centroid_dx_px": -0.043,
+     "centroid_dy_px": -0.039,
+     "weighted_centroid_dx_px": -0.022,
+     "weighted_centroid_dy_px": -0.026,
+     "alpha_mae": 0.0003,
+     "rgb_mae": 0.02,
+     "rgb_max_abs": 12,
+     "bbox_readback": [
+      2,
+      3,
+      183,
+      108
+     ],
+     "bbox_intended": [
+      2,
+      3,
+      183,
+      108
+     ],
+     "offset_dx_px": 0,
+     "offset_dy_px": 0,
+     "best_iou": 0.9982,
+     "zero_shift_iou": 0.9982
+    },
+    "vs_original": {
+     "alpha_iou": 0.9982,
+     "centroid_dx_px": -0.043,
+     "centroid_dy_px": -0.039,
+     "weighted_centroid_dx_px": -3.166,
+     "weighted_centroid_dy_px": -2.459,
+     "alpha_mae": 0.0078,
+     "rgb_mae": 0.0,
+     "rgb_max_abs": 0,
+     "bbox_readback": [
+      2,
+      3,
+      183,
+      108
+     ],
+     "bbox_intended": [
+      2,
+      3,
+      183,
+      108
+     ],
+     "offset_dx_px": 0,
+     "offset_dy_px": 0,
+     "best_iou": 0.9982,
+     "zero_shift_iou": 0.9982
+    }
+   },
+   {
+    "id": "hair07_front",
+    "sprite": "Hair_07_Portrait_Female_Front_Base",
+    "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+    "page_path_id": 91,
+    "container": "sharedassets2.assets",
+    "atlas": "Hair_07_SpriteAtlas",
+    "rect": [
+     0.08,
+     302.08,
+     302.85,
+     297.85
+    ],
+    "box": [
+     0,
+     424,
+     303,
+     298
+    ],
+    "role": "hair_base",
+    "mask": "gray",
+    "fit": {
+     "input": [
+      303,
+      298
+     ],
+     "tight": [
+      303,
+      298
+     ],
+     "canvas": [
+      1024,
+      1024
+     ],
+     "requested_fit": "tight",
+     "fit": "tight",
+     "clip": {
+      "clipped_pixels": 0,
+      "clipped_fraction": 0.0
+     },
+     "edge_contact": 0
+    },
+    "roundtrip": {
+     "alpha_iou": 1.0,
+     "centroid_dx_px": 0.0,
+     "centroid_dy_px": 0.0,
+     "weighted_centroid_dx_px": -0.0,
+     "weighted_centroid_dy_px": 0.0,
+     "alpha_mae": 0.0,
+     "rgb_mae": 2.25,
+     "rgb_max_abs": 47,
+     "bbox_readback": [
+      3,
+      2,
+      301,
+      296
+     ],
+     "bbox_intended": [
+      3,
+      2,
+      301,
+      296
+     ],
+     "offset_dx_px": 0,
+     "offset_dy_px": 0,
+     "best_iou": 1.0,
+     "zero_shift_iou": 1.0
+    },
+    "vs_original": {
+     "alpha_iou": 1.0,
+     "centroid_dx_px": 0.0,
+     "centroid_dy_px": 0.0,
+     "weighted_centroid_dx_px": -0.0,
+     "weighted_centroid_dy_px": 0.0,
+     "alpha_mae": 0.0,
+     "rgb_mae": 5.12,
+     "rgb_max_abs": 153,
+     "bbox_readback": [
+      3,
+      2,
+      301,
+      296
+     ],
+     "bbox_intended": [
+      3,
+      2,
+      301,
+      296
+     ],
+     "offset_dx_px": 0,
+     "offset_dy_px": 0,
+     "best_iou": 1.0,
+     "zero_shift_iou": 1.0
+    }
+   },
+   {
+    "id": "hair07_glow",
+    "sprite": "Hair_07_Portrait_Female_Glow",
+    "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+    "page_path_id": 91,
+    "container": "sharedassets2.assets",
+    "atlas": "Hair_07_SpriteAtlas",
+    "rect": [
+     0.04,
+     604.08,
+     294.88,
+     128.85
+    ],
+    "box": [
+     0,
+     291,
+     295,
+     129
+    ],
+    "role": "hair_glow",
+    "mask": "white",
+    "fit": {
+     "input": [
+      295,
+      129
+     ],
+     "tight": [
+      295,
+      129
+     ],
+     "canvas": [
+      1024,
+      1024
+     ],
+     "requested_fit": "tight",
+     "fit": "tight",
+     "clip": {
+      "clipped_pixels": 0,
+      "clipped_fraction": 0.0
+     },
+     "edge_contact": 0
+    },
+    "roundtrip": {
+     "alpha_iou": 1.0,
+     "centroid_dx_px": 0.0,
+     "centroid_dy_px": 0.0,
+     "weighted_centroid_dx_px": 0.648,
+     "weighted_centroid_dy_px": 0.138,
+     "alpha_mae": 0.0002,
+     "rgb_mae": 0.0,
+     "rgb_max_abs": 0,
+     "bbox_readback": [
+      2,
+      3,
+      293,
+      127
+     ],
+     "bbox_intended": [
+      2,
+      3,
+      293,
+      127
+     ],
+     "offset_dx_px": 0,
+     "offset_dy_px": 0,
+     "best_iou": 1.0,
+     "zero_shift_iou": 1.0
+    },
+    "vs_original": {
+     "alpha_iou": 1.0,
+     "centroid_dx_px": 0.0,
+     "centroid_dy_px": 0.0,
+     "weighted_centroid_dx_px": 4.221,
+     "weighted_centroid_dy_px": 1.264,
+     "alpha_mae": 0.0013,
+     "rgb_mae": 0.0,
+     "rgb_max_abs": 0,
+     "bbox_readback": [
+      2,
+      3,
+      293,
+      127
+     ],
+     "bbox_intended": [
+      2,
+      3,
+      293,
+      127
+     ],
+     "offset_dx_px": 0,
+     "offset_dy_px": 0,
+     "best_iou": 1.0,
+     "zero_shift_iou": 1.0
+    }
+   },
+   {
+    "id": "priest_body",
+    "sprite": "PriestFemalePortrait",
+    "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "page_path_id": 223,
+    "container": "resources.assets",
+    "atlas": "ClassesSpriteAtlas",
+    "rect": [
+     0.08,
+     0.0,
+     1019.85,
+     1210.92
+    ],
+    "box": [
+     0,
+     837,
+     1020,
+     1211
+    ],
+    "role": "body",
+    "mask": "none",
+    "fit": {
+     "input": [
+      1020,
+      1211
+     ],
+     "tight": [
+      1020,
+      1211
+     ],
+     "canvas": [
+      1300,
+      1300
+     ],
+     "requested_fit": "tight",
+     "fit": "tight",
+     "clip": {
+      "clipped_pixels": 0,
+      "clipped_fraction": 0.0
+     },
+     "edge_contact": 1
+    },
+    "roundtrip": {
+     "alpha_iou": 1.0,
+     "centroid_dx_px": 0.006,
+     "centroid_dy_px": -0.0,
+     "weighted_centroid_dx_px": 0.017,
+     "weighted_centroid_dy_px": -0.001,
+     "alpha_mae": 0.0001,
+     "rgb_mae": 1.74,
+     "rgb_max_abs": 155,
+     "bbox_readback": [
+      2,
+      2,
+      1017,
+      1211
+     ],
+     "bbox_intended": [
+      2,
+      2,
+      1017,
+      1211
+     ],
+     "offset_dx_px": 0,
+     "offset_dy_px": 0,
+     "best_iou": 1.0,
+     "zero_shift_iou": 1.0
+    },
+    "vs_original": {
+     "alpha_iou": 1.0,
+     "centroid_dx_px": 0.006,
+     "centroid_dy_px": -0.0,
+     "weighted_centroid_dx_px": 0.017,
+     "weighted_centroid_dy_px": -0.001,
+     "alpha_mae": 0.0001,
+     "rgb_mae": 4.16,
+     "rgb_max_abs": 255,
+     "bbox_readback": [
+      2,
+      2,
+      1017,
+      1211
+     ],
+     "bbox_intended": [
+      2,
+      2,
+      1017,
+      1211
+     ],
+     "offset_dx_px": 0,
+     "offset_dy_px": 0,
+     "best_iou": 1.0,
+     "zero_shift_iou": 1.0
+    }
+   },
+   {
+    "id": "priest_skinbase",
+    "sprite": "PriestFemalePortrait_SkinColorBase",
+    "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "page_path_id": 245,
+    "container": "resources.assets",
+    "atlas": "ClassesSpriteAtlas",
+    "rect": [
+     789.08,
+     1025.08,
+     477.85,
+     508.89
+    ],
+    "box": [
+     789,
+     514,
+     478,
+     509
+    ],
+    "role": "skinbase",
+    "mask": "white",
+    "fit": {
+     "input": [
+      478,
+      509
+     ],
+     "tight": [
+      478,
+      509
+     ],
+     "canvas": [
+      1300,
+      1300
+     ],
+     "requested_fit": "tight",
+     "fit": "tight",
+     "clip": {
+      "clipped_pixels": 0,
+      "clipped_fraction": 0.0
+     },
+     "edge_contact": 0
+    },
+    "roundtrip": {
+     "alpha_iou": 1.0,
+     "centroid_dx_px": 0.0,
+     "centroid_dy_px": 0.0,
+     "weighted_centroid_dx_px": 0.0,
+     "weighted_centroid_dy_px": 0.001,
+     "alpha_mae": 0.0,
+     "rgb_mae": 0.0,
+     "rgb_max_abs": 0,
+     "bbox_readback": [
+      2,
+      2,
+      476,
+      507
+     ],
+     "bbox_intended": [
+      2,
+      2,
+      476,
+      507
+     ],
+     "offset_dx_px": 0,
+     "offset_dy_px": 0,
+     "best_iou": 1.0,
+     "zero_shift_iou": 1.0
+    },
+    "vs_original": {
+     "alpha_iou": 1.0,
+     "centroid_dx_px": 0.0,
+     "centroid_dy_px": 0.0,
+     "weighted_centroid_dx_px": 0.0,
+     "weighted_centroid_dy_px": 0.001,
+     "alpha_mae": 0.0,
+     "rgb_mae": 0.0,
+     "rgb_max_abs": 0,
+     "bbox_readback": [
+      2,
+      2,
+      476,
+      507
+     ],
+     "bbox_intended": [
+      2,
+      2,
+      476,
+      507
+     ],
+     "offset_dx_px": 0,
+     "offset_dy_px": 0,
+     "best_iou": 1.0,
+     "zero_shift_iou": 1.0
+    }
+   },
+   {
+    "id": "priest_skinshade",
+    "sprite": "PriestFemalePortrait_SkinColorShade",
+    "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "page_path_id": 245,
+    "container": "resources.assets",
+    "atlas": "ClassesSpriteAtlas",
+    "rect": [
+     1275.03,
+     1025.08,
+     475.9,
+     507.89
+    ],
+    "box": [
+     1275,
+     515,
+     476,
+     508
+    ],
+    "role": "skinshade",
+    "mask": "white",
+    "fit": {
+     "input": [
+      476,
+      508
+     ],
+     "tight": [
+      476,
+      508
+     ],
+     "canvas": [
+      1300,
+      1300
+     ],
+     "requested_fit": "tight",
+     "fit": "tight",
+     "clip": {
+      "clipped_pixels": 0,
+      "clipped_fraction": 0.0
+     },
+     "edge_contact": 0
+    },
+    "roundtrip": {
+     "alpha_iou": 0.9983,
+     "centroid_dx_px": -0.264,
+     "centroid_dy_px": -0.055,
+     "weighted_centroid_dx_px": -0.09,
+     "weighted_centroid_dy_px": -0.017,
+     "alpha_mae": 0.0001,
+     "rgb_mae": 0.0,
+     "rgb_max_abs": 0,
+     "bbox_readback": [
+      2,
+      2,
+      474,
+      506
+     ],
+     "bbox_intended": [
+      2,
+      2,
+      474,
+      506
+     ],
+     "offset_dx_px": 0,
+     "offset_dy_px": 0,
+     "best_iou": 0.9983,
+     "zero_shift_iou": 0.9983
+    },
+    "vs_original": {
+     "alpha_iou": 0.9983,
+     "centroid_dx_px": -0.264,
+     "centroid_dy_px": -0.055,
+     "weighted_centroid_dx_px": -0.09,
+     "weighted_centroid_dy_px": -0.017,
+     "alpha_mae": 0.0001,
+     "rgb_mae": 0.0,
+     "rgb_max_abs": 0,
+     "bbox_readback": [
+      2,
+      2,
+      474,
+      506
+     ],
+     "bbox_intended": [
+      2,
+      2,
+      474,
+      506
+     ],
+     "offset_dx_px": 0,
+     "offset_dy_px": 0,
+     "best_iou": 0.9983,
+     "zero_shift_iou": 0.9983
+    }
+   }
+  ],
+  "mask": [
+   {
+    "id": "face09_eyewhite",
+    "sprite": "Face09_Female_EyeWhiteBase",
+    "role": "eye_white",
+    "mode": "white",
+    "opaque_pixels": 3477,
+    "rgb_spread_mean": 0.0,
+    "rgb_spread_max": 0,
+    "gray_fraction": 1.0,
+    "white_fraction": 1.0,
+    "dark_fraction": 0.0,
+    "luma_mean": 255.0,
+    "alpha_mean": 239.3,
+    "luma_delta_vs_original": 0.0,
+    "alpha_corr_original": 1.0,
+    "checks": {
+     "white_rgb_255": true
+    }
+   },
+   {
+    "id": "face09_eyecolor",
+    "sprite": "Face09_Female_EyeColor",
+    "role": "eye_color",
+    "mode": "gray",
+    "opaque_pixels": 1556,
+    "rgb_spread_mean": 1.97,
+    "rgb_spread_max": 4,
+    "gray_fraction": 1.0,
+    "white_fraction": 0.0064,
+    "dark_fraction": 0.0,
+    "luma_mean": 137.9,
+    "alpha_mean": 244.6,
+    "luma_delta_vs_original": -27.0,
+    "alpha_corr_original": 1.0,
+    "checks": {
+     "gray_no_chroma": true,
+     "no_baked_tint": true
+    }
+   },
+   {
+    "id": "face09_facebase",
+    "sprite": "Face09_FemalePortrait_Base",
+    "role": "face_base",
+    "mode": "gray",
+    "opaque_pixels": 2492,
+    "rgb_spread_mean": 0.0,
+    "rgb_spread_max": 0,
+    "gray_fraction": 1.0,
+    "white_fraction": 0.0,
+    "dark_fraction": 1.0,
+    "luma_mean": 0.0,
+    "alpha_mean": 196.0,
+    "luma_delta_vs_original": 0.0,
+    "alpha_corr_original": 1.0,
+    "checks": {
+     "gray_no_chroma": true,
+     "no_baked_tint": true
+    }
+   },
+   {
+    "id": "face09_eyeglow",
+    "sprite": "Face09_FemalePortrait_EyeGlow",
+    "role": "eye_glow",
+    "mode": "white",
+    "opaque_pixels": 181,
+    "rgb_spread_mean": 0.0,
+    "rgb_spread_max": 0,
+    "gray_fraction": 1.0,
+    "white_fraction": 1.0,
+    "dark_fraction": 0.0,
+    "luma_mean": 255.0,
+    "alpha_mean": 163.9,
+    "luma_delta_vs_original": 0.0,
+    "alpha_corr_original": 1.0,
+    "checks": {
+     "white_rgb_255": true
+    }
+   },
+   {
+    "id": "hair07_shadow",
+    "sprite": "Hair_07_Portrait_Female_Shadow",
+    "role": "hair_shadow",
+    "mode": "white",
+    "opaque_pixels": 1830,
+    "rgb_spread_mean": 0.0,
+    "rgb_spread_max": 0,
+    "gray_fraction": 1.0,
+    "white_fraction": 1.0,
+    "dark_fraction": 0.0,
+    "luma_mean": 255.0,
+    "alpha_mean": 167.1,
+    "luma_delta_vs_original": 0.0,
+    "alpha_corr_original": 0.985,
+    "checks": {
+     "white_rgb_255": true
+    }
+   },
+   {
+    "id": "hair07_front",
+    "sprite": "Hair_07_Portrait_Female_Front_Base",
+    "role": "hair_base",
+    "mode": "gray",
+    "opaque_pixels": 33548,
+    "rgb_spread_mean": 1.24,
+    "rgb_spread_max": 4,
+    "gray_fraction": 1.0,
+    "white_fraction": 0.4049,
+    "dark_fraction": 0.1298,
+    "luma_mean": 178.0,
+    "alpha_mean": 246.6,
+    "luma_delta_vs_original": -0.1,
+    "alpha_corr_original": 1.0,
+    "checks": {
+     "gray_no_chroma": true,
+     "no_baked_tint": true
+    }
+   },
+   {
+    "id": "hair07_glow",
+    "sprite": "Hair_07_Portrait_Female_Glow",
+    "role": "hair_glow",
+    "mode": "white",
+    "opaque_pixels": 937,
+    "rgb_spread_mean": 0.0,
+    "rgb_spread_max": 0,
+    "gray_fraction": 1.0,
+    "white_fraction": 1.0,
+    "dark_fraction": 0.0,
+    "luma_mean": 255.0,
+    "alpha_mean": 125.9,
+    "luma_delta_vs_original": 0.0,
+    "alpha_corr_original": 0.9915,
+    "checks": {
+     "white_rgb_255": true
+    }
+   },
+   {
+    "id": "priest_body",
+    "sprite": "PriestFemalePortrait",
+    "role": "body",
+    "mode": "none",
+    "opaque_pixels": 428238,
+    "rgb_spread_mean": 58.4,
+    "rgb_spread_max": 247,
+    "gray_fraction": 0.1927,
+    "white_fraction": 0.1084,
+    "dark_fraction": 0.0956,
+    "luma_mean": 168.6,
+    "alpha_mean": 251.8,
+    "luma_delta_vs_original": 1.0,
+    "alpha_corr_original": 1.0,
+    "checks": {}
+   },
+   {
+    "id": "priest_skinbase",
+    "sprite": "PriestFemalePortrait_SkinColorBase",
+    "role": "skinbase",
+    "mode": "white",
+    "opaque_pixels": 41339,
+    "rgb_spread_mean": 0.0,
+    "rgb_spread_max": 0,
+    "gray_fraction": 1.0,
+    "white_fraction": 1.0,
+    "dark_fraction": 0.0,
+    "luma_mean": 255.0,
+    "alpha_mean": 250.9,
+    "luma_delta_vs_original": 0.0,
+    "alpha_corr_original": 1.0,
+    "checks": {
+     "white_rgb_255": true
+    }
+   },
+   {
+    "id": "priest_skinshade",
+    "sprite": "PriestFemalePortrait_SkinColorShade",
+    "role": "skinshade",
+    "mode": "white",
+    "opaque_pixels": 15880,
+    "rgb_spread_mean": 0.0,
+    "rgb_spread_max": 0,
+    "gray_fraction": 1.0,
+    "white_fraction": 1.0,
+    "dark_fraction": 0.0,
+    "luma_mean": 255.0,
+    "alpha_mean": 202.0,
+    "luma_delta_vs_original": 0.0,
+    "alpha_corr_original": 1.0,
+    "checks": {
+     "white_rgb_255": true
+    }
+   }
+  ],
+  "neighbours": [
+   {
+    "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+    "page_path_id": 95,
+    "container": "sharedassets2.assets",
+    "format": 12,
+    "mips": 10,
+    "referrers": 4,
+    "cross_atlas_referrers": 0,
+    "scope_error": null,
+    "decoded_levels": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "decode_errors": [],
+    "sprites": [
+     {
+      "sprite": "Face09_FemalePortrait_Base",
+      "sprite_path_id": 1914,
+      "atlas": "Face09_FemaleSpriteAtlas",
+      "atlas_path_id": 7031,
+      "atlas_container": "sharedassets2.assets",
+      "container": "sharedassets2.assets",
+      "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+      "page_path_id": 95,
+      "rect": [
+       0.08,
+       0.08,
+       198.9,
+       167.85
+      ],
+      "is_target": true,
+      "mip0": {
+       "changed_pixels": 2446,
+       "pixels": 33066,
+       "block_neighbour": true
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 2446,
+        "pixels": 33066,
+        "block_neighbour": true
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 8316,
+        "block_neighbour": true
+       },
+       "2": {
+        "changed_pixels": 1,
+        "pixels": 2100,
+        "block_neighbour": true
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 525,
+        "block_neighbour": true
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 143,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Face09_Female_EyeColor",
+      "sprite_path_id": 1417,
+      "atlas": "Face09_FemaleSpriteAtlas",
+      "atlas_path_id": 7031,
+      "atlas_container": "sharedassets2.assets",
+      "container": "sharedassets2.assets",
+      "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+      "page_path_id": 95,
+      "rect": [
+       0.08,
+       233.03,
+       136.85,
+       47.9
+      ],
+      "is_target": true,
+      "mip0": {
+       "changed_pixels": 2549,
+       "pixels": 6392,
+       "block_neighbour": true
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 2549,
+        "pixels": 6392,
+        "block_neighbour": true
+       },
+       "1": {
+        "changed_pixels": 436,
+        "pixels": 1632,
+        "block_neighbour": true
+       },
+       "2": {
+        "changed_pixels": 112,
+        "pixels": 408,
+        "block_neighbour": true
+       },
+       "3": {
+        "changed_pixels": 34,
+        "pixels": 102,
+        "block_neighbour": true
+       },
+       "4": {
+        "changed_pixels": 6,
+        "pixels": 36,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Face09_Female_EyeWhiteBase",
+      "sprite_path_id": 1832,
+      "atlas": "Face09_FemaleSpriteAtlas",
+      "atlas_path_id": 7031,
+      "atlas_container": "sharedassets2.assets",
+      "container": "sharedassets2.assets",
+      "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+      "page_path_id": 95,
+      "rect": [
+       0.03,
+       172.03,
+       169.93,
+       56.9
+      ],
+      "is_target": true,
+      "mip0": {
+       "changed_pixels": 93,
+       "pixels": 9464,
+       "block_neighbour": true
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 93,
+        "pixels": 9464,
+        "block_neighbour": true
+       },
+       "1": {
+        "changed_pixels": 24,
+        "pixels": 2380,
+        "block_neighbour": true
+       },
+       "2": {
+        "changed_pixels": 4,
+        "pixels": 602,
+        "block_neighbour": true
+       },
+       "3": {
+        "changed_pixels": 4,
+        "pixels": 176,
+        "block_neighbour": true
+       },
+       "4": {
+        "changed_pixels": 1,
+        "pixels": 55,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Face09_FemalePortrait_EyeGlow",
+      "sprite_path_id": 2076,
+      "atlas": "Face09_FemaleSpriteAtlas",
+      "atlas_path_id": 7031,
+      "atlas_container": "sharedassets2.assets",
+      "container": "sharedassets2.assets",
+      "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+      "page_path_id": 95,
+      "rect": [
+       0.08,
+       285.03,
+       135.85,
+       19.95
+      ],
+      "is_target": true,
+      "mip0": {
+       "changed_pixels": 1,
+       "pixels": 2565,
+       "block_neighbour": true
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 1,
+        "pixels": 2565,
+        "block_neighbour": true
+       },
+       "1": {
+        "changed_pixels": 6,
+        "pixels": 680,
+        "block_neighbour": true
+       },
+       "2": {
+        "changed_pixels": 4,
+        "pixels": 170,
+        "block_neighbour": true
+       },
+       "3": {
+        "changed_pixels": 4,
+        "pixels": 51,
+        "block_neighbour": true
+       },
+       "4": {
+        "changed_pixels": 1,
+        "pixels": 18,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     }
+    ],
+    "targets_changed": [
+     {
+      "sprite": "Face09_FemalePortrait_Base",
+      "sprite_path_id": 1914,
+      "changed_pixels": 2446
+     },
+     {
+      "sprite": "Face09_Female_EyeColor",
+      "sprite_path_id": 1417,
+      "changed_pixels": 2549
+     },
+     {
+      "sprite": "Face09_Female_EyeWhiteBase",
+      "sprite_path_id": 1832,
+      "changed_pixels": 93
+     },
+     {
+      "sprite": "Face09_FemalePortrait_EyeGlow",
+      "sprite_path_id": 2076,
+      "changed_pixels": 1
+     }
+    ],
+    "shared_block_groups": [],
+    "unexpected_changes": [],
+    "low_mip_unexpected": [],
+    "changed_block_neighbours": 0
+   },
+   {
+    "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+    "page_path_id": 91,
+    "container": "sharedassets2.assets",
+    "format": 12,
+    "mips": 11,
+    "referrers": 6,
+    "cross_atlas_referrers": 0,
+    "scope_error": null,
+    "decoded_levels": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "decode_errors": [],
+    "sprites": [
+     {
+      "sprite": "Hair_07_Portrait_Male_Front_Base",
+      "sprite_path_id": 2117,
+      "atlas": "Hair_07_SpriteAtlas",
+      "atlas_path_id": 7045,
+      "atlas_container": "sharedassets2.assets",
+      "container": "sharedassets2.assets",
+      "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+      "page_path_id": 91,
+      "rect": [
+       0.08,
+       0.08,
+       302.85,
+       297.85
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 89694,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 89694,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 22499,
+        "block_neighbour": true
+       },
+       "2": {
+        "changed_pixels": 11,
+        "pixels": 5700,
+        "block_neighbour": true
+       },
+       "3": {
+        "changed_pixels": 41,
+        "pixels": 1444,
+        "block_neighbour": true
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 361,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Hair_07_Portrait_Female_Glow",
+      "sprite_path_id": 1863,
+      "atlas": "Hair_07_SpriteAtlas",
+      "atlas_path_id": 7045,
+      "atlas_container": "sharedassets2.assets",
+      "container": "sharedassets2.assets",
+      "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+      "page_path_id": 91,
+      "rect": [
+       0.04,
+       604.08,
+       294.88,
+       128.85
+      ],
+      "is_target": true,
+      "mip0": {
+       "changed_pixels": 474,
+       "pixels": 37632,
+       "block_neighbour": true
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 474,
+        "pixels": 37632,
+        "block_neighbour": true
+       },
+       "1": {
+        "changed_pixels": 212,
+        "pixels": 9408,
+        "block_neighbour": true
+       },
+       "2": {
+        "changed_pixels": 97,
+        "pixels": 2368,
+        "block_neighbour": true
+       },
+       "3": {
+        "changed_pixels": 72,
+        "pixels": 629,
+        "block_neighbour": true
+       },
+       "4": {
+        "changed_pixels": 33,
+        "pixels": 171,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Hair_07_Portrait_Male_Glow",
+      "sprite_path_id": 1906,
+      "atlas": "Hair_07_SpriteAtlas",
+      "atlas_path_id": 7045,
+      "atlas_container": "sharedassets2.assets",
+      "container": "sharedassets2.assets",
+      "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+      "page_path_id": 91,
+      "rect": [
+       0.04,
+       737.08,
+       294.88,
+       128.85
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 37632,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 37632,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 9555,
+        "block_neighbour": true
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 2442,
+        "block_neighbour": true
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 629,
+        "block_neighbour": true
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 171,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Hair_07_Portrait_Male_Shadow",
+      "sprite_path_id": 2121,
+      "atlas": "Hair_07_SpriteAtlas",
+      "atlas_path_id": 7045,
+      "atlas_container": "sharedassets2.assets",
+      "container": "sharedassets2.assets",
+      "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+      "page_path_id": 91,
+      "rect": [
+       0.04,
+       870.08,
+       185.93,
+       109.87
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 20165,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 20165,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 5115,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 1316,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 360,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 96,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Hair_07_Portrait_Female_Shadow",
+      "sprite_path_id": 1441,
+      "atlas": "Hair_07_SpriteAtlas",
+      "atlas_path_id": 7045,
+      "atlas_container": "sharedassets2.assets",
+      "container": "sharedassets2.assets",
+      "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+      "page_path_id": 91,
+      "rect": [
+       307.04,
+       0.08,
+       185.93,
+       109.87
+      ],
+      "is_target": true,
+      "mip0": {
+       "changed_pixels": 720,
+       "pixels": 20165,
+       "block_neighbour": true
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 720,
+        "pixels": 20165,
+        "block_neighbour": true
+       },
+       "1": {
+        "changed_pixels": 270,
+        "pixels": 5115,
+        "block_neighbour": true
+       },
+       "2": {
+        "changed_pixels": 88,
+        "pixels": 1316,
+        "block_neighbour": true
+       },
+       "3": {
+        "changed_pixels": 36,
+        "pixels": 336,
+        "block_neighbour": true
+       },
+       "4": {
+        "changed_pixels": 22,
+        "pixels": 84,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Hair_07_Portrait_Female_Front_Base",
+      "sprite_path_id": 1220,
+      "atlas": "Hair_07_SpriteAtlas",
+      "atlas_path_id": 7045,
+      "atlas_container": "sharedassets2.assets",
+      "container": "sharedassets2.assets",
+      "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+      "page_path_id": 91,
+      "rect": [
+       0.08,
+       302.08,
+       302.85,
+       297.85
+      ],
+      "is_target": true,
+      "mip0": {
+       "changed_pixels": 33906,
+       "pixels": 89694,
+       "block_neighbour": true
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 33906,
+        "pixels": 89694,
+        "block_neighbour": true
+       },
+       "1": {
+        "changed_pixels": 5660,
+        "pixels": 22499,
+        "block_neighbour": true
+       },
+       "2": {
+        "changed_pixels": 1463,
+        "pixels": 5700,
+        "block_neighbour": true
+       },
+       "3": {
+        "changed_pixels": 392,
+        "pixels": 1444,
+        "block_neighbour": true
+       },
+       "4": {
+        "changed_pixels": 96,
+        "pixels": 380,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     }
+    ],
+    "targets_changed": [
+     {
+      "sprite": "Hair_07_Portrait_Female_Glow",
+      "sprite_path_id": 1863,
+      "changed_pixels": 474
+     },
+     {
+      "sprite": "Hair_07_Portrait_Female_Shadow",
+      "sprite_path_id": 1441,
+      "changed_pixels": 720
+     },
+     {
+      "sprite": "Hair_07_Portrait_Female_Front_Base",
+      "sprite_path_id": 1220,
+      "changed_pixels": 33906
+     }
+    ],
+    "shared_block_groups": [],
+    "unexpected_changes": [],
+    "low_mip_unexpected": [],
+    "changed_block_neighbours": 0
+   },
+   {
+    "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "page_path_id": 223,
+    "container": "resources.assets",
+    "format": 12,
+    "mips": 12,
+    "referrers": 19,
+    "cross_atlas_referrers": 0,
+    "scope_error": null,
+    "decoded_levels": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "decode_errors": [],
+    "sprites": [
+     {
+      "sprite": "Layer 5",
+      "sprite_path_id": 4261,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 223,
+      "rect": [
+       1096.0,
+       1073.0,
+       79.0,
+       69.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 5451,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 5451,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 1400,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 360,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 90,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 30,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Layer 22",
+      "sprite_path_id": 4332,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 223,
+      "rect": [
+       1646.0,
+       1665.0,
+       373.0,
+       323.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 120479,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 120479,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 30294,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 7614,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 1968,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 525,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Layer 20",
+      "sprite_path_id": 4134,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 223,
+      "rect": [
+       1958.0,
+       87.0,
+       61.0,
+       90.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 5490,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 5490,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 1426,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 384,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 117,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 35,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Shade2",
+      "sprite_path_id": 1909,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 223,
+      "rect": [
+       1903.0,
+       945.0,
+       105.0,
+       131.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 13755,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 13755,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 3498,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 891,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 238,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 72,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "SwordMaster_Portrait_Female",
+      "sprite_path_id": 3216,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 223,
+      "rect": [
+       1226.08,
+       945.0,
+       668.88,
+       711.92
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 474948,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 474948,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 118904,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 29904,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 7476,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 1935,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Ebene 3",
+      "sprite_path_id": 1916,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 223,
+      "rect": [
+       1028.0,
+       1073.0,
+       60.0,
+       94.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 5640,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 5640,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 65,
+        "pixels": 1440,
+        "block_neighbour": true
+       },
+       "2": {
+        "changed_pixels": 64,
+        "pixels": 360,
+        "block_neighbour": true
+       },
+       "3": {
+        "changed_pixels": 48,
+        "pixels": 96,
+        "block_neighbour": true
+       },
+       "4": {
+        "changed_pixels": 24,
+        "pixels": 24,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Ebene 3",
+      "sprite_path_id": 3907,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 223,
+      "rect": [
+       1903.0,
+       1457.0,
+       63.0,
+       91.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 5733,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 5733,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 1472,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 391,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 108,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 30,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "HighMage_Portrait_Male",
+      "sprite_path_id": 2591,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 223,
+      "rect": [
+       0.01,
+       1219.0,
+       1217.91,
+       827.92
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 1006459,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 1006459,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 1512,
+        "pixels": 252126,
+        "block_neighbour": true
+       },
+       "2": {
+        "changed_pixels": 996,
+        "pixels": 63440,
+        "block_neighbour": true
+       },
+       "3": {
+        "changed_pixels": 511,
+        "pixels": 15912,
+        "block_neighbour": true
+       },
+       "4": {
+        "changed_pixels": 261,
+        "pixels": 4004,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Base6",
+      "sprite_path_id": 1666,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 223,
+      "rect": [
+       1958.0,
+       0.0,
+       70.0,
+       79.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 5530,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 5530,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 1400,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 360,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 100,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 25,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Shade",
+      "sprite_path_id": 4349,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 223,
+      "rect": [
+       1986.0,
+       1084.0,
+       59.0,
+       92.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 5428,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 5428,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 1380,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 368,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 96,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 28,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Armor_03_Portrait_Female",
+      "sprite_path_id": 3001,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 223,
+      "rect": [
+       1028.08,
+       0.0,
+       921.9,
+       936.92
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 862056,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 862056,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 895,
+        "pixels": 215748,
+        "block_neighbour": true
+       },
+       "2": {
+        "changed_pixels": 696,
+        "pixels": 54054,
+        "block_neighbour": true
+       },
+       "3": {
+        "changed_pixels": 468,
+        "pixels": 13572,
+        "block_neighbour": true
+       },
+       "4": {
+        "changed_pixels": 236,
+        "pixels": 3422,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Ebene 93 Kopie",
+      "sprite_path_id": 2451,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 223,
+      "rect": [
+       1958.0,
+       185.0,
+       56.0,
+       95.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 5320,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 5320,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 1344,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 360,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 96,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 28,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Reaper_Portrait_Male_SkinColorBase",
+      "sprite_path_id": 3535,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 223,
+      "rect": [
+       1028.08,
+       945.08,
+       131.85,
+       119.85
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 15589,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 15589,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 120,
+        "pixels": 3960,
+        "block_neighbour": true
+       },
+       "2": {
+        "changed_pixels": 90,
+        "pixels": 990,
+        "block_neighbour": true
+       },
+       "3": {
+        "changed_pixels": 49,
+        "pixels": 255,
+        "block_neighbour": true
+       },
+       "4": {
+        "changed_pixels": 22,
+        "pixels": 72,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Ebene 139",
+      "sprite_path_id": 1528,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 223,
+      "rect": [
+       1903.0,
+       1367.0,
+       70.0,
+       82.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 5740,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 5740,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 1512,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 418,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 120,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 36,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Ebene 1 Kopie",
+      "sprite_path_id": 2031,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 223,
+      "rect": [
+       1903.0,
+       1177.0,
+       75.0,
+       79.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 5925,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 5925,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 1520,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 400,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 110,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 36,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Ebene 12",
+      "sprite_path_id": 1854,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 223,
+      "rect": [
+       1903.0,
+       1084.0,
+       71.0,
+       85.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 6035,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 6035,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 1548,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 418,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 120,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 42,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Ebene 2",
+      "sprite_path_id": 4272,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 223,
+      "rect": [
+       1226.0,
+       1665.0,
+       412.0,
+       315.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 129780,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 129780,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 32548,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 8216,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 2080,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 540,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "PriestFemalePortrait",
+      "sprite_path_id": 2826,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 223,
+      "rect": [
+       0.08,
+       0.0,
+       1019.85,
+       1210.92
+      ],
+      "is_target": true,
+      "mip0": {
+       "changed_pixels": 453034,
+       "pixels": 1232990,
+       "block_neighbour": true
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 453034,
+        "pixels": 1232990,
+        "block_neighbour": true
+       },
+       "1": {
+        "changed_pixels": 285493,
+        "pixels": 308550,
+        "block_neighbour": true
+       },
+       "2": {
+        "changed_pixels": 73446,
+        "pixels": 77265,
+        "block_neighbour": true
+       },
+       "3": {
+        "changed_pixels": 18884,
+        "pixels": 19456,
+        "block_neighbour": true
+       },
+       "4": {
+        "changed_pixels": 4798,
+        "pixels": 4864,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Layer 132",
+      "sprite_path_id": 1901,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 223,
+      "rect": [
+       1903.0,
+       1264.0,
+       62.0,
+       95.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 5890,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 5890,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 1536,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 408,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 108,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 30,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     }
+    ],
+    "targets_changed": [
+     {
+      "sprite": "PriestFemalePortrait",
+      "sprite_path_id": 2826,
+      "changed_pixels": 453034
+     }
+    ],
+    "shared_block_groups": [],
+    "unexpected_changes": [],
+    "low_mip_unexpected": [],
+    "changed_block_neighbours": 0
+   },
+   {
+    "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "page_path_id": 245,
+    "container": "resources.assets",
+    "format": 12,
+    "mips": 12,
+    "referrers": 32,
+    "cross_atlas_referrers": 0,
+    "scope_error": null,
+    "decoded_levels": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "decode_errors": [],
+    "sprites": [
+     {
+      "sprite": "Armor_03_Portrait_Female_SkinColorBase",
+      "sprite_path_id": 3057,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       0.0,
+       0.08,
+       450.91,
+       672.85
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 302400,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 302400,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 75600,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 18984,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 4788,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 1218,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Layer 4",
+      "sprite_path_id": 2034,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       1332.0,
+       737.0,
+       130.0,
+       107.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 13910,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 13910,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 3510,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 891,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 238,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 63,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "TowerKnight_Portrait_Female",
+      "sprite_path_id": 2732,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       937.15,
+       0.0,
+       528.77,
+       566.92
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 298848,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 298848,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 74995,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 18886,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 4757,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 1224,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Layer 19",
+      "sprite_path_id": 4605,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       1944.0,
+       1960.0,
+       89.0,
+       81.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 7209,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 7209,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 1845,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 483,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 132,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 42,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "1",
+      "sprite_path_id": 2315,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       1705.0,
+       1541.0,
+       335.0,
+       411.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 137685,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 137685,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 41,
+        "pixels": 34608,
+        "block_neighbour": true
+       },
+       "2": {
+        "changed_pixels": 54,
+        "pixels": 8652,
+        "block_neighbour": true
+       },
+       "3": {
+        "changed_pixels": 44,
+        "pixels": 2184,
+        "block_neighbour": true
+       },
+       "4": {
+        "changed_pixels": 40,
+        "pixels": 572,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "ArcaneKnight_Portrait_Male_Front",
+      "sprite_path_id": 3480,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       0.03,
+       1611.08,
+       628.95,
+       300.85
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 188400,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 188400,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 47414,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 11932,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 3002,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 800,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Ebene 121",
+      "sprite_path_id": 4594,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       1858.0,
+       832.0,
+       74.0,
+       88.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 6512,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 6512,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 1628,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 418,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 110,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 30,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Armor_04_Portrait_Male_SkinColorShade",
+      "sprite_path_id": 3518,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       1858.01,
+       715.08,
+       164.96,
+       108.9
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 17712,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 17712,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 4510,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 1176,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 294,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 88,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Ebene 2",
+      "sprite_path_id": 4130,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       1011.0,
+       1542.0,
+       251.0,
+       278.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 69778,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 69778,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 32,
+        "pixels": 17514,
+        "block_neighbour": true
+       },
+       "2": {
+        "changed_pixels": 113,
+        "pixels": 4480,
+        "block_neighbour": true
+       },
+       "3": {
+        "changed_pixels": 90,
+        "pixels": 1152,
+        "block_neighbour": true
+       },
+       "4": {
+        "changed_pixels": 64,
+        "pixels": 288,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Saintess_Portrait_Female_SkinColorBase",
+      "sprite_path_id": 2718,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       1275.08,
+       1541.08,
+       421.9,
+       482.85
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 202922,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 202922,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 422,
+        "pixels": 51062,
+        "block_neighbour": true
+       },
+       "2": {
+        "changed_pixels": 318,
+        "pixels": 12826,
+        "block_neighbour": true
+       },
+       "3": {
+        "changed_pixels": 212,
+        "pixels": 3233,
+        "block_neighbour": true
+       },
+       "4": {
+        "changed_pixels": 108,
+        "pixels": 837,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "DragonKnight_Portrait_Female_Helmet",
+      "sprite_path_id": 2877,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       1474.05,
+       0.08,
+       534.94,
+       547.91
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 292098,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 292098,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 73158,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 18358,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 4623,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 1190,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Ebene 83",
+      "sprite_path_id": 1813,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       1759.0,
+       943.0,
+       274.95,
+       291.97
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 79734,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 79734,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 44,
+        "pixels": 20148,
+        "block_neighbour": true
+       },
+       "2": {
+        "changed_pixels": 162,
+        "pixels": 5180,
+        "block_neighbour": true
+       },
+       "3": {
+        "changed_pixels": 105,
+        "pixels": 1368,
+        "block_neighbour": true
+       },
+       "4": {
+        "changed_pixels": 100,
+        "pixels": 380,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "PriestFemalePortrait_SkinColorBase",
+      "sprite_path_id": 3009,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       789.08,
+       1025.08,
+       477.85,
+       508.89
+      ],
+      "is_target": true,
+      "mip0": {
+       "changed_pixels": 110,
+       "pixels": 242316,
+       "block_neighbour": true
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 110,
+        "pixels": 242316,
+        "block_neighbour": true
+       },
+       "1": {
+        "changed_pixels": 53717,
+        "pixels": 60945,
+        "block_neighbour": true
+       },
+       "2": {
+        "changed_pixels": 13888,
+        "pixels": 15360,
+        "block_neighbour": true
+       },
+       "3": {
+        "changed_pixels": 3681,
+        "pixels": 3904,
+        "block_neighbour": true
+       },
+       "4": {
+        "changed_pixels": 954,
+        "pixels": 992,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Base2",
+      "sprite_path_id": 4227,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       543.0,
+       1145.0,
+       178.0,
+       34.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 6052,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 6052,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 1620,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 414,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 120,
+        "block_neighbour": true
+       },
+       "4": {
+        "changed_pixels": 6,
+        "pixels": 39,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Layer 1",
+      "sprite_path_id": 4256,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       1474.0,
+       556.0,
+       376.0,
+       379.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 142504,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 142504,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 35720,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 9025,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 2304,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 600,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Ebene 1",
+      "sprite_path_id": 4208,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       637.0,
+       1611.0,
+       366.0,
+       365.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 133590,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 133590,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 33672,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 8464,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 2162,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 576,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Ebene 49",
+      "sprite_path_id": 3905,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       937.0,
+       575.0,
+       117.0,
+       51.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 5967,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 5967,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 1534,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 420,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 120,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 40,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Ebene 2",
+      "sprite_path_id": 3747,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       1759.0,
+       1243.0,
+       215.0,
+       233.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 50095,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 50095,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 30,
+        "pixels": 12636,
+        "block_neighbour": true
+       },
+       "2": {
+        "changed_pixels": 137,
+        "pixels": 3245,
+        "block_neighbour": true
+       },
+       "3": {
+        "changed_pixels": 138,
+        "pixels": 840,
+        "block_neighbour": true
+       },
+       "4": {
+        "changed_pixels": 102,
+        "pixels": 240,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Base2",
+      "sprite_path_id": 4641,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       1332.0,
+       943.0,
+       262.0,
+       52.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 13624,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 13624,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 3537,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 924,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 34,
+        "pixels": 272,
+        "block_neighbour": true
+       },
+       "4": {
+        "changed_pixels": 51,
+        "pixels": 85,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Base",
+      "sprite_path_id": 4677,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       1858.0,
+       556.0,
+       134.0,
+       151.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 20234,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 20234,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 5092,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 1292,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 340,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 99,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Ebene 3",
+      "sprite_path_id": 4600,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       241.0,
+       1920.0,
+       205.0,
+       83.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 17015,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 17015,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 4326,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 1092,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 286,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 78,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "PriestFemalePortrait_SkinColorShade",
+      "sprite_path_id": 3501,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       1275.03,
+       1025.08,
+       475.9,
+       507.89
+      ],
+      "is_target": true,
+      "mip0": {
+       "changed_pixels": 2876,
+       "pixels": 240825,
+       "block_neighbour": true
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 2876,
+        "pixels": 240825,
+        "block_neighbour": true
+       },
+       "1": {
+        "changed_pixels": 59027,
+        "pixels": 60452,
+        "block_neighbour": true
+       },
+       "2": {
+        "changed_pixels": 15014,
+        "pixels": 15240,
+        "block_neighbour": true
+       },
+       "3": {
+        "changed_pixels": 3822,
+        "pixels": 3840,
+        "block_neighbour": true
+       },
+       "4": {
+        "changed_pixels": 992,
+        "pixels": 992,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "DragonKnight_Portrait_Male_Helmet",
+      "sprite_path_id": 2789,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       0.05,
+       681.08,
+       534.94,
+       547.91
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 292098,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 292098,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 73158,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 18358,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 4623,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 1190,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "ArcaneKnight_Portrait_Female_SkinColorBase",
+      "sprite_path_id": 3419,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       543.08,
+       651.08,
+       780.85,
+       365.89
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 284700,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 284700,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 71553,
+        "block_neighbour": true
+       },
+       "2": {
+        "changed_pixels": 278,
+        "pixels": 18032,
+        "block_neighbour": true
+       },
+       "3": {
+        "changed_pixels": 222,
+        "pixels": 4554,
+        "block_neighbour": true
+       },
+       "4": {
+        "changed_pixels": 156,
+        "pixels": 1200,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Ebene 3",
+      "sprite_path_id": 2228,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       1011.0,
+       1828.0,
+       214.0,
+       204.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 43656,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 43656,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 11016,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 2805,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 728,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 182,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Base",
+      "sprite_path_id": 3725,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       454.0,
+       1920.0,
+       105.0,
+       57.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 5985,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 5985,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 1537,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 405,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 112,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 28,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Ebene 8",
+      "sprite_path_id": 1772,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       543.0,
+       1025.0,
+       179.0,
+       112.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 20048,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 20048,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 5130,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 1334,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 360,
+        "block_neighbour": true
+       },
+       "4": {
+        "changed_pixels": 16,
+        "pixels": 104,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Ebene 1",
+      "sprite_path_id": 2153,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       1332.0,
+       575.0,
+       107.0,
+       154.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 16478,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 16478,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 4212,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 1080,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 294,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 77,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Armor_04_Portrait_Female_SkinColorShade",
+      "sprite_path_id": 3605,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       459.03,
+       0.07,
+       469.94,
+       642.86
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 301098,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 301098,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 75435,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 18998,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 4779,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 1230,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Base1",
+      "sprite_path_id": 2311,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       1705.0,
+       1960.0,
+       231.0,
+       84.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 19404,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 19404,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 4872,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 1218,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 319,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 90,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "Shade1",
+      "sprite_path_id": 1733,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       0.0,
+       1920.0,
+       233.0,
+       86.0
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 20038,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 20038,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 0,
+        "pixels": 5031,
+        "block_neighbour": false
+       },
+       "2": {
+        "changed_pixels": 0,
+        "pixels": 1298,
+        "block_neighbour": false
+       },
+       "3": {
+        "changed_pixels": 0,
+        "pixels": 330,
+        "block_neighbour": false
+       },
+       "4": {
+        "changed_pixels": 0,
+        "pixels": 90,
+        "block_neighbour": false
+       }
+      },
+      "cross_atlas": false
+     },
+     {
+      "sprite": "ArcaneKnight_Portrait_Female_SkinColorShade",
+      "sprite_path_id": 3036,
+      "atlas": "ClassesSpriteAtlas",
+      "atlas_path_id": 18559,
+      "atlas_container": "resources.assets",
+      "container": "resources.assets",
+      "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+      "page_path_id": 245,
+      "rect": [
+       0.08,
+       1237.08,
+       780.85,
+       365.89
+      ],
+      "is_target": false,
+      "mip0": {
+       "changed_pixels": 0,
+       "pixels": 284700,
+       "block_neighbour": false
+      },
+      "levels": {
+       "0": {
+        "changed_pixels": 0,
+        "pixels": 284700,
+        "block_neighbour": false
+       },
+       "1": {
+        "changed_pixels": 308,
+        "pixels": 71370,
+        "block_neighbour": true
+       },
+       "2": {
+        "changed_pixels": 237,
+        "pixels": 17940,
+        "block_neighbour": true
+       },
+       "3": {
+        "changed_pixels": 252,
+        "pixels": 4606,
+        "block_neighbour": true
+       },
+       "4": {
+        "changed_pixels": 115,
+        "pixels": 1176,
+        "block_neighbour": true
+       }
+      },
+      "cross_atlas": false
+     }
+    ],
+    "targets_changed": [
+     {
+      "sprite": "PriestFemalePortrait_SkinColorBase",
+      "sprite_path_id": 3009,
+      "changed_pixels": 110
+     },
+     {
+      "sprite": "PriestFemalePortrait_SkinColorShade",
+      "sprite_path_id": 3501,
+      "changed_pixels": 2876
+     }
+    ],
+    "shared_block_groups": [],
+    "unexpected_changes": [],
+    "low_mip_unexpected": [],
+    "changed_block_neighbours": 0
+   }
+  ],
+  "mips": [
+   {
+    "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+    "page_path_id": 95,
+    "container": "sharedassets2.assets",
+    "format": 12,
+    "mips": 10,
+    "declared_size": 174800,
+    "layout_total": 174800,
+    "layout_total_ok": true,
+    "levels": [
+     {
+      "level": 0,
+      "width": 256,
+      "height": 512,
+      "blocks": 8192,
+      "changed_blocks": 454,
+      "changed_bytes": 1705
+     },
+     {
+      "level": 1,
+      "width": 128,
+      "height": 256,
+      "blocks": 2048,
+      "changed_blocks": 50,
+      "changed_bytes": 189
+     },
+     {
+      "level": 2,
+      "width": 64,
+      "height": 128,
+      "blocks": 512,
+      "changed_blocks": 18,
+      "changed_bytes": 62
+     },
+     {
+      "level": 3,
+      "width": 32,
+      "height": 64,
+      "blocks": 128,
+      "changed_blocks": 7,
+      "changed_bytes": 17
+     },
+     {
+      "level": 4,
+      "width": 16,
+      "height": 32,
+      "blocks": 32,
+      "changed_blocks": 6,
+      "changed_bytes": 7
+     },
+     {
+      "level": 5,
+      "width": 8,
+      "height": 16,
+      "blocks": 8,
+      "changed_blocks": 2,
+      "changed_bytes": 2
+     },
+     {
+      "level": 6,
+      "width": 4,
+      "height": 8,
+      "blocks": 2,
+      "changed_blocks": 1,
+      "changed_bytes": 1
+     },
+     {
+      "level": 7,
+      "width": 2,
+      "height": 4,
+      "blocks": 1,
+      "changed_blocks": 1,
+      "changed_bytes": 2
+     },
+     {
+      "level": 8,
+      "width": 1,
+      "height": 2,
+      "blocks": 1,
+      "changed_blocks": 1,
+      "changed_bytes": 2
+     },
+     {
+      "level": 9,
+      "width": 1,
+      "height": 1,
+      "blocks": 1,
+      "changed_blocks": 0,
+      "changed_bytes": 0
+     }
+    ],
+    "decoded_level": 4,
+    "decoded_size": [
+     16,
+     32
+    ],
+    "decoded_inside_diff_pixels": 8,
+    "decoded_outside_diff_pixels": 0,
+    "decoded_diff_fraction": 0.015625
+   },
+   {
+    "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+    "page_path_id": 91,
+    "container": "sharedassets2.assets",
+    "format": 12,
+    "mips": 11,
+    "declared_size": 699088,
+    "layout_total": 699088,
+    "layout_total_ok": true,
+    "levels": [
+     {
+      "level": 0,
+      "width": 512,
+      "height": 1024,
+      "blocks": 32768,
+      "changed_blocks": 2893,
+      "changed_bytes": 13179
+     },
+     {
+      "level": 1,
+      "width": 256,
+      "height": 512,
+      "blocks": 8192,
+      "changed_blocks": 613,
+      "changed_bytes": 2972
+     },
+     {
+      "level": 2,
+      "width": 128,
+      "height": 256,
+      "blocks": 2048,
+      "changed_blocks": 202,
+      "changed_bytes": 743
+     },
+     {
+      "level": 3,
+      "width": 64,
+      "height": 128,
+      "blocks": 512,
+      "changed_blocks": 87,
+      "changed_bytes": 247
+     },
+     {
+      "level": 4,
+      "width": 32,
+      "height": 64,
+      "blocks": 128,
+      "changed_blocks": 30,
+      "changed_bytes": 65
+     },
+     {
+      "level": 5,
+      "width": 16,
+      "height": 32,
+      "blocks": 32,
+      "changed_blocks": 8,
+      "changed_bytes": 17
+     },
+     {
+      "level": 6,
+      "width": 8,
+      "height": 16,
+      "blocks": 8,
+      "changed_blocks": 3,
+      "changed_bytes": 3
+     },
+     {
+      "level": 7,
+      "width": 4,
+      "height": 8,
+      "blocks": 2,
+      "changed_blocks": 1,
+      "changed_bytes": 2
+     },
+     {
+      "level": 8,
+      "width": 2,
+      "height": 4,
+      "blocks": 1,
+      "changed_blocks": 1,
+      "changed_bytes": 1
+     },
+     {
+      "level": 9,
+      "width": 1,
+      "height": 2,
+      "blocks": 1,
+      "changed_blocks": 0,
+      "changed_bytes": 0
+     },
+     {
+      "level": 10,
+      "width": 1,
+      "height": 1,
+      "blocks": 1,
+      "changed_blocks": 0,
+      "changed_bytes": 0
+     }
+    ],
+    "decoded_level": 4,
+    "decoded_size": [
+     32,
+     64
+    ],
+    "decoded_inside_diff_pixels": 150,
+    "decoded_outside_diff_pixels": 0,
+    "decoded_diff_fraction": 0.073242
+   },
+   {
+    "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "page_path_id": 223,
+    "container": "resources.assets",
+    "format": 12,
+    "mips": 12,
+    "declared_size": 5592432,
+    "layout_total": 5592432,
+    "layout_total_ok": true,
+    "levels": [
+     {
+      "level": 0,
+      "width": 2048,
+      "height": 2048,
+      "blocks": 262144,
+      "changed_blocks": 77234,
+      "changed_bytes": 920705
+     },
+     {
+      "level": 1,
+      "width": 1024,
+      "height": 1024,
+      "blocks": 65536,
+      "changed_blocks": 19737,
+      "changed_bytes": 258872
+     },
+     {
+      "level": 2,
+      "width": 512,
+      "height": 512,
+      "blocks": 16384,
+      "changed_blocks": 5005,
+      "changed_bytes": 64136
+     },
+     {
+      "level": 3,
+      "width": 256,
+      "height": 256,
+      "blocks": 4096,
+      "changed_blocks": 1287,
+      "changed_bytes": 15884
+     },
+     {
+      "level": 4,
+      "width": 128,
+      "height": 128,
+      "blocks": 1024,
+      "changed_blocks": 340,
+      "changed_bytes": 3957
+     },
+     {
+      "level": 5,
+      "width": 64,
+      "height": 64,
+      "blocks": 256,
+      "changed_blocks": 99,
+      "changed_bytes": 1048
+     },
+     {
+      "level": 6,
+      "width": 32,
+      "height": 32,
+      "blocks": 64,
+      "changed_blocks": 30,
+      "changed_bytes": 306
+     },
+     {
+      "level": 7,
+      "width": 16,
+      "height": 16,
+      "blocks": 16,
+      "changed_blocks": 12,
+      "changed_bytes": 128
+     },
+     {
+      "level": 8,
+      "width": 8,
+      "height": 8,
+      "blocks": 4,
+      "changed_blocks": 4,
+      "changed_bytes": 50
+     },
+     {
+      "level": 9,
+      "width": 4,
+      "height": 4,
+      "blocks": 1,
+      "changed_blocks": 1,
+      "changed_bytes": 12
+     },
+     {
+      "level": 10,
+      "width": 2,
+      "height": 2,
+      "blocks": 1,
+      "changed_blocks": 1,
+      "changed_bytes": 13
+     },
+     {
+      "level": 11,
+      "width": 1,
+      "height": 1,
+      "blocks": 1,
+      "changed_blocks": 1,
+      "changed_bytes": 16
+     }
+    ],
+    "decoded_level": 4,
+    "decoded_size": [
+     128,
+     128
+    ],
+    "decoded_inside_diff_pixels": 5353,
+    "decoded_outside_diff_pixels": 0,
+    "decoded_diff_fraction": 0.326721
+   },
+   {
+    "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "page_path_id": 245,
+    "container": "resources.assets",
+    "format": 12,
+    "mips": 12,
+    "declared_size": 5592432,
+    "layout_total": 5592432,
+    "layout_total_ok": true,
+    "levels": [
+     {
+      "level": 0,
+      "width": 2048,
+      "height": 2048,
+      "blocks": 262144,
+      "changed_blocks": 30720,
+      "changed_bytes": 364244
+     },
+     {
+      "level": 1,
+      "width": 1024,
+      "height": 1024,
+      "blocks": 65536,
+      "changed_blocks": 8118,
+      "changed_bytes": 109144
+     },
+     {
+      "level": 2,
+      "width": 512,
+      "height": 512,
+      "blocks": 16384,
+      "changed_blocks": 2142,
+      "changed_bytes": 27855
+     },
+     {
+      "level": 3,
+      "width": 256,
+      "height": 256,
+      "blocks": 4096,
+      "changed_blocks": 594,
+      "changed_bytes": 7285
+     },
+     {
+      "level": 4,
+      "width": 128,
+      "height": 128,
+      "blocks": 1024,
+      "changed_blocks": 180,
+      "changed_bytes": 2032
+     },
+     {
+      "level": 5,
+      "width": 64,
+      "height": 64,
+      "blocks": 256,
+      "changed_blocks": 60,
+      "changed_bytes": 637
+     },
+     {
+      "level": 6,
+      "width": 32,
+      "height": 32,
+      "blocks": 64,
+      "changed_blocks": 24,
+      "changed_bytes": 276
+     },
+     {
+      "level": 7,
+      "width": 16,
+      "height": 16,
+      "blocks": 16,
+      "changed_blocks": 12,
+      "changed_bytes": 142
+     },
+     {
+      "level": 8,
+      "width": 8,
+      "height": 8,
+      "blocks": 4,
+      "changed_blocks": 4,
+      "changed_bytes": 54
+     },
+     {
+      "level": 9,
+      "width": 4,
+      "height": 4,
+      "blocks": 1,
+      "changed_blocks": 1,
+      "changed_bytes": 14
+     },
+     {
+      "level": 10,
+      "width": 2,
+      "height": 2,
+      "blocks": 1,
+      "changed_blocks": 1,
+      "changed_bytes": 16
+     },
+     {
+      "level": 11,
+      "width": 1,
+      "height": 1,
+      "blocks": 1,
+      "changed_blocks": 1,
+      "changed_bytes": 16
+     }
+    ],
+    "decoded_level": 4,
+    "decoded_size": [
+     128,
+     128
+    ],
+    "decoded_inside_diff_pixels": 2763,
+    "decoded_outside_diff_pixels": 0,
+    "decoded_diff_fraction": 0.16864
+   }
+  ],
+  "composite": {
+   "recipe": {
+    "gender": "FEMALE",
+    "face": "Face09",
+    "hair": "Hair_07",
+    "skin": "PALE",
+    "hair_rgb": [
+     0.29,
+     0.3,
+     0.32,
+     1.0
+    ],
+    "eye_rgb": [
+     0.1,
+     0.55,
+     0.5,
+     1.0
+    ],
+    "body": "PriestFemalePortrait",
+    "body_atlas_path_id": 18559
+   },
+   "sheet": "F:\\dsh-tmp\\paperdoll-parts02\\out\\compare\\paperdoll-parts-02-before-after.jpg",
+   "diff": "F:\\dsh-tmp\\paperdoll-parts02\\out\\compare\\paperdoll-parts-02-diff.jpg",
+   "avatar": "F:\\dsh-tmp\\paperdoll-parts02\\out\\compare\\paperdoll-parts-02-avatar-before-after.jpg",
+   "panel64": "F:\\dsh-tmp\\paperdoll-parts02\\out\\compare\\paperdoll-parts-02-panel64.jpg",
+   "avatar_changed_fraction": 0.24691,
+   "avatar_mean_abs_delta": 2.2
+  },
+  "composition": {
+   "pages": 4,
+   "page_name_collisions": {},
+   "deduped_identical_bindings": [],
+   "warnings": [],
+   "checks": {
+    "sprite_identity": "path_id + page identity",
+    "rect_overlap": "rejected",
+    "page_stream_ranges": "rejected",
+    "duplicate_identity": "identical merged, conflicting rejected"
+   },
+   "pages_detail": [
+    {
+     "identity": [
+      "sharedassets2.assets",
+      95
+     ],
+     "name": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+     "container": "sharedassets2.assets",
+     "page_h": 512,
+     "rects": [
+      [
+       0,
+       172,
+       170,
+       57
+      ],
+      [
+       0,
+       233,
+       137,
+       48
+      ],
+      [
+       0,
+       0,
+       199,
+       168
+      ],
+      [
+       0,
+       285,
+       136,
+       20
+      ]
+     ],
+     "boxes": [
+      [
+       0,
+       283,
+       170,
+       57
+      ],
+      [
+       0,
+       231,
+       137,
+       48
+      ],
+      [
+       0,
+       344,
+       199,
+       168
+      ],
+      [
+       0,
+       207,
+       136,
+       20
+      ]
+     ],
+     "jobs": [
+      "face09_eyewhite",
+      "face09_eyecolor",
+      "face09_facebase",
+      "face09_eyeglow"
+     ]
+    },
+    {
+     "identity": [
+      "sharedassets2.assets",
+      91
+     ],
+     "name": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+     "container": "sharedassets2.assets",
+     "page_h": 1024,
+     "rects": [
+      [
+       307,
+       0,
+       186,
+       110
+      ],
+      [
+       0,
+       302,
+       303,
+       298
+      ],
+      [
+       0,
+       604,
+       295,
+       129
+      ]
+     ],
+     "boxes": [
+      [
+       307,
+       914,
+       186,
+       110
+      ],
+      [
+       0,
+       424,
+       303,
+       298
+      ],
+      [
+       0,
+       291,
+       295,
+       129
+      ]
+     ],
+     "jobs": [
+      "hair07_shadow",
+      "hair07_front",
+      "hair07_glow"
+     ]
+    },
+    {
+     "identity": [
+      "resources.assets",
+      223
+     ],
+     "name": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+     "container": "resources.assets",
+     "page_h": 2048,
+     "rects": [
+      [
+       0,
+       0,
+       1020,
+       1211
+      ]
+     ],
+     "boxes": [
+      [
+       0,
+       837,
+       1020,
+       1211
+      ]
+     ],
+     "jobs": [
+      "priest_body"
+     ]
+    },
+    {
+     "identity": [
+      "resources.assets",
+      245
+     ],
+     "name": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+     "container": "resources.assets",
+     "page_h": 2048,
+     "rects": [
+      [
+       789,
+       1025,
+       478,
+       509
+      ],
+      [
+       1275,
+       1025,
+       476,
+       508
+      ]
+     ],
+     "boxes": [
+      [
+       789,
+       514,
+       478,
+       509
+      ],
+      [
+       1275,
+       515,
+       476,
+       508
+      ]
+     ],
+     "jobs": [
+      "priest_skinbase",
+      "priest_skinshade"
+     ]
+    }
+   ]
+  },
+  "elapsed_s": 42.3,
+  "integrity": {
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "checks": {
+    "rows": 4,
+    "sprites": 10,
+    "pages": 4,
+    "composite": true
+   }
+  }
+ },
+ "apply": {
+  "apply": "python paperdoll_rebuild.py apply --stage <this json> --game <copy>",
+  "reverse": "python paperdoll_rebuild.py apply --stage <this json> --game <copy> --reverse"
+ },
+ "streams": [
+  {
+   "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+   "container": "sharedassets2.assets",
+   "stream": "sharedassets2.assets.resS",
+   "offset": 71150128,
+   "size": 174800,
+   "sha": "f76e3c32c5c86bdb5521fc7c3c3d838ba591056e9962d309994e3c6d2210cd0f",
+   "path": "F:\\dsh-tmp\\paperdoll-parts02\\out\\streams\\paperdoll-parts-02\\sharedassets2.assets__sactx-0-256x512-DXT5-BC3-Face09_FemaleSpriteAtlas-79f9028a.bin"
+  },
+  {
+   "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+   "container": "sharedassets2.assets",
+   "stream": "sharedassets2.assets.resS",
+   "offset": 46683216,
+   "size": 699088,
+   "sha": "9a95b9a7d674393ac10c37cbc6d0c76ddf1fc4dd812a3559e738c5c340df9d7b",
+   "path": "F:\\dsh-tmp\\paperdoll-parts02\\out\\streams\\paperdoll-parts-02\\sharedassets2.assets__sactx-0-512x1024-DXT5-BC3-Hair_07_SpriteAtlas-77b0ddc0.bin"
+  },
+  {
+   "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "container": "resources.assets",
+   "stream": "resources.assets.resS",
+   "offset": 197955840,
+   "size": 5592432,
+   "sha": "86643cd61c07aab2e89f447f6e2e0d89a2ea682ac4c97c77d425989184a31073",
+   "path": "F:\\dsh-tmp\\paperdoll-parts02\\out\\streams\\paperdoll-parts-02\\resources.assets__sactx-3-2048x2048-DXT5-BC3-ClassesSpriteAtlas-06db4df5.bin"
+  },
+  {
+   "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "container": "resources.assets",
+   "stream": "resources.assets.resS",
+   "offset": 365728672,
+   "size": 5592432,
+   "sha": "8c4c9bd90e270e6fae3be4711bc1f2aa34decd641ffd1338a07cee7bd8e063f3",
+   "path": "F:\\dsh-tmp\\paperdoll-parts02\\out\\streams\\paperdoll-parts-02\\resources.assets__sactx-13-2048x2048-DXT5-BC3-ClassesSpriteAtlas-06db4df5.bin"
+  }
+ ],
+ "mergeable": true
+}

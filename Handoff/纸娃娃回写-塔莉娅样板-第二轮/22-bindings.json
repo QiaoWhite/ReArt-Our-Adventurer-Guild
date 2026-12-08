@@ -1,0 +1,1653 @@
+{
+ "stage": "paperdoll-parts-02",
+ "character": "塔莉娅 / Talia",
+ "clean_game": "F:\\dsh-tmp\\guild-clean",
+ "note": "Talia 10-slot phase-2 mask-aware img2img repaint (2026-12-09). Candidates only; no payload/install.",
+ "render": {
+  "recipe": {
+   "gender": "FEMALE",
+   "face": "Face09",
+   "hair": "Hair_07",
+   "skin": "PALE",
+   "hair_rgb": [
+    0.29,
+    0.3,
+    0.32,
+    1.0
+   ],
+   "eye_rgb": [
+    0.1,
+    0.55,
+    0.5,
+    1.0
+   ],
+   "body": "PriestFemalePortrait",
+   "body_atlas_path_id": 18559
+  },
+  "outputs": "compare"
+ },
+ "parts": [
+  {
+   "id": "face09_eyewhite",
+   "slot": "face.eye_white",
+   "group": "face",
+   "note": "五槽中的眼白，运行时乘肤色? 不，白色/浅色底",
+   "required": true,
+   "gender": "FEMALE",
+   "atlas": "Face09_FemaleSpriteAtlas",
+   "atlas_path_id": 7031,
+   "container": "sharedassets2.assets",
+   "sprite": "Face09_Female_EyeWhiteBase",
+   "sprite_path_id": 1832,
+   "render_key": {
+    "guid_words": [
+     1926374761,
+     1246318676,
+     688605074,
+     3926540565
+    ],
+    "local_id": 21300000
+   },
+   "render_key_str": "1926374761-1246318676-688605074-3926540565:21300000",
+   "rect": [
+    0.03,
+    172.03,
+    169.93,
+    56.9
+   ],
+   "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+   "page_path_id": 95,
+   "page_container": "sharedassets2.assets",
+   "page_geometry": {
+    "width": 256,
+    "height": 512,
+    "format": 12,
+    "mips": 10,
+    "stream": "sharedassets2.assets.resS",
+    "offset": 71150128,
+    "size": 174800
+   },
+   "texture_rect_offset": [
+    538.03,
+    739.03
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1300.0,
+    1300.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 100.0,
+   "master": {
+    "canvas": [
+     1300,
+     1300
+    ],
+    "canvas_box": [
+     538,
+     504,
+     170,
+     57
+    ],
+    "tight": [
+     170,
+     57
+    ],
+    "fit": "canvas",
+    "unit_rect": [
+     0.0,
+     0.0,
+     13.0,
+     13.0
+    ]
+   },
+   "role": "eye_white",
+   "fit": "tight",
+   "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyewhite\\candidate-1.png",
+   "anchors": {
+    "canvas_box": [
+     538,
+     504,
+     170,
+     57
+    ],
+    "alpha_bbox_in_canvas": [
+     540,
+     506,
+     706,
+     559
+    ],
+    "opaque_pixels": 3477,
+    "opaque_fraction_of_canvas_box": 0.3588,
+    "column_clusters": [
+     [
+      540,
+      623
+     ],
+     [
+      674,
+      705
+     ]
+    ],
+    "column_gaps": [
+     [
+      624,
+      673
+     ]
+    ],
+    "first_opaque_row": 2,
+    "last_opaque_row": 54,
+    "widest_row": 25,
+    "widest_row_pixels": 102
+   },
+   "tone": "keep",
+   "generation": {
+    "candidate": "c1",
+    "sha256": "4fb16f428a89d468b9e4d4afbf501989284ee7222ab1a3c72797158817f53a5c",
+    "score": 0.0,
+    "rules": {
+     "rule": "original alpha (shape lock)",
+     "rgb": "forced 255 (white mask)",
+     "transparent_rgb": "restored from original sprite"
+    },
+    "metrics": {
+     "slot": "face.eye_white",
+     "mode": "white",
+     "size": [
+      170,
+      57
+     ],
+     "opaque_pixels": 3477,
+     "alpha_mean": 0.9384,
+     "alpha_iou_vs_original": 1.0,
+     "registration_offset": [
+      0,
+      0
+     ],
+     "registration_best_iou": 1.0,
+     "centroid_delta": [
+      0.0,
+      0.0
+     ],
+     "shift_px": 0,
+     "luma_mean": 255.0,
+     "luma_orig_mean": 255.0,
+     "luma_p05": 255.0,
+     "luma_p95": 255.0,
+     "dark_fraction": 0.0,
+     "orig_dark_fraction": 0.0,
+     "rgb_spread_mean": 0.0,
+     "rgb_mae_vs_original": 0.0,
+     "white_fraction": 1.0
+    }
+   }
+  },
+  {
+   "id": "face09_eyecolor",
+   "slot": "face.eye_color",
+   "group": "face",
+   "note": "着色槽（虹膜），运行时乘瞳色",
+   "required": true,
+   "gender": "FEMALE",
+   "atlas": "Face09_FemaleSpriteAtlas",
+   "atlas_path_id": 7031,
+   "container": "sharedassets2.assets",
+   "sprite": "Face09_Female_EyeColor",
+   "sprite_path_id": 1417,
+   "render_key": {
+    "guid_words": [
+     1867740355,
+     1320691412,
+     2493086337,
+     2767420320
+    ],
+    "local_id": 21300000
+   },
+   "render_key_str": "1867740355-1320691412-2493086337-2767420320:21300000",
+   "rect": [
+    0.08,
+    233.03,
+    136.85,
+    47.9
+   ],
+   "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+   "page_path_id": 95,
+   "page_container": "sharedassets2.assets",
+   "page_geometry": {
+    "width": 256,
+    "height": 512,
+    "format": 12,
+    "mips": 10,
+    "stream": "sharedassets2.assets.resS",
+    "offset": 71150128,
+    "size": 174800
+   },
+   "texture_rect_offset": [
+    558.08,
+    743.03
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1300.0,
+    1300.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 100.0,
+   "master": {
+    "canvas": [
+     1300,
+     1300
+    ],
+    "canvas_box": [
+     558,
+     509,
+     137,
+     48
+    ],
+    "tight": [
+     137,
+     48
+    ],
+    "fit": "canvas",
+    "unit_rect": [
+     0.0,
+     0.0,
+     13.0,
+     13.0
+    ]
+   },
+   "role": "eye_color",
+   "fit": "tight",
+   "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyecolor\\candidate-1.png",
+   "anchors": {
+    "canvas_box": [
+     558,
+     509,
+     137,
+     48
+    ],
+    "alpha_bbox_in_canvas": [
+     560,
+     511,
+     692,
+     555
+    ],
+    "opaque_pixels": 1556,
+    "opaque_fraction_of_canvas_box": 0.2366,
+    "column_clusters": [
+     [
+      560,
+      598
+     ],
+     [
+      679,
+      691
+     ]
+    ],
+    "column_gaps": [
+     [
+      599,
+      678
+     ]
+    ],
+    "first_opaque_row": 2,
+    "last_opaque_row": 45,
+    "widest_row": 13,
+    "widest_row_pixels": 49
+   },
+   "tone": "keep",
+   "generation": {
+    "candidate": "c1",
+    "sha256": "3bce041094387b6fd4725d7a75e61b14254b43efad822888ec0a7d3e823a4318",
+    "score": 8.25,
+    "rules": {
+     "rule": "original alpha (shape lock)",
+     "rgb": "render luma blended 0.55 with original luma, tone matched",
+     "tone": {
+      "tone": "matched to original p1/p99",
+      "target_range": [
+       0.488,
+       1.0
+      ],
+      "source_range": [
+       0.2157,
+       0.9412
+      ]
+     },
+     "transparent_rgb": "restored from original sprite"
+    },
+    "metrics": {
+     "slot": "face.eye_color",
+     "mode": "gray",
+     "size": [
+      137,
+      48
+     ],
+     "opaque_pixels": 1554,
+     "alpha_mean": 0.9604,
+     "alpha_iou_vs_original": 1.0,
+     "registration_offset": [
+      0,
+      0
+     ],
+     "registration_best_iou": 1.0,
+     "centroid_delta": [
+      0.0,
+      0.0
+     ],
+     "shift_px": 0,
+     "luma_mean": 137.7,
+     "luma_orig_mean": 165.2,
+     "luma_p05": 124.0,
+     "luma_p95": 166.0,
+     "dark_fraction": 0.0,
+     "orig_dark_fraction": 0.0,
+     "rgb_spread_mean": 0.0,
+     "rgb_mae_vs_original": 6.62
+    }
+   }
+  },
+  {
+   "id": "face09_facebase",
+   "slot": "face.lineart",
+   "group": "face",
+   "note": "脸部线稿/覆盖层",
+   "required": true,
+   "gender": "FEMALE",
+   "atlas": "Face09_FemaleSpriteAtlas",
+   "atlas_path_id": 7031,
+   "container": "sharedassets2.assets",
+   "sprite": "Face09_FemalePortrait_Base",
+   "sprite_path_id": 1914,
+   "render_key": {
+    "guid_words": [
+     825792106,
+     1217620524,
+     930210442,
+     713364495
+    ],
+    "local_id": 21300000
+   },
+   "render_key_str": "825792106-1217620524-930210442-713364495:21300000",
+   "rect": [
+    0.08,
+    0.08,
+    198.9,
+    167.85
+   ],
+   "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+   "page_path_id": 95,
+   "page_container": "sharedassets2.assets",
+   "page_geometry": {
+    "width": 256,
+    "height": 512,
+    "format": 12,
+    "mips": 10,
+    "stream": "sharedassets2.assets.resS",
+    "offset": 71150128,
+    "size": 174800
+   },
+   "texture_rect_offset": [
+    516.08,
+    667.08
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1300.0,
+    1300.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 100.0,
+   "master": {
+    "canvas": [
+     1300,
+     1300
+    ],
+    "canvas_box": [
+     516,
+     465,
+     199,
+     168
+    ],
+    "tight": [
+     199,
+     168
+    ],
+    "fit": "canvas",
+    "unit_rect": [
+     0.0,
+     0.0,
+     13.0,
+     13.0
+    ]
+   },
+   "role": "face_base",
+   "fit": "tight",
+   "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_facebase\\candidate-1.png",
+   "anchors": {
+    "canvas_box": [
+     516,
+     465,
+     199,
+     168
+    ],
+    "alpha_bbox_in_canvas": [
+     518,
+     467,
+     713,
+     631
+    ],
+    "opaque_pixels": 2492,
+    "opaque_fraction_of_canvas_box": 0.0745,
+    "column_clusters": [
+     [
+      518,
+      630
+     ],
+     [
+      632,
+      663
+     ],
+     [
+      665,
+      711
+     ]
+    ],
+    "column_gaps": [
+     [
+      631,
+      631
+     ],
+     [
+      664,
+      664
+     ]
+    ],
+    "first_opaque_row": 2,
+    "last_opaque_row": 165,
+    "widest_row": 46,
+    "widest_row_pixels": 72
+   },
+   "tone": "keep",
+   "generation": {
+    "candidate": "c1",
+    "sha256": "63577f940a59fd82cde48acb1d00ba4ea02153d4cb1d9683ecc7b10b1c0ceaba",
+    "score": 0.0,
+    "rules": {
+     "rule": "original alpha (shape lock), original ink",
+     "rgb": "pure black ink, identical to original (ink+shape locked)",
+     "transparent_rgb": "restored from original sprite"
+    },
+    "metrics": {
+     "slot": "face.lineart",
+     "mode": "gray",
+     "size": [
+      199,
+      168
+     ],
+     "opaque_pixels": 2487,
+     "alpha_mean": 0.7703,
+     "alpha_iou_vs_original": 1.0,
+     "registration_offset": [
+      0,
+      0
+     ],
+     "registration_best_iou": 1.0,
+     "centroid_delta": [
+      0.0,
+      0.0
+     ],
+     "shift_px": 0,
+     "luma_mean": 0.0,
+     "luma_orig_mean": 0.0,
+     "luma_p05": 0.0,
+     "luma_p95": 0.0,
+     "dark_fraction": 1.0,
+     "orig_dark_fraction": 1.0,
+     "rgb_spread_mean": 0.0,
+     "rgb_mae_vs_original": 0.0
+    }
+   }
+  },
+  {
+   "id": "face09_eyeglow",
+   "slot": "face.eye_glow",
+   "group": "face",
+   "note": "高光槽",
+   "required": true,
+   "gender": "FEMALE",
+   "atlas": "Face09_FemaleSpriteAtlas",
+   "atlas_path_id": 7031,
+   "container": "sharedassets2.assets",
+   "sprite": "Face09_FemalePortrait_EyeGlow",
+   "sprite_path_id": 2076,
+   "render_key": {
+    "guid_words": [
+     2168731836,
+     1264650598,
+     2990777753,
+     1862064823
+    ],
+    "local_id": 21300000
+   },
+   "render_key_str": "2168731836-1264650598-2990777753-1862064823:21300000",
+   "rect": [
+    0.08,
+    285.03,
+    135.85,
+    19.95
+   ],
+   "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+   "page_path_id": 95,
+   "page_container": "sharedassets2.assets",
+   "page_geometry": {
+    "width": 256,
+    "height": 512,
+    "format": 12,
+    "mips": 10,
+    "stream": "sharedassets2.assets.resS",
+    "offset": 71150128,
+    "size": 174800
+   },
+   "texture_rect_offset": [
+    550.08,
+    754.03
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1300.0,
+    1300.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 100.0,
+   "master": {
+    "canvas": [
+     1300,
+     1300
+    ],
+    "canvas_box": [
+     550,
+     526,
+     136,
+     20
+    ],
+    "tight": [
+     136,
+     20
+    ],
+    "fit": "canvas",
+    "unit_rect": [
+     0.0,
+     0.0,
+     13.0,
+     13.0
+    ]
+   },
+   "role": "eye_glow",
+   "fit": "tight",
+   "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyeglow\\candidate-1.png",
+   "anchors": {
+    "canvas_box": [
+     550,
+     526,
+     136,
+     20
+    ],
+    "alpha_bbox_in_canvas": [
+     552,
+     528,
+     684,
+     544
+    ],
+    "opaque_pixels": 181,
+    "opaque_fraction_of_canvas_box": 0.0665,
+    "column_clusters": [
+     [
+      552,
+      570
+     ],
+     [
+      575,
+      577
+     ],
+     [
+      675,
+      683
+     ]
+    ],
+    "column_gaps": [
+     [
+      571,
+      574
+     ],
+     [
+      578,
+      674
+     ]
+    ],
+    "first_opaque_row": 2,
+    "last_opaque_row": 17,
+    "widest_row": 6,
+    "widest_row_pixels": 18
+   },
+   "tone": "keep",
+   "generation": {
+    "candidate": "c1",
+    "sha256": "1e519eeb8f0a1def0000fafb90f1d7565ccd9992d35f1e3ac365ee37fdd2c673",
+    "score": 0.0,
+    "rules": {
+     "rule": "original alpha (shape lock)",
+     "rgb": "forced 255 (white mask)",
+     "transparent_rgb": "restored from original sprite"
+    },
+    "metrics": {
+     "slot": "face.eye_glow",
+     "mode": "white",
+     "size": [
+      136,
+      20
+     ],
+     "opaque_pixels": 178,
+     "alpha_mean": 0.6529,
+     "alpha_iou_vs_original": 1.0,
+     "registration_offset": [
+      0,
+      0
+     ],
+     "registration_best_iou": 1.0,
+     "centroid_delta": [
+      0.0,
+      0.0
+     ],
+     "shift_px": 0,
+     "luma_mean": 255.0,
+     "luma_orig_mean": 255.0,
+     "luma_p05": 255.0,
+     "luma_p95": 255.0,
+     "dark_fraction": 0.0,
+     "orig_dark_fraction": 0.0,
+     "rgb_spread_mean": 0.0,
+     "rgb_mae_vs_original": 0.0,
+     "white_fraction": 1.0
+    }
+   }
+  },
+  {
+   "id": "hair07_shadow",
+   "slot": "hair.front_shadow",
+   "group": "hair",
+   "note": "前发阴影（白 mask，运行时乘发色）",
+   "required": true,
+   "gender": "FEMALE",
+   "atlas": "Hair_07_SpriteAtlas",
+   "atlas_path_id": 7045,
+   "container": "sharedassets2.assets",
+   "sprite": "Hair_07_Portrait_Female_Shadow",
+   "sprite_path_id": 1441,
+   "render_key": {
+    "guid_words": [
+     3489316388,
+     1296385357,
+     3571835795,
+     163617168
+    ],
+    "local_id": 21300000
+   },
+   "render_key_str": "3489316388-1296385357-3571835795-163617168:21300000",
+   "rect": [
+    307.04,
+    0.08,
+    185.93,
+    109.87
+   ],
+   "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+   "page_path_id": 91,
+   "page_container": "sharedassets2.assets",
+   "page_geometry": {
+    "width": 512,
+    "height": 1024,
+    "format": 12,
+    "mips": 11,
+    "stream": "sharedassets2.assets.resS",
+    "offset": 46683216,
+    "size": 699088
+   },
+   "texture_rect_offset": [
+    378.04,
+    604.08
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1024.0,
+    1024.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 78.76923370361328,
+   "master": {
+    "canvas": [
+     1024,
+     1024
+    ],
+    "canvas_box": [
+     378,
+     310,
+     186,
+     110
+    ],
+    "tight": [
+     186,
+     110
+    ],
+    "fit": "canvas",
+    "unit_rect": [
+     0.0,
+     0.0,
+     10.24,
+     10.24
+    ]
+   },
+   "role": "hair_shadow",
+   "fit": "tight",
+   "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_shadow\\candidate-3.png",
+   "anchors": {
+    "canvas_box": [
+     378,
+     310,
+     186,
+     110
+    ],
+    "alpha_bbox_in_canvas": [
+     380,
+     313,
+     561,
+     418
+    ],
+    "opaque_pixels": 1830,
+    "opaque_fraction_of_canvas_box": 0.0894,
+    "column_clusters": [
+     [
+      380,
+      560
+     ]
+    ],
+    "column_gaps": [],
+    "first_opaque_row": 3,
+    "last_opaque_row": 107,
+    "widest_row": 12,
+    "widest_row_pixels": 65
+   },
+   "tone": "keep",
+   "generation": {
+    "candidate": "c3",
+    "sha256": "b5761b1e0d9e45c14acff90d5ccc5d1fbb967e337cd7965b066ba6f561670468",
+    "score": 0.0,
+    "rules": {
+     "rule": "original shadow alpha x generated darkness (floor 0.70, core pixels only so the alpha>0.15 silhouette is untouched)",
+     "key_bleed_cleaned_px": 557,
+     "rgb": "forced 255 (white mask)",
+     "transparent_rgb": "restored from original sprite"
+    },
+    "metrics": {
+     "slot": "hair.front_shadow",
+     "mode": "white",
+     "size": [
+      186,
+      110
+     ],
+     "opaque_pixels": 1827,
+     "alpha_mean": 0.6571,
+     "alpha_iou_vs_original": 1.0,
+     "registration_offset": [
+      0,
+      0
+     ],
+     "registration_best_iou": 1.0,
+     "centroid_delta": [
+      0.0,
+      0.0
+     ],
+     "shift_px": 0,
+     "luma_mean": 255.0,
+     "luma_orig_mean": 255.0,
+     "luma_p05": 255.0,
+     "luma_p95": 255.0,
+     "dark_fraction": 0.0,
+     "orig_dark_fraction": 0.0,
+     "rgb_spread_mean": 0.0,
+     "rgb_mae_vs_original": 0.0,
+     "white_fraction": 1.0
+    }
+   }
+  },
+  {
+   "id": "hair07_front",
+   "slot": "hair.front_base",
+   "group": "hair",
+   "note": "前发主体（灰，运行时乘发色）",
+   "required": true,
+   "gender": "FEMALE",
+   "atlas": "Hair_07_SpriteAtlas",
+   "atlas_path_id": 7045,
+   "container": "sharedassets2.assets",
+   "sprite": "Hair_07_Portrait_Female_Front_Base",
+   "sprite_path_id": 1220,
+   "render_key": {
+    "guid_words": [
+     3533322497,
+     1186022565,
+     4037632651,
+     3391559160
+    ],
+    "local_id": 21300000
+   },
+   "render_key_str": "3533322497-1186022565-4037632651-3391559160:21300000",
+   "rect": [
+    0.08,
+    302.08,
+    302.85,
+    297.85
+   ],
+   "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+   "page_path_id": 91,
+   "page_container": "sharedassets2.assets",
+   "page_geometry": {
+    "width": 512,
+    "height": 1024,
+    "format": 12,
+    "mips": 11,
+    "stream": "sharedassets2.assets.resS",
+    "offset": 46683216,
+    "size": 699088
+   },
+   "texture_rect_offset": [
+    304.08,
+    484.08
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1024.0,
+    1024.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 78.76923370361328,
+   "master": {
+    "canvas": [
+     1024,
+     1024
+    ],
+    "canvas_box": [
+     304,
+     242,
+     303,
+     298
+    ],
+    "tight": [
+     303,
+     298
+    ],
+    "fit": "canvas",
+    "unit_rect": [
+     0.0,
+     0.0,
+     10.24,
+     10.24
+    ]
+   },
+   "role": "hair_base",
+   "fit": "tight",
+   "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_front\\candidate-3.png",
+   "anchors": {
+    "canvas_box": [
+     304,
+     242,
+     303,
+     298
+    ],
+    "alpha_bbox_in_canvas": [
+     307,
+     244,
+     605,
+     538
+    ],
+    "opaque_pixels": 33548,
+    "opaque_fraction_of_canvas_box": 0.3715,
+    "column_clusters": [
+     [
+      307,
+      604
+     ]
+    ],
+    "column_gaps": [],
+    "first_opaque_row": 2,
+    "last_opaque_row": 295,
+    "widest_row": 72,
+    "widest_row_pixels": 246
+   },
+   "tone": "keep",
+   "generation": {
+    "candidate": "c3",
+    "sha256": "8db3333713c5191ed3bcb7de4e4e12e0322abfd483bbacf2a7647abcaa332577",
+    "score": 0.03,
+    "rules": {
+     "rule": "original alpha (shape lock)",
+     "key_bleed_cleaned_px": 234,
+     "rgb": "render luma blended 0.65 with original luma, tone matched",
+     "tone": {
+      "tone": "matched to original p1/p99",
+      "target_range": [
+       0.0,
+       1.0
+      ],
+      "source_range": [
+       0.0,
+       1.0
+      ]
+     },
+     "transparent_rgb": "restored from original sprite"
+    },
+    "metrics": {
+     "slot": "hair.front_base",
+     "mode": "gray",
+     "size": [
+      303,
+      298
+     ],
+     "opaque_pixels": 33536,
+     "alpha_mean": 0.9674,
+     "alpha_iou_vs_original": 1.0,
+     "registration_offset": [
+      0,
+      0
+     ],
+     "registration_best_iou": 1.0,
+     "centroid_delta": [
+      0.0,
+      0.0
+     ],
+     "shift_px": 0,
+     "luma_mean": 178.0,
+     "luma_orig_mean": 177.9,
+     "luma_p05": 28.0,
+     "luma_p95": 254.0,
+     "dark_fraction": 0.1243,
+     "orig_dark_fraction": 0.1285,
+     "rgb_spread_mean": 0.0,
+     "rgb_mae_vs_original": 4.34
+    }
+   }
+  },
+  {
+   "id": "hair07_glow",
+   "slot": "hair.front_glow",
+   "group": "hair",
+   "note": "前发高光",
+   "required": true,
+   "gender": "FEMALE",
+   "atlas": "Hair_07_SpriteAtlas",
+   "atlas_path_id": 7045,
+   "container": "sharedassets2.assets",
+   "sprite": "Hair_07_Portrait_Female_Glow",
+   "sprite_path_id": 1863,
+   "render_key": {
+    "guid_words": [
+     181822425,
+     1252151223,
+     3594162351,
+     729353738
+    ],
+    "local_id": 21300000
+   },
+   "render_key_str": "181822425-1252151223-3594162351-729353738:21300000",
+   "rect": [
+    0.04,
+    604.08,
+    294.88,
+    128.85
+   ],
+   "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+   "page_path_id": 91,
+   "page_container": "sharedassets2.assets",
+   "page_geometry": {
+    "width": 512,
+    "height": 1024,
+    "format": 12,
+    "mips": 11,
+    "stream": "sharedassets2.assets.resS",
+    "offset": 46683216,
+    "size": 699088
+   },
+   "texture_rect_offset": [
+    311.04,
+    616.08
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1024.0,
+    1024.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 78.76923370361328,
+   "master": {
+    "canvas": [
+     1024,
+     1024
+    ],
+    "canvas_box": [
+     311,
+     279,
+     295,
+     129
+    ],
+    "tight": [
+     295,
+     129
+    ],
+    "fit": "canvas",
+    "unit_rect": [
+     0.0,
+     0.0,
+     10.24,
+     10.24
+    ]
+   },
+   "role": "hair_glow",
+   "fit": "tight",
+   "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_glow\\candidate-3.png",
+   "anchors": {
+    "canvas_box": [
+     311,
+     279,
+     295,
+     129
+    ],
+    "alpha_bbox_in_canvas": [
+     313,
+     281,
+     604,
+     406
+    ],
+    "opaque_pixels": 937,
+    "opaque_fraction_of_canvas_box": 0.0246,
+    "column_clusters": [
+     [
+      313,
+      399
+     ],
+     [
+      569,
+      603
+     ]
+    ],
+    "column_gaps": [
+     [
+      400,
+      568
+     ]
+    ],
+    "first_opaque_row": 4,
+    "last_opaque_row": 126,
+    "widest_row": 83,
+    "widest_row_pixels": 27
+   },
+   "tone": "keep",
+   "generation": {
+    "candidate": "c3",
+    "sha256": "378b84563fa163ab1a5f8bc379ef87b5279f0f86bd0d77f19fa43423d7438c57",
+    "score": 0.0,
+    "rules": {
+     "rule": "original glow alpha x generated brightness (floor 0.70, core pixels only so the alpha>0.15 silhouette is untouched)",
+     "key_bleed_cleaned_px": 239,
+     "rgb": "forced 255 (white mask)",
+     "transparent_rgb": "restored from original sprite"
+    },
+    "metrics": {
+     "slot": "hair.front_glow",
+     "mode": "white",
+     "size": [
+      295,
+      129
+     ],
+     "opaque_pixels": 927,
+     "alpha_mean": 0.4968,
+     "alpha_iou_vs_original": 1.0,
+     "registration_offset": [
+      0,
+      0
+     ],
+     "registration_best_iou": 1.0,
+     "centroid_delta": [
+      0.0,
+      0.0
+     ],
+     "shift_px": 0,
+     "luma_mean": 255.0,
+     "luma_orig_mean": 255.0,
+     "luma_p05": 255.0,
+     "luma_p95": 255.0,
+     "dark_fraction": 0.0,
+     "orig_dark_fraction": 0.0,
+     "rgb_spread_mean": 0.0,
+     "rgb_mae_vs_original": 0.0,
+     "white_fraction": 1.0
+    }
+   }
+  },
+  {
+   "id": "priest_body",
+   "slot": "class.body",
+   "group": "class",
+   "note": "职业女身体（全彩）",
+   "required": true,
+   "gender": "FEMALE",
+   "atlas": "ClassesSpriteAtlas",
+   "atlas_path_id": 18559,
+   "container": "resources.assets",
+   "sprite": "PriestFemalePortrait",
+   "sprite_path_id": 2826,
+   "render_key": {
+    "guid_words": [
+     4083049268,
+     1133094412,
+     940691902,
+     3109653878
+    ],
+    "local_id": 21300000
+   },
+   "render_key_str": "4083049268-1133094412-940691902-3109653878:21300000",
+   "rect": [
+    0.08,
+    0.0,
+    1019.85,
+    1210.92
+   ],
+   "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "page_path_id": 223,
+   "page_container": "resources.assets",
+   "page_geometry": {
+    "width": 2048,
+    "height": 2048,
+    "format": 12,
+    "mips": 12,
+    "stream": "resources.assets.resS",
+    "offset": 197955840,
+    "size": 5592432
+   },
+   "texture_rect_offset": [
+    175.08,
+    0.0
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1300.0,
+    1300.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 100.0,
+   "master": {
+    "canvas": [
+     1300,
+     1300
+    ],
+    "canvas_box": [
+     175,
+     89,
+     1020,
+     1211
+    ],
+    "tight": [
+     1020,
+     1211
+    ],
+    "fit": "canvas",
+    "unit_rect": [
+     0.0,
+     0.0,
+     13.0,
+     13.0
+    ]
+   },
+   "role": "body",
+   "fit": "tight",
+   "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_body\\candidate-2.png",
+   "anchors": {
+    "canvas_box": [
+     175,
+     89,
+     1020,
+     1211
+    ],
+    "alpha_bbox_in_canvas": [
+     177,
+     91,
+     1192,
+     1300
+    ],
+    "opaque_pixels": 428267,
+    "opaque_fraction_of_canvas_box": 0.3467,
+    "column_clusters": [
+     [
+      177,
+      1191
+     ]
+    ],
+    "column_gaps": [],
+    "first_opaque_row": 2,
+    "last_opaque_row": 1210,
+    "widest_row": 908,
+    "widest_row_pixels": 830
+   },
+   "tone": "keep",
+   "generation": {
+    "candidate": "c2",
+    "sha256": "cbc015af451e1d37467b29781d4b8e3420693aaaed66928eaa0158c959e202e7",
+    "score": 0.19,
+    "rules": {
+     "rule": "original alpha (shape lock)",
+     "key_bleed_cleaned_px": 1588,
+     "rgb": "render colour (anti-aliased edge pixels keep the original RGB)",
+     "edge_pixels_kept": 11476,
+     "transparent_rgb": "restored from original sprite"
+    },
+    "metrics": {
+     "slot": "class.body",
+     "mode": "none",
+     "size": [
+      1020,
+      1211
+     ],
+     "opaque_pixels": 428115,
+     "alpha_mean": 0.9881,
+     "alpha_iou_vs_original": 1.0,
+     "registration_offset": [
+      0,
+      0
+     ],
+     "registration_best_iou": 1.0,
+     "centroid_delta": [
+      0.0,
+      0.0
+     ],
+     "shift_px": 0,
+     "luma_mean": 168.3,
+     "luma_orig_mean": 167.1,
+     "luma_p05": 12.7,
+     "luma_p95": 253.1,
+     "dark_fraction": 0.0978,
+     "orig_dark_fraction": 0.0973,
+     "rgb_spread_mean": 59.04,
+     "rgb_mae_vs_original": 3.84
+    }
+   }
+  },
+  {
+   "id": "priest_skinbase",
+   "slot": "class.skin_base",
+   "group": "class",
+   "note": "肤色底色层（白 mask，运行时乘 ColorBase）",
+   "required": true,
+   "gender": "FEMALE",
+   "atlas": "ClassesSpriteAtlas",
+   "atlas_path_id": 18559,
+   "container": "resources.assets",
+   "sprite": "PriestFemalePortrait_SkinColorBase",
+   "sprite_path_id": 3009,
+   "render_key": {
+    "guid_words": [
+     1747866822,
+     1271328317,
+     1455613344,
+     713317069
+    ],
+    "local_id": 21300000
+   },
+   "render_key_str": "1747866822-1271328317-1455613344-713317069:21300000",
+   "rect": [
+    789.08,
+    1025.08,
+    477.85,
+    508.89
+   ],
+   "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "page_path_id": 245,
+   "page_container": "resources.assets",
+   "page_geometry": {
+    "width": 2048,
+    "height": 2048,
+    "format": 12,
+    "mips": 12,
+    "stream": "resources.assets.resS",
+    "offset": 365728672,
+    "size": 5592432
+   },
+   "texture_rect_offset": [
+    489.08,
+    296.08
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1300.0,
+    1300.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 100.0,
+   "master": {
+    "canvas": [
+     1300,
+     1300
+    ],
+    "canvas_box": [
+     489,
+     495,
+     478,
+     509
+    ],
+    "tight": [
+     478,
+     509
+    ],
+    "fit": "canvas",
+    "unit_rect": [
+     0.0,
+     0.0,
+     13.0,
+     13.0
+    ]
+   },
+   "role": "skinbase",
+   "fit": "tight",
+   "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_skinbase\\candidate-2.png",
+   "anchors": {
+    "canvas_box": [
+     489,
+     495,
+     478,
+     509
+    ],
+    "alpha_bbox_in_canvas": [
+     491,
+     497,
+     965,
+     1002
+    ],
+    "opaque_pixels": 41339,
+    "opaque_fraction_of_canvas_box": 0.1699,
+    "column_clusters": [
+     [
+      491,
+      611
+     ],
+     [
+      803,
+      964
+     ]
+    ],
+    "column_gaps": [
+     [
+      612,
+      802
+     ]
+    ],
+    "first_opaque_row": 2,
+    "last_opaque_row": 506,
+    "widest_row": 127,
+    "widest_row_pixels": 248
+   },
+   "tone": "keep",
+   "generation": {
+    "candidate": "c2",
+    "sha256": "1150c30b782cea539dd59440365c5fe1cc93b4cabc986a76e468475317a65e43",
+    "score": 0.0,
+    "rules": {
+     "rule": "original alpha (shape lock)",
+     "key_bleed_cleaned_px": 909,
+     "rgb": "forced 255 (white mask)",
+     "transparent_rgb": "restored from original sprite"
+    },
+    "metrics": {
+     "slot": "class.skin_base",
+     "mode": "white",
+     "size": [
+      478,
+      509
+     ],
+     "opaque_pixels": 41337,
+     "alpha_mean": 0.9839,
+     "alpha_iou_vs_original": 1.0,
+     "registration_offset": [
+      0,
+      0
+     ],
+     "registration_best_iou": 1.0,
+     "centroid_delta": [
+      0.0,
+      0.0
+     ],
+     "shift_px": 0,
+     "luma_mean": 255.0,
+     "luma_orig_mean": 255.0,
+     "luma_p05": 255.0,
+     "luma_p95": 255.0,
+     "dark_fraction": 0.0,
+     "orig_dark_fraction": 0.0,
+     "rgb_spread_mean": 0.0,
+     "rgb_mae_vs_original": 0.0,
+     "white_fraction": 1.0
+    }
+   }
+  },
+  {
+   "id": "priest_skinshade",
+   "slot": "class.skin_shade",
+   "group": "class",
+   "note": "肤色阴影层（白 mask，运行时乘 ColorShade）",
+   "required": true,
+   "gender": "FEMALE",
+   "atlas": "ClassesSpriteAtlas",
+   "atlas_path_id": 18559,
+   "container": "resources.assets",
+   "sprite": "PriestFemalePortrait_SkinColorShade",
+   "sprite_path_id": 3501,
+   "render_key": {
+    "guid_words": [
+     2855236157,
+     1099788106,
+     625686685,
+     2568258162
+    ],
+    "local_id": 21300000
+   },
+   "render_key_str": "2855236157-1099788106-625686685-2568258162:21300000",
+   "rect": [
+    1275.03,
+    1025.08,
+    475.9,
+    507.89
+   ],
+   "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "page_path_id": 245,
+   "page_container": "resources.assets",
+   "page_geometry": {
+    "width": 2048,
+    "height": 2048,
+    "format": 12,
+    "mips": 12,
+    "stream": "resources.assets.resS",
+    "offset": 365728672,
+    "size": 5592432
+   },
+   "texture_rect_offset": [
+    490.03,
+    296.08
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1300.0,
+    1300.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 100.0,
+   "master": {
+    "canvas": [
+     1300,
+     1300
+    ],
+    "canvas_box": [
+     490,
+     496,
+     476,
+     508
+    ],
+    "tight": [
+     476,
+     508
+    ],
+    "fit": "canvas",
+    "unit_rect": [
+     0.0,
+     0.0,
+     13.0,
+     13.0
+    ]
+   },
+   "role": "skinshade",
+   "fit": "tight",
+   "image": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_skinshade\\candidate-2.png",
+   "anchors": {
+    "canvas_box": [
+     490,
+     496,
+     476,
+     508
+    ],
+    "alpha_bbox_in_canvas": [
+     492,
+     498,
+     964,
+     1002
+    ],
+    "opaque_pixels": 15952,
+    "opaque_fraction_of_canvas_box": 0.066,
+    "column_clusters": [
+     [
+      492,
+      606
+     ],
+     [
+      804,
+      961
+     ]
+    ],
+    "column_gaps": [
+     [
+      607,
+      803
+     ]
+    ],
+    "first_opaque_row": 4,
+    "last_opaque_row": 505,
+    "widest_row": 132,
+    "widest_row_pixels": 70
+   },
+   "tone": "keep",
+   "generation": {
+    "candidate": "c2",
+    "sha256": "56739221617fcbce4e13b0a6d7f1ad1b916edb897d3bfba6ba9c50d7673f74eb",
+    "score": 0.0,
+    "rules": {
+     "rule": "original alpha (shape lock)",
+     "rgb": "forced 255 (white mask)",
+     "transparent_rgb": "restored from original sprite"
+    },
+    "metrics": {
+     "slot": "class.skin_shade",
+     "mode": "white",
+     "size": [
+      476,
+      508
+     ],
+     "opaque_pixels": 15645,
+     "alpha_mean": 0.8039,
+     "alpha_iou_vs_original": 1.0,
+     "registration_offset": [
+      0,
+      0
+     ],
+     "registration_best_iou": 1.0,
+     "centroid_delta": [
+      0.0,
+      0.0
+     ],
+     "shift_px": 0,
+     "luma_mean": 255.0,
+     "luma_orig_mean": 255.0,
+     "luma_p05": 255.0,
+     "luma_p95": 255.0,
+     "dark_fraction": 0.0,
+     "orig_dark_fraction": 0.0,
+     "rgb_spread_mean": 0.0,
+     "rgb_mae_vs_original": 0.0,
+     "white_fraction": 1.0
+    }
+   }
+  }
+ ],
+ "excluded_slots": [
+  {
+   "slot": "face.brow",
+   "reason": "Face09 女分支五槽首项为 null（眉槽空）"
+  },
+  {
+   "slot": "hair.middle",
+   "reason": "Hair_07 女中发 MiddlePortraitFemale = null"
+  },
+  {
+   "slot": "hair.back",
+   "reason": "Hair_07 女后发 BackPortraitFemale = []"
+  },
+  {
+   "slot": "class.front",
+   "reason": "Priest 女 PortraitFemaleFront = null"
+  }
+ ],
+ "regression": "regression-bindings.json"
+}

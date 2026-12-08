@@ -1,0 +1,286 @@
+{
+ "window_box": [
+  0,
+  3,
+  1300,
+  1300
+ ],
+ "layers_chosen": {},
+ "composite": {
+  "changed_fraction_canvas": 0.26651,
+  "mean_abs_delta": 2.9,
+  "face_box_changed_fraction": 0.11618
+ },
+ "neck_samples": {
+  "630,720": {
+   "before": [
+    198,
+    195,
+    198,
+    255
+   ],
+   "after": [
+    77,
+    102,
+    83,
+    255
+   ]
+  },
+  "620,760": {
+   "before": [
+    255,
+    215,
+    0,
+    255
+   ],
+   "after": [
+    196,
+    158,
+    7,
+    255
+   ]
+  }
+ },
+ "cheek_sample": {
+  "before": [
+   254,
+   227,
+   208,
+   255
+  ],
+  "after": [
+   254,
+   227,
+   208,
+   255
+  ]
+ },
+ "hair_in_face": {
+  "new_pixels": 1476,
+  "new_fraction_of_face_box": 0.0441,
+  "original_pixels": 1476,
+  "original_fraction_of_face_box": 0.0441,
+  "phase1_pixels": 8056,
+  "phase1_fraction_of_face_box": 0.21
+ },
+ "eyes": {
+  "iris_blobs_new": [
+   {
+    "n": 1233,
+    "cx": 20.07,
+    "cy": 23.48
+   },
+   {
+    "n": 287,
+    "cx": 126.69,
+    "cy": 24.16
+   }
+  ],
+  "iris_blobs_original": [
+   {
+    "n": 1233,
+    "cx": 20.07,
+    "cy": 23.48
+   },
+   {
+    "n": 287,
+    "cx": 126.69,
+    "cy": 24.16
+   }
+  ],
+  "iris_area_new": 1529,
+  "iris_area_original": 1529,
+  "sclera_area_new": 3409,
+  "sclera_area_original": 3409,
+  "iris_centroid_deviation_px": [
+   0.0,
+   0.0
+  ]
+ },
+ "skin_masks": {
+  "priest_skinbase": {
+   "iou_vs_original": 1.0,
+   "new_area": 41213,
+   "original_area": 41213,
+   "phase1_iou": 0.0025
+  },
+  "priest_skinshade": {
+   "iou_vs_original": 1.0,
+   "new_area": 14351,
+   "original_area": 14351,
+   "phase1_iou": 0.0043
+  }
+ },
+ "panel64": {
+  "before": {
+   "face_box_64": [
+    25,
+    22,
+    35,
+    31
+   ],
+   "face_mean_luma": 202.8,
+   "face_luma_std": 50.0,
+   "face_dark_fraction": 0.1,
+   "eye_band_min_luma": 37.1,
+   "eye_band_dark_fraction": 0.1,
+   "distinct_levels": 48
+  },
+  "after": {
+   "face_box_64": [
+    25,
+    22,
+    35,
+    31
+   ],
+   "face_mean_luma": 202.4,
+   "face_luma_std": 50.6,
+   "face_dark_fraction": 0.1,
+   "eye_band_min_luma": 37.0,
+   "eye_band_dark_fraction": 0.1,
+   "distinct_levels": 46
+  }
+ },
+ "layers": {
+  "face09_facebase": {
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_facebase\\candidate-1.png",
+   "size": [
+    199,
+    168
+   ],
+   "opaque_pixels": 2492,
+   "alpha_mean": 0.7688,
+   "rgb_mean": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "face09_eyewhite": {
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyewhite\\candidate-1.png",
+   "size": [
+    170,
+    57
+   ],
+   "opaque_pixels": 3479,
+   "alpha_mean": 0.9379,
+   "rgb_mean": [
+    255.0,
+    255.0,
+    255.0
+   ]
+  },
+  "face09_eyecolor": {
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyecolor\\candidate-1.png",
+   "size": [
+    137,
+    48
+   ],
+   "opaque_pixels": 1556,
+   "alpha_mean": 0.9593,
+   "rgb_mean": [
+    137.7,
+    137.7,
+    137.7
+   ]
+  },
+  "face09_eyeglow": {
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyeglow\\candidate-1.png",
+   "size": [
+    136,
+    20
+   ],
+   "opaque_pixels": 182,
+   "alpha_mean": 0.6394,
+   "rgb_mean": [
+    255.0,
+    255.0,
+    255.0
+   ]
+  },
+  "hair07_front": {
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_front\\candidate-3.png",
+   "size": [
+    303,
+    298
+   ],
+   "opaque_pixels": 33557,
+   "alpha_mean": 0.9668,
+   "rgb_mean": [
+    177.9,
+    177.9,
+    177.9
+   ]
+  },
+  "hair07_shadow": {
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_shadow\\candidate-3.png",
+   "size": [
+    186,
+    110
+   ],
+   "opaque_pixels": 1834,
+   "alpha_mean": 0.6547,
+   "rgb_mean": [
+    255.0,
+    255.0,
+    255.0
+   ]
+  },
+  "hair07_glow": {
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_glow\\candidate-3.png",
+   "size": [
+    295,
+    129
+   ],
+   "opaque_pixels": 944,
+   "alpha_mean": 0.4885,
+   "rgb_mean": [
+    255.0,
+    255.0,
+    255.0
+   ]
+  },
+  "priest_body": {
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_body\\candidate-2.png",
+   "size": [
+    1020,
+    1211
+   ],
+   "opaque_pixels": 428318,
+   "alpha_mean": 0.9876,
+   "rgb_mean": [
+    166.9,
+    171.1,
+    143.2
+   ]
+  },
+  "priest_skinbase": {
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_skinbase\\candidate-2.png",
+   "size": [
+    478,
+    509
+   ],
+   "opaque_pixels": 41339,
+   "alpha_mean": 0.9838,
+   "rgb_mean": [
+    255.0,
+    255.0,
+    255.0
+   ]
+  },
+  "priest_skinshade": {
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_skinshade\\candidate-2.png",
+   "size": [
+    476,
+    508
+   ],
+   "opaque_pixels": 16061,
+   "alpha_mean": 0.7841,
+   "rgb_mean": [
+    255.0,
+    255.0,
+    255.0
+   ]
+  }
+ }
+}

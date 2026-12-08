@@ -1,0 +1,436 @@
+{
+ "face09_facebase": {
+  "candidate": "c1",
+  "sha256": "63577f940a59fd82cde48acb1d00ba4ea02153d4cb1d9683ecc7b10b1c0ceaba",
+  "score": 0.0,
+  "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_facebase\\candidate-1.png",
+  "info": {
+   "rule": "original alpha (shape lock), original ink",
+   "rgb": "pure black ink, identical to original (ink+shape locked)",
+   "transparent_rgb": "restored from original sprite"
+  },
+  "metrics": {
+   "slot": "face.lineart",
+   "mode": "gray",
+   "size": [
+    199,
+    168
+   ],
+   "opaque_pixels": 2487,
+   "alpha_mean": 0.7703,
+   "alpha_iou_vs_original": 1.0,
+   "registration_offset": [
+    0,
+    0
+   ],
+   "registration_best_iou": 1.0,
+   "centroid_delta": [
+    0.0,
+    0.0
+   ],
+   "shift_px": 0,
+   "luma_mean": 0.0,
+   "luma_orig_mean": 0.0,
+   "luma_p05": 0.0,
+   "luma_p95": 0.0,
+   "dark_fraction": 1.0,
+   "orig_dark_fraction": 1.0,
+   "rgb_spread_mean": 0.0,
+   "rgb_mae_vs_original": 0.0
+  }
+ },
+ "face09_eyewhite": {
+  "candidate": "c1",
+  "sha256": "4fb16f428a89d468b9e4d4afbf501989284ee7222ab1a3c72797158817f53a5c",
+  "score": 0.0,
+  "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyewhite\\candidate-1.png",
+  "info": {
+   "rule": "original alpha (shape lock)",
+   "rgb": "forced 255 (white mask)",
+   "transparent_rgb": "restored from original sprite"
+  },
+  "metrics": {
+   "slot": "face.eye_white",
+   "mode": "white",
+   "size": [
+    170,
+    57
+   ],
+   "opaque_pixels": 3477,
+   "alpha_mean": 0.9384,
+   "alpha_iou_vs_original": 1.0,
+   "registration_offset": [
+    0,
+    0
+   ],
+   "registration_best_iou": 1.0,
+   "centroid_delta": [
+    0.0,
+    0.0
+   ],
+   "shift_px": 0,
+   "luma_mean": 255.0,
+   "luma_orig_mean": 255.0,
+   "luma_p05": 255.0,
+   "luma_p95": 255.0,
+   "dark_fraction": 0.0,
+   "orig_dark_fraction": 0.0,
+   "rgb_spread_mean": 0.0,
+   "rgb_mae_vs_original": 0.0,
+   "white_fraction": 1.0
+  }
+ },
+ "face09_eyecolor": {
+  "candidate": "c1",
+  "sha256": "3bce041094387b6fd4725d7a75e61b14254b43efad822888ec0a7d3e823a4318",
+  "score": 8.25,
+  "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyecolor\\candidate-1.png",
+  "info": {
+   "rule": "original alpha (shape lock)",
+   "rgb": "render luma blended 0.55 with original luma, tone matched",
+   "tone": {
+    "tone": "matched to original p1/p99",
+    "target_range": [
+     0.488,
+     1.0
+    ],
+    "source_range": [
+     0.2157,
+     0.9412
+    ]
+   },
+   "transparent_rgb": "restored from original sprite"
+  },
+  "metrics": {
+   "slot": "face.eye_color",
+   "mode": "gray",
+   "size": [
+    137,
+    48
+   ],
+   "opaque_pixels": 1554,
+   "alpha_mean": 0.9604,
+   "alpha_iou_vs_original": 1.0,
+   "registration_offset": [
+    0,
+    0
+   ],
+   "registration_best_iou": 1.0,
+   "centroid_delta": [
+    0.0,
+    0.0
+   ],
+   "shift_px": 0,
+   "luma_mean": 137.7,
+   "luma_orig_mean": 165.2,
+   "luma_p05": 124.0,
+   "luma_p95": 166.0,
+   "dark_fraction": 0.0,
+   "orig_dark_fraction": 0.0,
+   "rgb_spread_mean": 0.0,
+   "rgb_mae_vs_original": 6.62
+  }
+ },
+ "face09_eyeglow": {
+  "candidate": "c1",
+  "sha256": "1e519eeb8f0a1def0000fafb90f1d7565ccd9992d35f1e3ac365ee37fdd2c673",
+  "score": 0.0,
+  "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyeglow\\candidate-1.png",
+  "info": {
+   "rule": "original alpha (shape lock)",
+   "rgb": "forced 255 (white mask)",
+   "transparent_rgb": "restored from original sprite"
+  },
+  "metrics": {
+   "slot": "face.eye_glow",
+   "mode": "white",
+   "size": [
+    136,
+    20
+   ],
+   "opaque_pixels": 178,
+   "alpha_mean": 0.6529,
+   "alpha_iou_vs_original": 1.0,
+   "registration_offset": [
+    0,
+    0
+   ],
+   "registration_best_iou": 1.0,
+   "centroid_delta": [
+    0.0,
+    0.0
+   ],
+   "shift_px": 0,
+   "luma_mean": 255.0,
+   "luma_orig_mean": 255.0,
+   "luma_p05": 255.0,
+   "luma_p95": 255.0,
+   "dark_fraction": 0.0,
+   "orig_dark_fraction": 0.0,
+   "rgb_spread_mean": 0.0,
+   "rgb_mae_vs_original": 0.0,
+   "white_fraction": 1.0
+  }
+ },
+ "hair07_front": {
+  "candidate": "c3",
+  "sha256": "8db3333713c5191ed3bcb7de4e4e12e0322abfd483bbacf2a7647abcaa332577",
+  "score": 0.03,
+  "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_front\\candidate-3.png",
+  "info": {
+   "rule": "original alpha (shape lock)",
+   "key_bleed_cleaned_px": 234,
+   "rgb": "render luma blended 0.65 with original luma, tone matched",
+   "tone": {
+    "tone": "matched to original p1/p99",
+    "target_range": [
+     0.0,
+     1.0
+    ],
+    "source_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "transparent_rgb": "restored from original sprite"
+  },
+  "metrics": {
+   "slot": "hair.front_base",
+   "mode": "gray",
+   "size": [
+    303,
+    298
+   ],
+   "opaque_pixels": 33536,
+   "alpha_mean": 0.9674,
+   "alpha_iou_vs_original": 1.0,
+   "registration_offset": [
+    0,
+    0
+   ],
+   "registration_best_iou": 1.0,
+   "centroid_delta": [
+    0.0,
+    0.0
+   ],
+   "shift_px": 0,
+   "luma_mean": 178.0,
+   "luma_orig_mean": 177.9,
+   "luma_p05": 28.0,
+   "luma_p95": 254.0,
+   "dark_fraction": 0.1243,
+   "orig_dark_fraction": 0.1285,
+   "rgb_spread_mean": 0.0,
+   "rgb_mae_vs_original": 4.34
+  }
+ },
+ "hair07_shadow": {
+  "candidate": "c3",
+  "sha256": "b5761b1e0d9e45c14acff90d5ccc5d1fbb967e337cd7965b066ba6f561670468",
+  "score": 0.0,
+  "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_shadow\\candidate-3.png",
+  "info": {
+   "rule": "original shadow alpha x generated darkness (floor 0.70, core pixels only so the alpha>0.15 silhouette is untouched)",
+   "key_bleed_cleaned_px": 557,
+   "rgb": "forced 255 (white mask)",
+   "transparent_rgb": "restored from original sprite"
+  },
+  "metrics": {
+   "slot": "hair.front_shadow",
+   "mode": "white",
+   "size": [
+    186,
+    110
+   ],
+   "opaque_pixels": 1827,
+   "alpha_mean": 0.6571,
+   "alpha_iou_vs_original": 1.0,
+   "registration_offset": [
+    0,
+    0
+   ],
+   "registration_best_iou": 1.0,
+   "centroid_delta": [
+    0.0,
+    0.0
+   ],
+   "shift_px": 0,
+   "luma_mean": 255.0,
+   "luma_orig_mean": 255.0,
+   "luma_p05": 255.0,
+   "luma_p95": 255.0,
+   "dark_fraction": 0.0,
+   "orig_dark_fraction": 0.0,
+   "rgb_spread_mean": 0.0,
+   "rgb_mae_vs_original": 0.0,
+   "white_fraction": 1.0
+  }
+ },
+ "hair07_glow": {
+  "candidate": "c3",
+  "sha256": "378b84563fa163ab1a5f8bc379ef87b5279f0f86bd0d77f19fa43423d7438c57",
+  "score": 0.0,
+  "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_glow\\candidate-3.png",
+  "info": {
+   "rule": "original glow alpha x generated brightness (floor 0.70, core pixels only so the alpha>0.15 silhouette is untouched)",
+   "key_bleed_cleaned_px": 239,
+   "rgb": "forced 255 (white mask)",
+   "transparent_rgb": "restored from original sprite"
+  },
+  "metrics": {
+   "slot": "hair.front_glow",
+   "mode": "white",
+   "size": [
+    295,
+    129
+   ],
+   "opaque_pixels": 927,
+   "alpha_mean": 0.4968,
+   "alpha_iou_vs_original": 1.0,
+   "registration_offset": [
+    0,
+    0
+   ],
+   "registration_best_iou": 1.0,
+   "centroid_delta": [
+    0.0,
+    0.0
+   ],
+   "shift_px": 0,
+   "luma_mean": 255.0,
+   "luma_orig_mean": 255.0,
+   "luma_p05": 255.0,
+   "luma_p95": 255.0,
+   "dark_fraction": 0.0,
+   "orig_dark_fraction": 0.0,
+   "rgb_spread_mean": 0.0,
+   "rgb_mae_vs_original": 0.0,
+   "white_fraction": 1.0
+  }
+ },
+ "priest_body": {
+  "candidate": "c2",
+  "sha256": "cbc015af451e1d37467b29781d4b8e3420693aaaed66928eaa0158c959e202e7",
+  "score": 0.19,
+  "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_body\\candidate-2.png",
+  "info": {
+   "rule": "original alpha (shape lock)",
+   "key_bleed_cleaned_px": 1588,
+   "rgb": "render colour (anti-aliased edge pixels keep the original RGB)",
+   "edge_pixels_kept": 11476,
+   "transparent_rgb": "restored from original sprite"
+  },
+  "metrics": {
+   "slot": "class.body",
+   "mode": "none",
+   "size": [
+    1020,
+    1211
+   ],
+   "opaque_pixels": 428115,
+   "alpha_mean": 0.9881,
+   "alpha_iou_vs_original": 1.0,
+   "registration_offset": [
+    0,
+    0
+   ],
+   "registration_best_iou": 1.0,
+   "centroid_delta": [
+    0.0,
+    0.0
+   ],
+   "shift_px": 0,
+   "luma_mean": 168.3,
+   "luma_orig_mean": 167.1,
+   "luma_p05": 12.7,
+   "luma_p95": 253.1,
+   "dark_fraction": 0.0978,
+   "orig_dark_fraction": 0.0973,
+   "rgb_spread_mean": 59.04,
+   "rgb_mae_vs_original": 3.84
+  }
+ },
+ "priest_skinbase": {
+  "candidate": "c2",
+  "sha256": "1150c30b782cea539dd59440365c5fe1cc93b4cabc986a76e468475317a65e43",
+  "score": 0.0,
+  "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_skinbase\\candidate-2.png",
+  "info": {
+   "rule": "original alpha (shape lock)",
+   "key_bleed_cleaned_px": 909,
+   "rgb": "forced 255 (white mask)",
+   "transparent_rgb": "restored from original sprite"
+  },
+  "metrics": {
+   "slot": "class.skin_base",
+   "mode": "white",
+   "size": [
+    478,
+    509
+   ],
+   "opaque_pixels": 41337,
+   "alpha_mean": 0.9839,
+   "alpha_iou_vs_original": 1.0,
+   "registration_offset": [
+    0,
+    0
+   ],
+   "registration_best_iou": 1.0,
+   "centroid_delta": [
+    0.0,
+    0.0
+   ],
+   "shift_px": 0,
+   "luma_mean": 255.0,
+   "luma_orig_mean": 255.0,
+   "luma_p05": 255.0,
+   "luma_p95": 255.0,
+   "dark_fraction": 0.0,
+   "orig_dark_fraction": 0.0,
+   "rgb_spread_mean": 0.0,
+   "rgb_mae_vs_original": 0.0,
+   "white_fraction": 1.0
+  }
+ },
+ "priest_skinshade": {
+  "candidate": "c2",
+  "sha256": "56739221617fcbce4e13b0a6d7f1ad1b916edb897d3bfba6ba9c50d7673f74eb",
+  "score": 0.0,
+  "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_skinshade\\candidate-2.png",
+  "info": {
+   "rule": "original alpha (shape lock)",
+   "rgb": "forced 255 (white mask)",
+   "transparent_rgb": "restored from original sprite"
+  },
+  "metrics": {
+   "slot": "class.skin_shade",
+   "mode": "white",
+   "size": [
+    476,
+    508
+   ],
+   "opaque_pixels": 15645,
+   "alpha_mean": 0.8039,
+   "alpha_iou_vs_original": 1.0,
+   "registration_offset": [
+    0,
+    0
+   ],
+   "registration_best_iou": 1.0,
+   "centroid_delta": [
+    0.0,
+    0.0
+   ],
+   "shift_px": 0,
+   "luma_mean": 255.0,
+   "luma_orig_mean": 255.0,
+   "luma_p05": 255.0,
+   "luma_p95": 255.0,
+   "dark_fraction": 0.0,
+   "orig_dark_fraction": 0.0,
+   "rgb_spread_mean": 0.0,
+   "rgb_mae_vs_original": 0.0,
+   "white_fraction": 1.0
+  }
+ }
+}

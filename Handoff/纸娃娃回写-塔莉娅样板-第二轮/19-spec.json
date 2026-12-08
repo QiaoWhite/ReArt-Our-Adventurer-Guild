@@ -1,0 +1,119 @@
+{
+ "meta": {
+  "task": "paperdoll phase-2 mask-aware img2img repaint (Talia 10 slots)",
+  "model": "animagine-xl-4.0.safetensors",
+  "steps": 28,
+  "cfg": 6.5,
+  "sampler": "dpmpp_2m",
+  "scheduler": "karras",
+  "clip_skip": 2,
+  "style_core": "cel shading, flat colors, clean lineart, warm upper-left key light, cool violet shadows, simple background",
+  "candidates": 3,
+  "note": "denoise is per slot; slots that share a render target use the target denoise (documented per slot)",
+  "rejected_variants": "body denoise 0.55 (3 candidates, kept in gen/body/) rejected after human-eye QC: crimson sliver on the collar trim + mantle smudges; 0.42 variant used instead"
+ },
+ "negative_common": "lowres, worst quality, low quality, bad anatomy, watermark, signature, text, logo, photorealistic, 3d render, oil painting, sketch, messy lines, multiple views, duplicate, oversaturated neon, pure black outlines, gradient background, scenery",
+ "targets": {
+  "face": {
+   "base": "bases/face-base.png",
+   "work": [
+    832,
+    704
+   ],
+   "denoise": 0.45,
+   "positive": [
+    "masterpiece, best quality, very aesthetic, absurdres, newest, 1girl, solo, anime face close-up, front view, looking at viewer, symmetrical eyes, sharp eyes, thick upper eyeliner, small closed mouth, pale skin, teal eyes, no hair, bald, no bangs, cel shading, flat colors, clean lineart, dark warm brown outlines, simple background, solid magenta background",
+    "detailed eyelashes, clean eye shape, soft blush, subtle nose line, defined chin, flat anime face, hisamitsu style"
+   ],
+   "negative_extra": "hair, bangs, long hair, hair over face, monochrome, greyscale, gradient shading, half face, cropped face, painting, scenery, eyes closed, one eye"
+  },
+  "hair": {
+   "base": "bases/hair-base.png",
+   "work": [
+    768,
+    768
+   ],
+   "denoise": 0.55,
+   "positive": [
+    "masterpiece, best quality, very aesthetic, absurdres, newest, short bob hair, chin-length bob, side-swept fringe, silver-grey hair, grey hair, isolated hair, wig, no head, no face, no skin, no body, front view, cel shading, flat colors, clean lineart, dark warm brown outlines, simple background, solid magenta background",
+    "soft hair strands, layered bob, hair highlights, clean silhouette, floating hair, no neck"
+   ],
+   "negative_extra": "long hair, flowing hair, very long hair, face, head, skin, body, neck, ears, white background, transparent background, outline only, empty fill, helmet"
+  },
+  "body": {
+   "base": "bases/body-base.png",
+   "work": [
+    1024,
+    1216
+   ],
+   "denoise": 0.42,
+   "positive": [
+    "masterpiece, best quality, very aesthetic, absurdres, newest, 1girl, solo, upper body, white and gold cleric robe, holy staff, gold trim, blue lining, white mantle, pale skin, cel shading, flat colors, clean lineart, dark warm brown outlines, warm upper-left key light, cool violet shadows, simple background, solid green background",
+    "priest vestments, gold embroidery, flowing white robe, staff with gold cross, slender arm, clean drapery folds"
+   ],
+   "negative_extra": "head, face, eyes, hair, full body, legs, feet, chibi, bad hands, extra digits, helmet, armor"
+  }
+ },
+ "slots": {
+  "face.lineart": {
+   "target": "face",
+   "denoise": 0.45,
+   "alpha": "original lineart alpha (shape-locked)",
+   "rgb": "pure black ink (original layer is a black ink mask; shape+ink locked)"
+  },
+  "face.eye_white": {
+   "target": "face",
+   "denoise": 0.45,
+   "alpha": "original sclera alpha (shape-locked)",
+   "rgb": "forced 255 (white mask)"
+  },
+  "face.eye_color": {
+   "target": "face",
+   "denoise": 0.45,
+   "alpha": "original iris alpha (shape/proportion locked)",
+   "rgb": "generated luma inside iris, tone-matched"
+  },
+  "face.eye_glow": {
+   "target": "face",
+   "denoise": 0.45,
+   "alpha": "original glow alpha (shape-locked)",
+   "rgb": "forced 255 (white mask)"
+  },
+  "hair.front_base": {
+   "target": "hair",
+   "denoise": 0.55,
+   "alpha": "original hair alpha (shape-locked)",
+   "rgb": "generated luma, tone-matched"
+  },
+  "hair.front_shadow": {
+   "target": "hair",
+   "denoise": 0.55,
+   "alpha": "original shadow alpha x generated darkness (>=0.7 floor)",
+   "rgb": "forced 255 (white mask)"
+  },
+  "hair.front_glow": {
+   "target": "hair",
+   "denoise": 0.55,
+   "alpha": "original glow alpha x generated brightness (>=0.7 floor)",
+   "rgb": "forced 255 (white mask)"
+  },
+  "class.body": {
+   "target": "body",
+   "denoise": 0.42,
+   "alpha": "original body alpha (silhouette locked)",
+   "rgb": "generated colour"
+  },
+  "class.skin_base": {
+   "target": "body",
+   "denoise": 0.42,
+   "alpha": "original skin mask intersect original (exact)",
+   "rgb": "forced 255 (white mask)"
+  },
+  "class.skin_shade": {
+   "target": "body",
+   "denoise": 0.42,
+   "alpha": "original shade mask (subset of base, exact)",
+   "rgb": "forced 255 (white mask)"
+  }
+ }
+}

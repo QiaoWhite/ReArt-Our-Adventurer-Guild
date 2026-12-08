@@ -1,0 +1,204 @@
+{
+ "stage": "paperdoll-parts-02.json",
+ "stage_json": "F:\\dsh-tmp\\paperdoll-parts02\\out\\stages\\paperdoll-parts-02.json",
+ "stage_sha256": "7ce08b271aec69ce56974efe937b5601d98720f015c8528525b5c5fde732dd78",
+ "art": [
+  {
+   "id": "face09_eyewhite",
+   "sprite": "Face09_Female_EyeWhiteBase",
+   "registration_px": 0,
+   "registration_offset": [
+    0,
+    0
+   ],
+   "registration_best_iou": 1.0,
+   "zero_shift_iou": 1.0,
+   "roundtrip_iou": 1.0,
+   "roundtrip_centroid": [
+    0.0,
+    0.0
+   ],
+   "strict_ok": true,
+   "relaxed_ok": true
+  },
+  {
+   "id": "face09_eyecolor",
+   "sprite": "Face09_Female_EyeColor",
+   "registration_px": 0,
+   "registration_offset": [
+    0,
+    0
+   ],
+   "registration_best_iou": 1.0,
+   "zero_shift_iou": 1.0,
+   "roundtrip_iou": 1.0,
+   "roundtrip_centroid": [
+    0.0,
+    0.0
+   ],
+   "strict_ok": true,
+   "relaxed_ok": true
+  },
+  {
+   "id": "face09_facebase",
+   "sprite": "Face09_FemalePortrait_Base",
+   "registration_px": 0,
+   "registration_offset": [
+    0,
+    0
+   ],
+   "registration_best_iou": 1.0,
+   "zero_shift_iou": 1.0,
+   "roundtrip_iou": 1.0,
+   "roundtrip_centroid": [
+    0.0,
+    0.0
+   ],
+   "strict_ok": true,
+   "relaxed_ok": true
+  },
+  {
+   "id": "face09_eyeglow",
+   "sprite": "Face09_FemalePortrait_EyeGlow",
+   "registration_px": 0,
+   "registration_offset": [
+    0,
+    0
+   ],
+   "registration_best_iou": 1.0,
+   "zero_shift_iou": 1.0,
+   "roundtrip_iou": 1.0,
+   "roundtrip_centroid": [
+    0.0,
+    0.0
+   ],
+   "strict_ok": true,
+   "relaxed_ok": true
+  },
+  {
+   "id": "hair07_shadow",
+   "sprite": "Hair_07_Portrait_Female_Shadow",
+   "registration_px": 0,
+   "registration_offset": [
+    0,
+    0
+   ],
+   "registration_best_iou": 0.9982,
+   "zero_shift_iou": 0.9982,
+   "roundtrip_iou": 0.9982,
+   "roundtrip_centroid": [
+    -0.043,
+    -0.039
+   ],
+   "strict_ok": true,
+   "relaxed_ok": true
+  },
+  {
+   "id": "hair07_front",
+   "sprite": "Hair_07_Portrait_Female_Front_Base",
+   "registration_px": 0,
+   "registration_offset": [
+    0,
+    0
+   ],
+   "registration_best_iou": 1.0,
+   "zero_shift_iou": 1.0,
+   "roundtrip_iou": 1.0,
+   "roundtrip_centroid": [
+    0.0,
+    0.0
+   ],
+   "strict_ok": true,
+   "relaxed_ok": true
+  },
+  {
+   "id": "hair07_glow",
+   "sprite": "Hair_07_Portrait_Female_Glow",
+   "registration_px": 0,
+   "registration_offset": [
+    0,
+    0
+   ],
+   "registration_best_iou": 1.0,
+   "zero_shift_iou": 1.0,
+   "roundtrip_iou": 1.0,
+   "roundtrip_centroid": [
+    0.0,
+    0.0
+   ],
+   "strict_ok": true,
+   "relaxed_ok": true
+  },
+  {
+   "id": "priest_body",
+   "sprite": "PriestFemalePortrait",
+   "registration_px": 0,
+   "registration_offset": [
+    0,
+    0
+   ],
+   "registration_best_iou": 1.0,
+   "zero_shift_iou": 1.0,
+   "roundtrip_iou": 1.0,
+   "roundtrip_centroid": [
+    0.006,
+    -0.0
+   ],
+   "strict_ok": true,
+   "relaxed_ok": true
+  },
+  {
+   "id": "priest_skinbase",
+   "sprite": "PriestFemalePortrait_SkinColorBase",
+   "registration_px": 0,
+   "registration_offset": [
+    0,
+    0
+   ],
+   "registration_best_iou": 1.0,
+   "zero_shift_iou": 1.0,
+   "roundtrip_iou": 1.0,
+   "roundtrip_centroid": [
+    0.0,
+    0.0
+   ],
+   "strict_ok": true,
+   "relaxed_ok": true
+  },
+  {
+   "id": "priest_skinshade",
+   "sprite": "PriestFemalePortrait_SkinColorShade",
+   "registration_px": 0,
+   "registration_offset": [
+    0,
+    0
+   ],
+   "registration_best_iou": 0.9983,
+   "zero_shift_iou": 0.9983,
+   "roundtrip_iou": 0.9983,
+   "roundtrip_centroid": [
+    -0.264,
+    -0.055
+   ],
+   "strict_ok": true,
+   "relaxed_ok": true
+  }
+ ],
+ "art_profile_ok": true,
+ "strict": {
+  "ok": true,
+  "errors": 0,
+  "warnings": 0,
+  "codes": [],
+  "error_list": []
+ },
+ "relaxed": {
+  "ok": true,
+  "registration_px": 5,
+  "roundtrip_iou": 0.95,
+  "art_profile_ok": true,
+  "non_art_errors": [],
+  "waived_art_errors": [],
+  "waived_count": 0
+ }
+}

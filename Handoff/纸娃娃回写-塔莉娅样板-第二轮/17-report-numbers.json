@@ -1,0 +1,2969 @@
+{
+ "baseline": {
+  "payload_manifest": {
+   "path": "F:\\Program Files\\Steam\\steamapps\\common\\Our Adventurer Guild\\GuildRepaint\\tools\\payload\\manifest.json",
+   "sha256": "ddca8fdbb00a04c9163a40587b1244d5a8fe4de0b6aaea17d38324c16d28950b",
+   "size": 115405
+  },
+  "stages_json": {
+   "path": "F:\\Program Files\\Steam\\steamapps\\common\\Our Adventurer Guild\\GuildRepaint\\tools\\stages.json",
+   "sha256": "da037c1b3b1bc6866e6a2a1f26490089eb366432f4f5127aef878f025b0a8645",
+   "size": 1184
+  },
+  "state_base_snapshot": {
+   "path": "F:\\dsh-tmp\\portrait-integrate\\work\\state-base\\state-snapshot.json",
+   "sha256": "f2491600277c20f1e9e53f70f085fdb504142632af7761ede6224f1d145da006",
+   "size": 2437
+  }
+ },
+ "bases": {
+  "targets": {
+   "face": {
+    "base_kind": "face_composite_nohair",
+    "work": [
+     832,
+     704
+    ],
+    "source_file": "F:\\dsh-tmp\\paperdoll-parts02\\bases\\face-source.png",
+    "source_sha256": "6751d0f12d6935bef6b547d5ad7ad76bb10f1d54e8e9e8d3b7e811287bdbf774",
+    "source_pixels_sha256": "b3901fc4f8e11821c40f1c871792ff8e92574455c28241c477b57682610ba535",
+    "base_file": "F:\\dsh-tmp\\paperdoll-parts02\\bases\\face-base.png",
+    "base_sha256": "8b25af5e3263e3373ca6e76dfc095c2a12917f1f52ca03cc9426e9ad9f75d4cf",
+    "working_size": [
+     832,
+     704
+    ],
+    "key": "magenta",
+    "key_rgb": [
+     255,
+     0,
+     255
+    ],
+    "subject_ratio": 0.9391,
+    "mean_abs_delta_key_vs_subject": 100.6,
+    "stretch": {
+     "from": [
+      199,
+      168
+     ],
+     "to": [
+      832,
+      704
+     ],
+     "aspect_delta": 0.0027
+    },
+    "canvas_box": [
+     516,
+     465,
+     199,
+     168
+    ],
+    "crop_size": [
+     199,
+     168
+    ]
+   },
+   "hair": {
+    "base_kind": "hair_front_layer",
+    "work": [
+     768,
+     768
+    ],
+    "source_file": "F:\\dsh-tmp\\paperdoll-parts02\\originals\\hair07_front.png",
+    "source_sha256": "cfe8e39dfd5f58eb79e1e6f0b74732e08670a54fe06fe1a5d3b01943eb703653",
+    "base_file": "F:\\dsh-tmp\\paperdoll-parts02\\bases\\hair-base.png",
+    "base_sha256": "a389410b6dbf9ee5d17815756dbf6d98dcdb2707b05c11f7ef7ee50553aa464b",
+    "working_size": [
+     768,
+     768
+    ],
+    "key": "magenta",
+    "key_rgb": [
+     255,
+     0,
+     255
+    ],
+    "subject_ratio": 0.3735,
+    "mean_abs_delta_key_vs_subject": 110.8,
+    "stretch": {
+     "from": [
+      303,
+      298
+     ],
+     "to": [
+      768,
+      768
+     ],
+     "aspect_delta": 0.0168
+    }
+   },
+   "body": {
+    "base_kind": "body_layer",
+    "work": [
+     1024,
+     1216
+    ],
+    "source_file": "F:\\dsh-tmp\\paperdoll-parts02\\originals\\priest_body.png",
+    "source_sha256": "6af3c9c61239d4d7439c060dbc1dc305217fcbd7b7823d7ff4a2bb17b93ad10f",
+    "base_file": "F:\\dsh-tmp\\paperdoll-parts02\\bases\\body-base.png",
+    "base_sha256": "bb3fcacde174c05e88aa0aef430aaa072deae0d73f7d8a5559f06744de9605b2",
+    "working_size": [
+     1024,
+     1216
+    ],
+    "key": "green",
+    "key_rgb": [
+     0,
+     200,
+     0
+    ],
+    "subject_ratio": 0.3481,
+    "mean_abs_delta_key_vs_subject": 123.8,
+    "stretch": {
+     "from": [
+      1020,
+      1211
+     ],
+     "to": [
+      1024,
+      1216
+     ],
+     "aspect_delta": 0.0002
+    }
+   }
+  },
+  "slots": {
+   "face09_facebase": {
+    "slot": "face.lineart",
+    "group": "face",
+    "mode": "gray",
+    "sprite": "Face09_FemalePortrait_Base",
+    "sprite_path_id": 1914,
+    "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+    "page_path_id": 95,
+    "rect": [
+     0.08,
+     0.08,
+     198.9,
+     167.85
+    ],
+    "canvas_box": [
+     516,
+     465,
+     199,
+     168
+    ],
+    "tight": [
+     199,
+     168
+    ],
+    "opaque_pixels": 2492,
+    "soft_alpha_pixels": 1348,
+    "alpha_bbox": [
+     2,
+     2,
+     196,
+     166
+    ],
+    "alpha_mean": 0.0573,
+    "sha256": "63577f940a59fd82cde48acb1d00ba4ea02153d4cb1d9683ecc7b10b1c0ceaba",
+    "pixels_sha256": "77995a5d8c1891a774f8360de214fb024f253016872d0ff21c28a88d4aaccebb",
+    "clean_game_identical": false
+   },
+   "face09_eyewhite": {
+    "slot": "face.eye_white",
+    "group": "face",
+    "mode": "white",
+    "sprite": "Face09_Female_EyeWhiteBase",
+    "sprite_path_id": 1832,
+    "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+    "page_path_id": 95,
+    "rect": [
+     0.03,
+     172.03,
+     169.93,
+     56.9
+    ],
+    "canvas_box": [
+     538,
+     504,
+     170,
+     57
+    ],
+    "tight": [
+     170,
+     57
+    ],
+    "opaque_pixels": 3479,
+    "soft_alpha_pixels": 504,
+    "alpha_bbox": [
+     2,
+     2,
+     168,
+     55
+    ],
+    "alpha_mean": 0.3367,
+    "sha256": "4fb16f428a89d468b9e4d4afbf501989284ee7222ab1a3c72797158817f53a5c",
+    "pixels_sha256": "f9e554088897c93f734919a07795fce5821c927fc51e4fe218adbb75803f9f2c",
+    "clean_game_identical": false
+   },
+   "face09_eyecolor": {
+    "slot": "face.eye_color",
+    "group": "face",
+    "mode": "gray",
+    "sprite": "Face09_Female_EyeColor",
+    "sprite_path_id": 1417,
+    "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+    "page_path_id": 95,
+    "rect": [
+     0.08,
+     233.03,
+     136.85,
+     47.9
+    ],
+    "canvas_box": [
+     558,
+     509,
+     137,
+     48
+    ],
+    "tight": [
+     137,
+     48
+    ],
+    "opaque_pixels": 1556,
+    "soft_alpha_pixels": 119,
+    "alpha_bbox": [
+     2,
+     2,
+     134,
+     46
+    ],
+    "alpha_mean": 0.227,
+    "sha256": "1db0fdf89b602bbde450e3c81516e88a34c4ccd00e30e137b5668ae86e37c741",
+    "pixels_sha256": "ac672095317ad2010223690727773b119b11fb905b227460b86ba79ce747ca46",
+    "clean_game_identical": false
+   },
+   "face09_eyeglow": {
+    "slot": "face.eye_glow",
+    "group": "face",
+    "mode": "white",
+    "sprite": "Face09_FemalePortrait_EyeGlow",
+    "sprite_path_id": 2076,
+    "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+    "page_path_id": 95,
+    "rect": [
+     0.08,
+     285.03,
+     135.85,
+     19.95
+    ],
+    "canvas_box": [
+     550,
+     526,
+     136,
+     20
+    ],
+    "tight": [
+     136,
+     20
+    ],
+    "opaque_pixels": 182,
+    "soft_alpha_pixels": 128,
+    "alpha_bbox": [
+     2,
+     2,
+     134,
+     18
+    ],
+    "alpha_mean": 0.0428,
+    "sha256": "1e519eeb8f0a1def0000fafb90f1d7565ccd9992d35f1e3ac365ee37fdd2c673",
+    "pixels_sha256": "30e08b08b3b623677287c5978a1d487cb30f838ee71af06aad614e0d5f3ee515",
+    "clean_game_identical": false
+   },
+   "hair07_front": {
+    "slot": "hair.front_base",
+    "group": "hair",
+    "mode": "gray",
+    "sprite": "Hair_07_Portrait_Female_Front_Base",
+    "sprite_path_id": 1220,
+    "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+    "page_path_id": 91,
+    "rect": [
+     0.08,
+     302.08,
+     302.85,
+     297.85
+    ],
+    "canvas_box": [
+     304,
+     242,
+     303,
+     298
+    ],
+    "tight": [
+     303,
+     298
+    ],
+    "opaque_pixels": 33557,
+    "soft_alpha_pixels": 2238,
+    "alpha_bbox": [
+     3,
+     2,
+     301,
+     296
+    ],
+    "alpha_mean": 0.3593,
+    "sha256": "cfe8e39dfd5f58eb79e1e6f0b74732e08670a54fe06fe1a5d3b01943eb703653",
+    "pixels_sha256": "a5548dbea19220f3993be13581a313d5668d4297f18391af170c6e1cd5645222",
+    "clean_game_identical": false
+   },
+   "hair07_shadow": {
+    "slot": "hair.front_shadow",
+    "group": "hair",
+    "mode": "white",
+    "sprite": "Hair_07_Portrait_Female_Shadow",
+    "sprite_path_id": 1441,
+    "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+    "page_path_id": 91,
+    "rect": [
+     307.04,
+     0.08,
+     185.93,
+     109.87
+    ],
+    "canvas_box": [
+     378,
+     310,
+     186,
+     110
+    ],
+    "tight": [
+     186,
+     110
+    ],
+    "opaque_pixels": 1834,
+    "soft_alpha_pixels": 977,
+    "alpha_bbox": [
+     2,
+     3,
+     183,
+     108
+    ],
+    "alpha_mean": 0.0664,
+    "sha256": "792d2a410741122fde2a669c5672f2fab2fd33ecbad4cdf1fd1d25f40e5227b2",
+    "pixels_sha256": "62171b99302334d95071ac67d884a61023b39c75514788650e8c48ee97ff72aa",
+    "clean_game_identical": false
+   },
+   "hair07_glow": {
+    "slot": "hair.front_glow",
+    "group": "hair",
+    "mode": "white",
+    "sprite": "Hair_07_Portrait_Female_Glow",
+    "sprite_path_id": 1863,
+    "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+    "page_path_id": 91,
+    "rect": [
+     0.04,
+     604.08,
+     294.88,
+     128.85
+    ],
+    "canvas_box": [
+     311,
+     279,
+     295,
+     129
+    ],
+    "tight": [
+     295,
+     129
+    ],
+    "opaque_pixels": 944,
+    "soft_alpha_pixels": 805,
+    "alpha_bbox": [
+     2,
+     3,
+     293,
+     127
+    ],
+    "alpha_mean": 0.0134,
+    "sha256": "ca360df478b99c811f84c73073748199acea31dbfb064807a39a25e729a65b78",
+    "pixels_sha256": "53866d0cec2918951650b6e3bb7969e35f60f9746840c13a68ce952d177a9a91",
+    "clean_game_identical": false
+   },
+   "priest_body": {
+    "slot": "class.body",
+    "group": "body",
+    "mode": "none",
+    "sprite": "PriestFemalePortrait",
+    "sprite_path_id": 2826,
+    "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "page_path_id": 223,
+    "rect": [
+     0.08,
+     0.0,
+     1019.85,
+     1210.92
+    ],
+    "canvas_box": [
+     175,
+     89,
+     1020,
+     1211
+    ],
+    "tight": [
+     1020,
+     1211
+    ],
+    "opaque_pixels": 428318,
+    "soft_alpha_pixels": 11236,
+    "alpha_bbox": [
+     2,
+     2,
+     1017,
+     1211
+    ],
+    "alpha_mean": 0.3425,
+    "sha256": "6af3c9c61239d4d7439c060dbc1dc305217fcbd7b7823d7ff4a2bb17b93ad10f",
+    "pixels_sha256": "65c0088129d85b66bbcb7a4e2a7ea696021365c4b4cd02e0792f6b6813b8ef7f",
+    "clean_game_identical": true
+   },
+   "priest_skinbase": {
+    "slot": "class.skin_base",
+    "group": "body",
+    "mode": "white",
+    "sprite": "PriestFemalePortrait_SkinColorBase",
+    "sprite_path_id": 3009,
+    "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "page_path_id": 245,
+    "rect": [
+     789.08,
+     1025.08,
+     477.85,
+     508.89
+    ],
+    "canvas_box": [
+     489,
+     495,
+     478,
+     509
+    ],
+    "tight": [
+     478,
+     509
+    ],
+    "opaque_pixels": 41339,
+    "soft_alpha_pixels": 1468,
+    "alpha_bbox": [
+     2,
+     2,
+     476,
+     507
+    ],
+    "alpha_mean": 0.1672,
+    "sha256": "1150c30b782cea539dd59440365c5fe1cc93b4cabc986a76e468475317a65e43",
+    "pixels_sha256": "90bb39d87d0c560c6597f7539d2c72463eea36045de8814edd5dd9e92d1471df",
+    "clean_game_identical": true
+   },
+   "priest_skinshade": {
+    "slot": "class.skin_shade",
+    "group": "body",
+    "mode": "white",
+    "sprite": "PriestFemalePortrait_SkinColorShade",
+    "sprite_path_id": 3501,
+    "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "page_path_id": 245,
+    "rect": [
+     1275.03,
+     1025.08,
+     475.9,
+     507.89
+    ],
+    "canvas_box": [
+     490,
+     496,
+     476,
+     508
+    ],
+    "tight": [
+     476,
+     508
+    ],
+    "opaque_pixels": 16061,
+    "soft_alpha_pixels": 5218,
+    "alpha_bbox": [
+     2,
+     2,
+     474,
+     506
+    ],
+    "alpha_mean": 0.0522,
+    "sha256": "56739221617fcbce4e13b0a6d7f1ad1b916edb897d3bfba6ba9c50d7673f74eb",
+    "pixels_sha256": "c3a6824afcf066d139a5fd22d3540a87903519cd398ff31c3e2c384630e8da35",
+    "clean_game_identical": true
+   }
+  }
+ },
+ "spec": {
+  "targets": {
+   "face": {
+    "work": [
+     832,
+     704
+    ],
+    "denoise": 0.45,
+    "base": "bases/face-base.png",
+    "positive": [
+     "masterpiece, best quality, very aesthetic, absurdres, newest, 1girl, solo, anime face close-up, front view, looking at viewer, symmetrical eyes, sharp eyes, thick upper eyeliner, small closed mouth, pale skin, teal eyes, no hair, bald, no bangs, cel shading, flat colors, clean lineart, dark warm brown outlines, simple background, solid magenta background",
+     "detailed eyelashes, clean eye shape, soft blush, subtle nose line, defined chin, flat anime face, hisamitsu style"
+    ],
+    "negative_extra": "hair, bangs, long hair, hair over face, monochrome, greyscale, gradient shading, half face, cropped face, painting, scenery, eyes closed, one eye"
+   },
+   "hair": {
+    "work": [
+     768,
+     768
+    ],
+    "denoise": 0.55,
+    "base": "bases/hair-base.png",
+    "positive": [
+     "masterpiece, best quality, very aesthetic, absurdres, newest, short bob hair, chin-length bob, side-swept fringe, silver-grey hair, grey hair, isolated hair, wig, no head, no face, no skin, no body, front view, cel shading, flat colors, clean lineart, dark warm brown outlines, simple background, solid magenta background",
+     "soft hair strands, layered bob, hair highlights, clean silhouette, floating hair, no neck"
+    ],
+    "negative_extra": "long hair, flowing hair, very long hair, face, head, skin, body, neck, ears, white background, transparent background, outline only, empty fill, helmet"
+   },
+   "body": {
+    "work": [
+     1024,
+     1216
+    ],
+    "denoise": 0.42,
+    "base": "bases/body-base.png",
+    "positive": [
+     "masterpiece, best quality, very aesthetic, absurdres, newest, 1girl, solo, upper body, white and gold cleric robe, holy staff, gold trim, blue lining, white mantle, pale skin, cel shading, flat colors, clean lineart, dark warm brown outlines, warm upper-left key light, cool violet shadows, simple background, solid green background",
+     "priest vestments, gold embroidery, flowing white robe, staff with gold cross, slender arm, clean drapery folds"
+    ],
+    "negative_extra": "head, face, eyes, hair, full body, legs, feet, chibi, bad hands, extra digits, helmet, armor"
+   }
+  },
+  "slots": {
+   "face.lineart": {
+    "target": "face",
+    "denoise": 0.45,
+    "alpha": "original lineart alpha (shape-locked)",
+    "rgb": "pure black ink (original layer is a black ink mask; shape+ink locked)"
+   },
+   "face.eye_white": {
+    "target": "face",
+    "denoise": 0.45,
+    "alpha": "original sclera alpha (shape-locked)",
+    "rgb": "forced 255 (white mask)"
+   },
+   "face.eye_color": {
+    "target": "face",
+    "denoise": 0.45,
+    "alpha": "original iris alpha (shape/proportion locked)",
+    "rgb": "generated luma inside iris, tone-matched"
+   },
+   "face.eye_glow": {
+    "target": "face",
+    "denoise": 0.45,
+    "alpha": "original glow alpha (shape-locked)",
+    "rgb": "forced 255 (white mask)"
+   },
+   "hair.front_base": {
+    "target": "hair",
+    "denoise": 0.55,
+    "alpha": "original hair alpha (shape-locked)",
+    "rgb": "generated luma, tone-matched"
+   },
+   "hair.front_shadow": {
+    "target": "hair",
+    "denoise": 0.55,
+    "alpha": "original shadow alpha x generated darkness (>=0.7 floor)",
+    "rgb": "forced 255 (white mask)"
+   },
+   "hair.front_glow": {
+    "target": "hair",
+    "denoise": 0.55,
+    "alpha": "original glow alpha x generated brightness (>=0.7 floor)",
+    "rgb": "forced 255 (white mask)"
+   },
+   "class.body": {
+    "target": "body",
+    "denoise": 0.42,
+    "alpha": "original body alpha (silhouette locked)",
+    "rgb": "generated colour"
+   },
+   "class.skin_base": {
+    "target": "body",
+    "denoise": 0.42,
+    "alpha": "original skin mask intersect original (exact)",
+    "rgb": "forced 255 (white mask)"
+   },
+   "class.skin_shade": {
+    "target": "body",
+    "denoise": 0.42,
+    "alpha": "original shade mask (subset of base, exact)",
+    "rgb": "forced 255 (white mask)"
+   }
+  },
+  "negative_common": "lowres, worst quality, low quality, bad anatomy, watermark, signature, text, logo, photorealistic, 3d render, oil painting, sketch, messy lines, multiple views, duplicate, oversaturated neon, pure black outlines, gradient background, scenery",
+  "model": "animagine-xl-4.0.safetensors",
+  "steps": 28,
+  "cfg": 6.5,
+  "sampler": "dpmpp_2m",
+  "scheduler": "karras",
+  "clip_skip": 2
+ },
+ "gen": [
+  {
+   "target": "face",
+   "candidate": 1,
+   "seed": 1960693068,
+   "denoise": 0.45,
+   "work": [
+    832,
+    704
+   ],
+   "size": [
+    832,
+    704
+   ],
+   "elapsed_s": 318.5,
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\gen\\face\\candidate-1.png",
+   "sha256": "fce6d314a0a98a4742e1bc38c42b1ab35426cfb6e882f0e082190e17fa5af310",
+   "model": "animagine-xl-4.0.safetensors",
+   "steps": 28,
+   "cfg": 6.5,
+   "sampler": "dpmpp_2m",
+   "scheduler": "karras",
+   "clip_skip": 2,
+   "base": "bases/face-base.png",
+   "positive": [
+    "masterpiece, best quality, very aesthetic, absurdres, newest, 1girl, solo, anime face close-up, front view, looking at viewer, symmetrical eyes, sharp eyes, thick upper eyeliner, small closed mouth",
+    "pale skin, teal eyes, no hair, bald, no bangs, cel shading, flat colors, clean lineart, dark warm brown outlines, simple background, solid magenta background",
+    "detailed eyelashes, clean eye shape, soft blush, subtle nose line, defined chin, flat anime face, hisamitsu style"
+   ],
+   "negative": "lowres, worst quality, low quality, bad anatomy, watermark, signature, text, logo, photorealistic, 3d render, oil painting, sketch, messy lines, multiple views, duplicate, oversaturated neon, pure black outlines, gradient background, scenery, hair, bangs, long hair, hair over face, monochrome, greyscale, gradient shading, half face, cropped face, painting, scenery, eyes closed, one eye",
+   "at": "2026-12-09T05:30:54"
+  },
+  {
+   "target": "hair",
+   "candidate": 1,
+   "seed": 1899982341,
+   "denoise": 0.55,
+   "work": [
+    768,
+    768
+   ],
+   "size": [
+    768,
+    768
+   ],
+   "elapsed_s": 90.2,
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\gen\\hair\\candidate-1.png",
+   "sha256": "382a85cdca0f0aab076e5f476e68f01fd422013d1eecda8ff395803646688b7c",
+   "model": "animagine-xl-4.0.safetensors",
+   "steps": 28,
+   "cfg": 6.5,
+   "sampler": "dpmpp_2m",
+   "scheduler": "karras",
+   "clip_skip": 2,
+   "base": "bases/hair-base.png",
+   "positive": [
+    "masterpiece, best quality, very aesthetic, absurdres, newest, short bob hair, chin-length bob, side-swept fringe, silver-grey hair, grey hair, isolated hair, wig, no head, no face, no skin, no body",
+    "front view, cel shading, flat colors, clean lineart, dark warm brown outlines, simple background, solid magenta background",
+    "soft hair strands, layered bob, hair highlights, clean silhouette, floating hair, no neck"
+   ],
+   "negative": "lowres, worst quality, low quality, bad anatomy, watermark, signature, text, logo, photorealistic, 3d render, oil painting, sketch, messy lines, multiple views, duplicate, oversaturated neon, pure black outlines, gradient background, scenery, long hair, flowing hair, very long hair, face, head, skin, body, neck, ears, white background, transparent background, outline only, empty fill, helmet",
+   "at": "2026-12-09T05:33:24"
+  },
+  {
+   "target": "body",
+   "candidate": 1,
+   "seed": 2015025967,
+   "denoise": 0.55,
+   "work": [
+    1024,
+    1216
+   ],
+   "size": [
+    1024,
+    1216
+   ],
+   "elapsed_s": 192.2,
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\gen\\body\\candidate-1.png",
+   "sha256": "d493b37764a47fe71f32776ae6b917b788f1b6e46b23c6e49b2bfa00637b934e",
+   "model": "animagine-xl-4.0.safetensors",
+   "steps": 28,
+   "cfg": 6.5,
+   "sampler": "dpmpp_2m",
+   "scheduler": "karras",
+   "clip_skip": 2,
+   "base": "bases/body-base.png",
+   "positive": [
+    "masterpiece, best quality, very aesthetic, absurdres, newest, 1girl, solo, upper body, white and gold cleric robe, holy staff, gold trim, blue lining, white mantle, pale skin, cel shading, flat colors",
+    "clean lineart, dark warm brown outlines, warm upper-left key light, cool violet shadows, simple background, solid green background",
+    "priest vestments, gold embroidery, flowing white robe, staff with gold cross, slender arm, clean drapery folds"
+   ],
+   "negative": "lowres, worst quality, low quality, bad anatomy, watermark, signature, text, logo, photorealistic, 3d render, oil painting, sketch, messy lines, multiple views, duplicate, oversaturated neon, pure black outlines, gradient background, scenery, head, face, eyes, hair, full body, legs, feet, chibi, bad hands, extra digits, helmet, armor",
+   "at": "2026-12-09T05:37:37"
+  },
+  {
+   "target": "face",
+   "candidate": 2,
+   "seed": 1960797797,
+   "denoise": 0.45,
+   "work": [
+    832,
+    704
+   ],
+   "size": [
+    832,
+    704
+   ],
+   "elapsed_s": 96.2,
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\gen\\face\\candidate-2.png",
+   "sha256": "6ff90c7c8974e64ec40074a34bff66250093e21b1beba9cf447caa867d84db54",
+   "model": "animagine-xl-4.0.safetensors",
+   "steps": 28,
+   "cfg": 6.5,
+   "sampler": "dpmpp_2m",
+   "scheduler": "karras",
+   "clip_skip": 2,
+   "base": "bases/face-base.png",
+   "positive": [
+    "masterpiece, best quality, very aesthetic, absurdres, newest, 1girl, solo, anime face close-up, front view, looking at viewer, symmetrical eyes, sharp eyes, thick upper eyeliner, small closed mouth",
+    "pale skin, teal eyes, no hair, bald, no bangs, cel shading, flat colors, clean lineart, dark warm brown outlines, simple background, solid magenta background",
+    "detailed eyelashes, clean eye shape, soft blush, subtle nose line, defined chin, flat anime face, hisamitsu style"
+   ],
+   "negative": "lowres, worst quality, low quality, bad anatomy, watermark, signature, text, logo, photorealistic, 3d render, oil painting, sketch, messy lines, multiple views, duplicate, oversaturated neon, pure black outlines, gradient background, scenery, hair, bangs, long hair, hair over face, monochrome, greyscale, gradient shading, half face, cropped face, painting, scenery, eyes closed, one eye",
+   "at": "2026-12-09T05:40:13"
+  },
+  {
+   "target": "hair",
+   "candidate": 2,
+   "seed": 1900087070,
+   "denoise": 0.55,
+   "work": [
+    768,
+    768
+   ],
+   "size": [
+    768,
+    768
+   ],
+   "elapsed_s": 90.4,
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\gen\\hair\\candidate-2.png",
+   "sha256": "258878839effb05d152c3e8b9cfab78eef7b35a858e6cabd0a9ebdc44d6d109b",
+   "model": "animagine-xl-4.0.safetensors",
+   "steps": 28,
+   "cfg": 6.5,
+   "sampler": "dpmpp_2m",
+   "scheduler": "karras",
+   "clip_skip": 2,
+   "base": "bases/hair-base.png",
+   "positive": [
+    "masterpiece, best quality, very aesthetic, absurdres, newest, short bob hair, chin-length bob, side-swept fringe, silver-grey hair, grey hair, isolated hair, wig, no head, no face, no skin, no body",
+    "front view, cel shading, flat colors, clean lineart, dark warm brown outlines, simple background, solid magenta background",
+    "soft hair strands, layered bob, hair highlights, clean silhouette, floating hair, no neck"
+   ],
+   "negative": "lowres, worst quality, low quality, bad anatomy, watermark, signature, text, logo, photorealistic, 3d render, oil painting, sketch, messy lines, multiple views, duplicate, oversaturated neon, pure black outlines, gradient background, scenery, long hair, flowing hair, very long hair, face, head, skin, body, neck, ears, white background, transparent background, outline only, empty fill, helmet",
+   "at": "2026-12-09T05:42:44"
+  },
+  {
+   "target": "body",
+   "candidate": 2,
+   "seed": 2015130696,
+   "denoise": 0.55,
+   "work": [
+    1024,
+    1216
+   ],
+   "size": [
+    1024,
+    1216
+   ],
+   "elapsed_s": 192.6,
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\gen\\body\\candidate-2.png",
+   "sha256": "bf325fa4f1b38c99a6c12d6fe7ccd3648c03018154b0f25fdd7d2e446c348e17",
+   "model": "animagine-xl-4.0.safetensors",
+   "steps": 28,
+   "cfg": 6.5,
+   "sampler": "dpmpp_2m",
+   "scheduler": "karras",
+   "clip_skip": 2,
+   "base": "bases/body-base.png",
+   "positive": [
+    "masterpiece, best quality, very aesthetic, absurdres, newest, 1girl, solo, upper body, white and gold cleric robe, holy staff, gold trim, blue lining, white mantle, pale skin, cel shading, flat colors",
+    "clean lineart, dark warm brown outlines, warm upper-left key light, cool violet shadows, simple background, solid green background",
+    "priest vestments, gold embroidery, flowing white robe, staff with gold cross, slender arm, clean drapery folds"
+   ],
+   "negative": "lowres, worst quality, low quality, bad anatomy, watermark, signature, text, logo, photorealistic, 3d render, oil painting, sketch, messy lines, multiple views, duplicate, oversaturated neon, pure black outlines, gradient background, scenery, head, face, eyes, hair, full body, legs, feet, chibi, bad hands, extra digits, helmet, armor",
+   "at": "2026-12-09T05:46:57"
+  },
+  {
+   "target": "face",
+   "candidate": 3,
+   "seed": 1960902526,
+   "denoise": 0.45,
+   "work": [
+    832,
+    704
+   ],
+   "size": [
+    832,
+    704
+   ],
+   "elapsed_s": 91.6,
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\gen\\face\\candidate-3.png",
+   "sha256": "55edb17b52738af68720bbce1e4bae5197e5f3dd23174f9247eed267e7bb46b7",
+   "model": "animagine-xl-4.0.safetensors",
+   "steps": 28,
+   "cfg": 6.5,
+   "sampler": "dpmpp_2m",
+   "scheduler": "karras",
+   "clip_skip": 2,
+   "base": "bases/face-base.png",
+   "positive": [
+    "masterpiece, best quality, very aesthetic, absurdres, newest, 1girl, solo, anime face close-up, front view, looking at viewer, symmetrical eyes, sharp eyes, thick upper eyeliner, small closed mouth",
+    "pale skin, teal eyes, no hair, bald, no bangs, cel shading, flat colors, clean lineart, dark warm brown outlines, simple background, solid magenta background",
+    "detailed eyelashes, clean eye shape, soft blush, subtle nose line, defined chin, flat anime face, hisamitsu style"
+   ],
+   "negative": "lowres, worst quality, low quality, bad anatomy, watermark, signature, text, logo, photorealistic, 3d render, oil painting, sketch, messy lines, multiple views, duplicate, oversaturated neon, pure black outlines, gradient background, scenery, hair, bangs, long hair, hair over face, monochrome, greyscale, gradient shading, half face, cropped face, painting, scenery, eyes closed, one eye",
+   "at": "2026-12-09T05:49:29"
+  },
+  {
+   "target": "hair",
+   "candidate": 3,
+   "seed": 1900191799,
+   "denoise": 0.55,
+   "work": [
+    768,
+    768
+   ],
+   "size": [
+    768,
+    768
+   ],
+   "elapsed_s": 91.9,
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\gen\\hair\\candidate-3.png",
+   "sha256": "e677c58268ef0661e5681c2de630dda5e8fd8c65c94da214e989be2499d768de",
+   "model": "animagine-xl-4.0.safetensors",
+   "steps": 28,
+   "cfg": 6.5,
+   "sampler": "dpmpp_2m",
+   "scheduler": "karras",
+   "clip_skip": 2,
+   "base": "bases/hair-base.png",
+   "positive": [
+    "masterpiece, best quality, very aesthetic, absurdres, newest, short bob hair, chin-length bob, side-swept fringe, silver-grey hair, grey hair, isolated hair, wig, no head, no face, no skin, no body",
+    "front view, cel shading, flat colors, clean lineart, dark warm brown outlines, simple background, solid magenta background",
+    "soft hair strands, layered bob, hair highlights, clean silhouette, floating hair, no neck"
+   ],
+   "negative": "lowres, worst quality, low quality, bad anatomy, watermark, signature, text, logo, photorealistic, 3d render, oil painting, sketch, messy lines, multiple views, duplicate, oversaturated neon, pure black outlines, gradient background, scenery, long hair, flowing hair, very long hair, face, head, skin, body, neck, ears, white background, transparent background, outline only, empty fill, helmet",
+   "at": "2026-12-09T05:52:01"
+  },
+  {
+   "target": "body",
+   "candidate": 3,
+   "seed": 2015235425,
+   "denoise": 0.55,
+   "work": [
+    1024,
+    1216
+   ],
+   "size": [
+    1024,
+    1216
+   ],
+   "elapsed_s": 192.3,
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\gen\\body\\candidate-3.png",
+   "sha256": "32a01c3526d618c75a5ed4f9a845789fdd524139995e576dac88af8806d5d43c",
+   "model": "animagine-xl-4.0.safetensors",
+   "steps": 28,
+   "cfg": 6.5,
+   "sampler": "dpmpp_2m",
+   "scheduler": "karras",
+   "clip_skip": 2,
+   "base": "bases/body-base.png",
+   "positive": [
+    "masterpiece, best quality, very aesthetic, absurdres, newest, 1girl, solo, upper body, white and gold cleric robe, holy staff, gold trim, blue lining, white mantle, pale skin, cel shading, flat colors",
+    "clean lineart, dark warm brown outlines, warm upper-left key light, cool violet shadows, simple background, solid green background",
+    "priest vestments, gold embroidery, flowing white robe, staff with gold cross, slender arm, clean drapery folds"
+   ],
+   "negative": "lowres, worst quality, low quality, bad anatomy, watermark, signature, text, logo, photorealistic, 3d render, oil painting, sketch, messy lines, multiple views, duplicate, oversaturated neon, pure black outlines, gradient background, scenery, head, face, eyes, hair, full body, legs, feet, chibi, bad hands, extra digits, helmet, armor",
+   "at": "2026-12-09T05:56:17"
+  },
+  {
+   "target": "body_low",
+   "candidate": 1,
+   "seed": 1250192352,
+   "denoise": 0.42,
+   "work": [
+    1024,
+    1216
+   ],
+   "size": [
+    1024,
+    1216
+   ],
+   "elapsed_s": 192.3,
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\gen\\body_low\\candidate-1.png",
+   "sha256": "e15d10b7920345ad4f9219d9a1f683e6f012a8cc1561791d9a58ff026f422713",
+   "model": "animagine-xl-4.0.safetensors",
+   "steps": 28,
+   "cfg": 6.5,
+   "sampler": "dpmpp_2m",
+   "scheduler": "karras",
+   "clip_skip": 2,
+   "base": "bases/body-base.png",
+   "positive": [
+    "masterpiece, best quality, very aesthetic, absurdres, newest, 1girl, solo, upper body, white and gold cleric robe, holy staff, gold trim, blue lining, white mantle, pale skin, cel shading, flat colors",
+    "clean lineart, dark warm brown outlines, warm upper-left key light, cool violet shadows, simple background, solid green background",
+    "priest vestments, gold embroidery, flowing white robe, staff with gold cross, slender arm, clean drapery folds"
+   ],
+   "negative": "lowres, worst quality, low quality, bad anatomy, watermark, signature, text, logo, photorealistic, 3d render, oil painting, sketch, messy lines, multiple views, duplicate, oversaturated neon, pure black outlines, gradient background, scenery, head, face, eyes, hair, full body, legs, feet, chibi, bad hands, extra digits, helmet, armor",
+   "at": "2026-12-09T06:15:32"
+  },
+  {
+   "target": "body_low",
+   "candidate": 2,
+   "seed": 1250297081,
+   "denoise": 0.42,
+   "work": [
+    1024,
+    1216
+   ],
+   "size": [
+    1024,
+    1216
+   ],
+   "elapsed_s": 186.2,
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\gen\\body_low\\candidate-2.png",
+   "sha256": "842c4c407c752f11e7a55a900545fc87d88131604958079d094167cf8d19534b",
+   "model": "animagine-xl-4.0.safetensors",
+   "steps": 28,
+   "cfg": 6.5,
+   "sampler": "dpmpp_2m",
+   "scheduler": "karras",
+   "clip_skip": 2,
+   "base": "bases/body-base.png",
+   "positive": [
+    "masterpiece, best quality, very aesthetic, absurdres, newest, 1girl, solo, upper body, white and gold cleric robe, holy staff, gold trim, blue lining, white mantle, pale skin, cel shading, flat colors",
+    "clean lineart, dark warm brown outlines, warm upper-left key light, cool violet shadows, simple background, solid green background",
+    "priest vestments, gold embroidery, flowing white robe, staff with gold cross, slender arm, clean drapery folds"
+   ],
+   "negative": "lowres, worst quality, low quality, bad anatomy, watermark, signature, text, logo, photorealistic, 3d render, oil painting, sketch, messy lines, multiple views, duplicate, oversaturated neon, pure black outlines, gradient background, scenery, head, face, eyes, hair, full body, legs, feet, chibi, bad hands, extra digits, helmet, armor",
+   "at": "2026-12-09T06:19:38"
+  },
+  {
+   "target": "body_low",
+   "candidate": 3,
+   "seed": 1250401810,
+   "denoise": 0.42,
+   "work": [
+    1024,
+    1216
+   ],
+   "size": [
+    1024,
+    1216
+   ],
+   "elapsed_s": 186.3,
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\gen\\body_low\\candidate-3.png",
+   "sha256": "6359b1bf7f5bb28d34f1cbc0db41ab1ec171e21832eba3fc05747280c06c7859",
+   "model": "animagine-xl-4.0.safetensors",
+   "steps": 28,
+   "cfg": 6.5,
+   "sampler": "dpmpp_2m",
+   "scheduler": "karras",
+   "clip_skip": 2,
+   "base": "bases/body-base.png",
+   "positive": [
+    "masterpiece, best quality, very aesthetic, absurdres, newest, 1girl, solo, upper body, white and gold cleric robe, holy staff, gold trim, blue lining, white mantle, pale skin, cel shading, flat colors",
+    "clean lineart, dark warm brown outlines, warm upper-left key light, cool violet shadows, simple background, solid green background",
+    "priest vestments, gold embroidery, flowing white robe, staff with gold cross, slender arm, clean drapery folds"
+   ],
+   "negative": "lowres, worst quality, low quality, bad anatomy, watermark, signature, text, logo, photorealistic, 3d render, oil painting, sketch, messy lines, multiple views, duplicate, oversaturated neon, pure black outlines, gradient background, scenery, head, face, eyes, hair, full body, legs, feet, chibi, bad hands, extra digits, helmet, armor",
+   "at": "2026-12-09T06:23:45"
+  }
+ ],
+ "post": {
+  "slots": {
+   "face09_facebase": {
+    "slot": "face.lineart",
+    "chosen": "c1",
+    "candidates": {
+     "c1": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_facebase\\candidate-1.png",
+      "sha256": "63577f940a59fd82cde48acb1d00ba4ea02153d4cb1d9683ecc7b10b1c0ceaba",
+      "info": {
+       "rule": "original alpha (shape lock), original ink",
+       "rgb": "pure black ink, identical to original (ink+shape locked)",
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "face.lineart",
+       "mode": "gray",
+       "size": [
+        199,
+        168
+       ],
+       "opaque_pixels": 2487,
+       "alpha_mean": 0.7703,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 0.0,
+       "luma_orig_mean": 0.0,
+       "luma_p05": 0.0,
+       "luma_p95": 0.0,
+       "dark_fraction": 1.0,
+       "orig_dark_fraction": 1.0,
+       "rgb_spread_mean": 0.0,
+       "rgb_mae_vs_original": 0.0
+      },
+      "score": 0.0,
+      "notes": []
+     },
+     "c2": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_facebase\\candidate-2.png",
+      "sha256": "63577f940a59fd82cde48acb1d00ba4ea02153d4cb1d9683ecc7b10b1c0ceaba",
+      "info": {
+       "rule": "original alpha (shape lock), original ink",
+       "rgb": "pure black ink, identical to original (ink+shape locked)",
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "face.lineart",
+       "mode": "gray",
+       "size": [
+        199,
+        168
+       ],
+       "opaque_pixels": 2487,
+       "alpha_mean": 0.7703,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 0.0,
+       "luma_orig_mean": 0.0,
+       "luma_p05": 0.0,
+       "luma_p95": 0.0,
+       "dark_fraction": 1.0,
+       "orig_dark_fraction": 1.0,
+       "rgb_spread_mean": 0.0,
+       "rgb_mae_vs_original": 0.0
+      },
+      "score": 0.0,
+      "notes": []
+     },
+     "c3": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_facebase\\candidate-3.png",
+      "sha256": "63577f940a59fd82cde48acb1d00ba4ea02153d4cb1d9683ecc7b10b1c0ceaba",
+      "info": {
+       "rule": "original alpha (shape lock), original ink",
+       "rgb": "pure black ink, identical to original (ink+shape locked)",
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "face.lineart",
+       "mode": "gray",
+       "size": [
+        199,
+        168
+       ],
+       "opaque_pixels": 2487,
+       "alpha_mean": 0.7703,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 0.0,
+       "luma_orig_mean": 0.0,
+       "luma_p05": 0.0,
+       "luma_p95": 0.0,
+       "dark_fraction": 1.0,
+       "orig_dark_fraction": 1.0,
+       "rgb_spread_mean": 0.0,
+       "rgb_mae_vs_original": 0.0
+      },
+      "score": 0.0,
+      "notes": []
+     }
+    }
+   },
+   "face09_eyewhite": {
+    "slot": "face.eye_white",
+    "chosen": "c1",
+    "candidates": {
+     "c1": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyewhite\\candidate-1.png",
+      "sha256": "4fb16f428a89d468b9e4d4afbf501989284ee7222ab1a3c72797158817f53a5c",
+      "info": {
+       "rule": "original alpha (shape lock)",
+       "rgb": "forced 255 (white mask)",
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "face.eye_white",
+       "mode": "white",
+       "size": [
+        170,
+        57
+       ],
+       "opaque_pixels": 3477,
+       "alpha_mean": 0.9384,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 255.0,
+       "luma_orig_mean": 255.0,
+       "luma_p05": 255.0,
+       "luma_p95": 255.0,
+       "dark_fraction": 0.0,
+       "orig_dark_fraction": 0.0,
+       "rgb_spread_mean": 0.0,
+       "rgb_mae_vs_original": 0.0,
+       "white_fraction": 1.0
+      },
+      "score": 0.0,
+      "notes": []
+     },
+     "c2": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyewhite\\candidate-2.png",
+      "sha256": "4fb16f428a89d468b9e4d4afbf501989284ee7222ab1a3c72797158817f53a5c",
+      "info": {
+       "rule": "original alpha (shape lock)",
+       "rgb": "forced 255 (white mask)",
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "face.eye_white",
+       "mode": "white",
+       "size": [
+        170,
+        57
+       ],
+       "opaque_pixels": 3477,
+       "alpha_mean": 0.9384,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 255.0,
+       "luma_orig_mean": 255.0,
+       "luma_p05": 255.0,
+       "luma_p95": 255.0,
+       "dark_fraction": 0.0,
+       "orig_dark_fraction": 0.0,
+       "rgb_spread_mean": 0.0,
+       "rgb_mae_vs_original": 0.0,
+       "white_fraction": 1.0
+      },
+      "score": 0.0,
+      "notes": []
+     },
+     "c3": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyewhite\\candidate-3.png",
+      "sha256": "4fb16f428a89d468b9e4d4afbf501989284ee7222ab1a3c72797158817f53a5c",
+      "info": {
+       "rule": "original alpha (shape lock)",
+       "rgb": "forced 255 (white mask)",
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "face.eye_white",
+       "mode": "white",
+       "size": [
+        170,
+        57
+       ],
+       "opaque_pixels": 3477,
+       "alpha_mean": 0.9384,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 255.0,
+       "luma_orig_mean": 255.0,
+       "luma_p05": 255.0,
+       "luma_p95": 255.0,
+       "dark_fraction": 0.0,
+       "orig_dark_fraction": 0.0,
+       "rgb_spread_mean": 0.0,
+       "rgb_mae_vs_original": 0.0,
+       "white_fraction": 1.0
+      },
+      "score": 0.0,
+      "notes": []
+     }
+    }
+   },
+   "face09_eyecolor": {
+    "slot": "face.eye_color",
+    "chosen": "c1",
+    "candidates": {
+     "c1": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyecolor\\candidate-1.png",
+      "sha256": "3bce041094387b6fd4725d7a75e61b14254b43efad822888ec0a7d3e823a4318",
+      "info": {
+       "rule": "original alpha (shape lock)",
+       "rgb": "render luma blended 0.55 with original luma, tone matched",
+       "tone": {
+        "tone": "matched to original p1/p99",
+        "target_range": [
+         0.488,
+         1.0
+        ],
+        "source_range": [
+         0.2157,
+         0.9412
+        ]
+       },
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "face.eye_color",
+       "mode": "gray",
+       "size": [
+        137,
+        48
+       ],
+       "opaque_pixels": 1554,
+       "alpha_mean": 0.9604,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 137.7,
+       "luma_orig_mean": 165.2,
+       "luma_p05": 124.0,
+       "luma_p95": 166.0,
+       "dark_fraction": 0.0,
+       "orig_dark_fraction": 0.0,
+       "rgb_spread_mean": 0.0,
+       "rgb_mae_vs_original": 6.62
+      },
+      "score": 8.25,
+      "notes": []
+     },
+     "c2": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyecolor\\candidate-2.png",
+      "sha256": "7d92d054da40255665dd2d84728ca4f2aa40f21976324b0d042779e01034d27d",
+      "info": {
+       "rule": "original alpha (shape lock)",
+       "rgb": "render luma blended 0.55 with original luma, tone matched",
+       "tone": {
+        "tone": "matched to original p1/p99",
+        "target_range": [
+         0.488,
+         1.0
+        ],
+        "source_range": [
+         0.2157,
+         0.9412
+        ]
+       },
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "face.eye_color",
+       "mode": "gray",
+       "size": [
+        137,
+        48
+       ],
+       "opaque_pixels": 1554,
+       "alpha_mean": 0.9604,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 137.7,
+       "luma_orig_mean": 165.2,
+       "luma_p05": 124.0,
+       "luma_p95": 166.0,
+       "dark_fraction": 0.0,
+       "orig_dark_fraction": 0.0,
+       "rgb_spread_mean": 0.0,
+       "rgb_mae_vs_original": 6.62
+      },
+      "score": 8.25,
+      "notes": []
+     },
+     "c3": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyecolor\\candidate-3.png",
+      "sha256": "846e225cc0d60d2b98373a41d01c4ec26cb59d015aebb976ccf024c48a80188a",
+      "info": {
+       "rule": "original alpha (shape lock)",
+       "rgb": "render luma blended 0.55 with original luma, tone matched",
+       "tone": {
+        "tone": "matched to original p1/p99",
+        "target_range": [
+         0.488,
+         1.0
+        ],
+        "source_range": [
+         0.2157,
+         0.9412
+        ]
+       },
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "face.eye_color",
+       "mode": "gray",
+       "size": [
+        137,
+        48
+       ],
+       "opaque_pixels": 1554,
+       "alpha_mean": 0.9604,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 137.7,
+       "luma_orig_mean": 165.2,
+       "luma_p05": 124.0,
+       "luma_p95": 166.0,
+       "dark_fraction": 0.0,
+       "orig_dark_fraction": 0.0,
+       "rgb_spread_mean": 0.0,
+       "rgb_mae_vs_original": 6.62
+      },
+      "score": 8.25,
+      "notes": []
+     }
+    }
+   },
+   "face09_eyeglow": {
+    "slot": "face.eye_glow",
+    "chosen": "c1",
+    "candidates": {
+     "c1": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyeglow\\candidate-1.png",
+      "sha256": "1e519eeb8f0a1def0000fafb90f1d7565ccd9992d35f1e3ac365ee37fdd2c673",
+      "info": {
+       "rule": "original alpha (shape lock)",
+       "rgb": "forced 255 (white mask)",
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "face.eye_glow",
+       "mode": "white",
+       "size": [
+        136,
+        20
+       ],
+       "opaque_pixels": 178,
+       "alpha_mean": 0.6529,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 255.0,
+       "luma_orig_mean": 255.0,
+       "luma_p05": 255.0,
+       "luma_p95": 255.0,
+       "dark_fraction": 0.0,
+       "orig_dark_fraction": 0.0,
+       "rgb_spread_mean": 0.0,
+       "rgb_mae_vs_original": 0.0,
+       "white_fraction": 1.0
+      },
+      "score": 0.0,
+      "notes": []
+     },
+     "c2": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyeglow\\candidate-2.png",
+      "sha256": "1e519eeb8f0a1def0000fafb90f1d7565ccd9992d35f1e3ac365ee37fdd2c673",
+      "info": {
+       "rule": "original alpha (shape lock)",
+       "rgb": "forced 255 (white mask)",
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "face.eye_glow",
+       "mode": "white",
+       "size": [
+        136,
+        20
+       ],
+       "opaque_pixels": 178,
+       "alpha_mean": 0.6529,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 255.0,
+       "luma_orig_mean": 255.0,
+       "luma_p05": 255.0,
+       "luma_p95": 255.0,
+       "dark_fraction": 0.0,
+       "orig_dark_fraction": 0.0,
+       "rgb_spread_mean": 0.0,
+       "rgb_mae_vs_original": 0.0,
+       "white_fraction": 1.0
+      },
+      "score": 0.0,
+      "notes": []
+     },
+     "c3": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyeglow\\candidate-3.png",
+      "sha256": "1e519eeb8f0a1def0000fafb90f1d7565ccd9992d35f1e3ac365ee37fdd2c673",
+      "info": {
+       "rule": "original alpha (shape lock)",
+       "rgb": "forced 255 (white mask)",
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "face.eye_glow",
+       "mode": "white",
+       "size": [
+        136,
+        20
+       ],
+       "opaque_pixels": 178,
+       "alpha_mean": 0.6529,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 255.0,
+       "luma_orig_mean": 255.0,
+       "luma_p05": 255.0,
+       "luma_p95": 255.0,
+       "dark_fraction": 0.0,
+       "orig_dark_fraction": 0.0,
+       "rgb_spread_mean": 0.0,
+       "rgb_mae_vs_original": 0.0,
+       "white_fraction": 1.0
+      },
+      "score": 0.0,
+      "notes": []
+     }
+    }
+   },
+   "hair07_front": {
+    "slot": "hair.front_base",
+    "chosen": "c3",
+    "candidates": {
+     "c1": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_front\\candidate-1.png",
+      "sha256": "186872be983544f61c42eecccc65efa18ce60d3a866550608c49790df6181564",
+      "info": {
+       "rule": "original alpha (shape lock)",
+       "key_bleed_cleaned_px": 281,
+       "rgb": "render luma blended 0.65 with original luma, tone matched",
+       "tone": {
+        "tone": "matched to original p1/p99",
+        "target_range": [
+         0.0,
+         1.0
+        ],
+        "source_range": [
+         0.0,
+         1.0
+        ]
+       },
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "hair.front_base",
+       "mode": "gray",
+       "size": [
+        303,
+        298
+       ],
+       "opaque_pixels": 33536,
+       "alpha_mean": 0.9674,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 177.0,
+       "luma_orig_mean": 177.9,
+       "luma_p05": 27.0,
+       "luma_p95": 254.0,
+       "dark_fraction": 0.1292,
+       "orig_dark_fraction": 0.1285,
+       "rgb_spread_mean": 0.0,
+       "rgb_mae_vs_original": 4.99
+      },
+      "score": 0.27,
+      "notes": []
+     },
+     "c2": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_front\\candidate-2.png",
+      "sha256": "018390087964d14e4a5ffa8a05c6a8d6a0fa7e8052d4a6e9c545802568276fde",
+      "info": {
+       "rule": "original alpha (shape lock)",
+       "key_bleed_cleaned_px": 48,
+       "rgb": "render luma blended 0.65 with original luma, tone matched",
+       "tone": {
+        "tone": "matched to original p1/p99",
+        "target_range": [
+         0.0,
+         1.0
+        ],
+        "source_range": [
+         0.0,
+         1.0
+        ]
+       },
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "hair.front_base",
+       "mode": "gray",
+       "size": [
+        303,
+        298
+       ],
+       "opaque_pixels": 33536,
+       "alpha_mean": 0.9674,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 176.9,
+       "luma_orig_mean": 177.9,
+       "luma_p05": 23.0,
+       "luma_p95": 254.0,
+       "dark_fraction": 0.1404,
+       "orig_dark_fraction": 0.1285,
+       "rgb_spread_mean": 0.0,
+       "rgb_mae_vs_original": 4.81
+      },
+      "score": 0.3,
+      "notes": []
+     },
+     "c3": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_front\\candidate-3.png",
+      "sha256": "8db3333713c5191ed3bcb7de4e4e12e0322abfd483bbacf2a7647abcaa332577",
+      "info": {
+       "rule": "original alpha (shape lock)",
+       "key_bleed_cleaned_px": 234,
+       "rgb": "render luma blended 0.65 with original luma, tone matched",
+       "tone": {
+        "tone": "matched to original p1/p99",
+        "target_range": [
+         0.0,
+         1.0
+        ],
+        "source_range": [
+         0.0,
+         1.0
+        ]
+       },
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "hair.front_base",
+       "mode": "gray",
+       "size": [
+        303,
+        298
+       ],
+       "opaque_pixels": 33536,
+       "alpha_mean": 0.9674,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 178.0,
+       "luma_orig_mean": 177.9,
+       "luma_p05": 28.0,
+       "luma_p95": 254.0,
+       "dark_fraction": 0.1243,
+       "orig_dark_fraction": 0.1285,
+       "rgb_spread_mean": 0.0,
+       "rgb_mae_vs_original": 4.34
+      },
+      "score": 0.03,
+      "notes": []
+     }
+    }
+   },
+   "hair07_shadow": {
+    "slot": "hair.front_shadow",
+    "chosen": "c1",
+    "candidates": {
+     "c1": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_shadow\\candidate-1.png",
+      "sha256": "09cedd6b2961e52dacbf53c5d380fee1ee2cd02ae117b8aff1a15043819fd7ce",
+      "info": {
+       "rule": "original shadow alpha x generated darkness (floor 0.70, core pixels only so the alpha>0.15 silhouette is untouched)",
+       "key_bleed_cleaned_px": 551,
+       "rgb": "forced 255 (white mask)",
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "hair.front_shadow",
+       "mode": "white",
+       "size": [
+        186,
+        110
+       ],
+       "opaque_pixels": 1827,
+       "alpha_mean": 0.6582,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 255.0,
+       "luma_orig_mean": 255.0,
+       "luma_p05": 255.0,
+       "luma_p95": 255.0,
+       "dark_fraction": 0.0,
+       "orig_dark_fraction": 0.0,
+       "rgb_spread_mean": 0.0,
+       "rgb_mae_vs_original": 0.0,
+       "white_fraction": 1.0
+      },
+      "score": 0.0,
+      "notes": []
+     },
+     "c2": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_shadow\\candidate-2.png",
+      "sha256": "d74555f9241c4f05e69efa865dfcfb19256595668359d7bd131bbe59fd39b0d1",
+      "info": {
+       "rule": "original shadow alpha x generated darkness (floor 0.70, core pixels only so the alpha>0.15 silhouette is untouched)",
+       "key_bleed_cleaned_px": 555,
+       "rgb": "forced 255 (white mask)",
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "hair.front_shadow",
+       "mode": "white",
+       "size": [
+        186,
+        110
+       ],
+       "opaque_pixels": 1827,
+       "alpha_mean": 0.6589,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 255.0,
+       "luma_orig_mean": 255.0,
+       "luma_p05": 255.0,
+       "luma_p95": 255.0,
+       "dark_fraction": 0.0,
+       "orig_dark_fraction": 0.0,
+       "rgb_spread_mean": 0.0,
+       "rgb_mae_vs_original": 0.0,
+       "white_fraction": 1.0
+      },
+      "score": 0.0,
+      "notes": []
+     },
+     "c3": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_shadow\\candidate-3.png",
+      "sha256": "b5761b1e0d9e45c14acff90d5ccc5d1fbb967e337cd7965b066ba6f561670468",
+      "info": {
+       "rule": "original shadow alpha x generated darkness (floor 0.70, core pixels only so the alpha>0.15 silhouette is untouched)",
+       "key_bleed_cleaned_px": 557,
+       "rgb": "forced 255 (white mask)",
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "hair.front_shadow",
+       "mode": "white",
+       "size": [
+        186,
+        110
+       ],
+       "opaque_pixels": 1827,
+       "alpha_mean": 0.6571,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 255.0,
+       "luma_orig_mean": 255.0,
+       "luma_p05": 255.0,
+       "luma_p95": 255.0,
+       "dark_fraction": 0.0,
+       "orig_dark_fraction": 0.0,
+       "rgb_spread_mean": 0.0,
+       "rgb_mae_vs_original": 0.0,
+       "white_fraction": 1.0
+      },
+      "score": 0.0,
+      "notes": []
+     }
+    }
+   },
+   "hair07_glow": {
+    "slot": "hair.front_glow",
+    "chosen": "c1",
+    "candidates": {
+     "c1": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_glow\\candidate-1.png",
+      "sha256": "820092de9dc42b2bcb267dab4f4a871b0da33d75cae402081c8423119a3dcaf4",
+      "info": {
+       "rule": "original glow alpha x generated brightness (floor 0.70, core pixels only so the alpha>0.15 silhouette is untouched)",
+       "key_bleed_cleaned_px": 236,
+       "rgb": "forced 255 (white mask)",
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "hair.front_glow",
+       "mode": "white",
+       "size": [
+        295,
+        129
+       ],
+       "opaque_pixels": 927,
+       "alpha_mean": 0.4962,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 255.0,
+       "luma_orig_mean": 255.0,
+       "luma_p05": 255.0,
+       "luma_p95": 255.0,
+       "dark_fraction": 0.0,
+       "orig_dark_fraction": 0.0,
+       "rgb_spread_mean": 0.0,
+       "rgb_mae_vs_original": 0.0,
+       "white_fraction": 1.0
+      },
+      "score": 0.0,
+      "notes": []
+     },
+     "c2": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_glow\\candidate-2.png",
+      "sha256": "d81ad73620f423cb26cee8db958d1e61d5f9107761301b678e6c40f95a4a8291",
+      "info": {
+       "rule": "original glow alpha x generated brightness (floor 0.70, core pixels only so the alpha>0.15 silhouette is untouched)",
+       "key_bleed_cleaned_px": 239,
+       "rgb": "forced 255 (white mask)",
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "hair.front_glow",
+       "mode": "white",
+       "size": [
+        295,
+        129
+       ],
+       "opaque_pixels": 927,
+       "alpha_mean": 0.496,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 255.0,
+       "luma_orig_mean": 255.0,
+       "luma_p05": 255.0,
+       "luma_p95": 255.0,
+       "dark_fraction": 0.0,
+       "orig_dark_fraction": 0.0,
+       "rgb_spread_mean": 0.0,
+       "rgb_mae_vs_original": 0.0,
+       "white_fraction": 1.0
+      },
+      "score": 0.0,
+      "notes": []
+     },
+     "c3": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_glow\\candidate-3.png",
+      "sha256": "378b84563fa163ab1a5f8bc379ef87b5279f0f86bd0d77f19fa43423d7438c57",
+      "info": {
+       "rule": "original glow alpha x generated brightness (floor 0.70, core pixels only so the alpha>0.15 silhouette is untouched)",
+       "key_bleed_cleaned_px": 239,
+       "rgb": "forced 255 (white mask)",
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "hair.front_glow",
+       "mode": "white",
+       "size": [
+        295,
+        129
+       ],
+       "opaque_pixels": 927,
+       "alpha_mean": 0.4968,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 255.0,
+       "luma_orig_mean": 255.0,
+       "luma_p05": 255.0,
+       "luma_p95": 255.0,
+       "dark_fraction": 0.0,
+       "orig_dark_fraction": 0.0,
+       "rgb_spread_mean": 0.0,
+       "rgb_mae_vs_original": 0.0,
+       "white_fraction": 1.0
+      },
+      "score": 0.0,
+      "notes": []
+     }
+    }
+   },
+   "priest_body": {
+    "slot": "class.body",
+    "chosen": "c2",
+    "candidates": {
+     "c1": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_body\\candidate-1.png",
+      "sha256": "c7a52663c32ba52fbb71c1b5627b037b50b08aaf5bb6571495fe67cfb1db1e67",
+      "info": {
+       "rule": "original alpha (shape lock)",
+       "key_bleed_cleaned_px": 1730,
+       "rgb": "render colour (anti-aliased edge pixels keep the original RGB)",
+       "edge_pixels_kept": 11476,
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "class.body",
+       "mode": "none",
+       "size": [
+        1020,
+        1211
+       ],
+       "opaque_pixels": 428115,
+       "alpha_mean": 0.9881,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 167.9,
+       "luma_orig_mean": 167.1,
+       "luma_p05": 13.1,
+       "luma_p95": 252.8,
+       "dark_fraction": 0.0889,
+       "orig_dark_fraction": 0.0973,
+       "rgb_spread_mean": 60.77,
+       "rgb_mae_vs_original": 3.92
+      },
+      "score": 0.2,
+      "notes": []
+     },
+     "c2": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_body\\candidate-2.png",
+      "sha256": "cbc015af451e1d37467b29781d4b8e3420693aaaed66928eaa0158c959e202e7",
+      "info": {
+       "rule": "original alpha (shape lock)",
+       "key_bleed_cleaned_px": 1588,
+       "rgb": "render colour (anti-aliased edge pixels keep the original RGB)",
+       "edge_pixels_kept": 11476,
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "class.body",
+       "mode": "none",
+       "size": [
+        1020,
+        1211
+       ],
+       "opaque_pixels": 428115,
+       "alpha_mean": 0.9881,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 168.3,
+       "luma_orig_mean": 167.1,
+       "luma_p05": 12.7,
+       "luma_p95": 253.1,
+       "dark_fraction": 0.0978,
+       "orig_dark_fraction": 0.0973,
+       "rgb_spread_mean": 59.04,
+       "rgb_mae_vs_original": 3.84
+      },
+      "score": 0.19,
+      "notes": []
+     },
+     "c3": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_body\\candidate-3.png",
+      "sha256": "318f770f4aba96ab41f1c4a67849dc3a35e95e5519d4e6eeb640a8f3d53118ee",
+      "info": {
+       "rule": "original alpha (shape lock)",
+       "key_bleed_cleaned_px": 1449,
+       "rgb": "render colour (anti-aliased edge pixels keep the original RGB)",
+       "edge_pixels_kept": 11476,
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "class.body",
+       "mode": "none",
+       "size": [
+        1020,
+        1211
+       ],
+       "opaque_pixels": 428115,
+       "alpha_mean": 0.9881,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 167.7,
+       "luma_orig_mean": 167.1,
+       "luma_p05": 12.6,
+       "luma_p95": 252.8,
+       "dark_fraction": 0.0915,
+       "orig_dark_fraction": 0.0973,
+       "rgb_spread_mean": 57.3,
+       "rgb_mae_vs_original": 3.79
+      },
+      "score": 0.19,
+      "notes": []
+     }
+    }
+   },
+   "priest_skinbase": {
+    "slot": "class.skin_base",
+    "chosen": "c1",
+    "candidates": {
+     "c1": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_skinbase\\candidate-1.png",
+      "sha256": "1150c30b782cea539dd59440365c5fe1cc93b4cabc986a76e468475317a65e43",
+      "info": {
+       "rule": "original alpha (shape lock)",
+       "key_bleed_cleaned_px": 909,
+       "rgb": "forced 255 (white mask)",
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "class.skin_base",
+       "mode": "white",
+       "size": [
+        478,
+        509
+       ],
+       "opaque_pixels": 41337,
+       "alpha_mean": 0.9839,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 255.0,
+       "luma_orig_mean": 255.0,
+       "luma_p05": 255.0,
+       "luma_p95": 255.0,
+       "dark_fraction": 0.0,
+       "orig_dark_fraction": 0.0,
+       "rgb_spread_mean": 0.0,
+       "rgb_mae_vs_original": 0.0,
+       "white_fraction": 1.0
+      },
+      "score": 0.0,
+      "notes": []
+     },
+     "c2": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_skinbase\\candidate-2.png",
+      "sha256": "1150c30b782cea539dd59440365c5fe1cc93b4cabc986a76e468475317a65e43",
+      "info": {
+       "rule": "original alpha (shape lock)",
+       "key_bleed_cleaned_px": 909,
+       "rgb": "forced 255 (white mask)",
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "class.skin_base",
+       "mode": "white",
+       "size": [
+        478,
+        509
+       ],
+       "opaque_pixels": 41337,
+       "alpha_mean": 0.9839,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 255.0,
+       "luma_orig_mean": 255.0,
+       "luma_p05": 255.0,
+       "luma_p95": 255.0,
+       "dark_fraction": 0.0,
+       "orig_dark_fraction": 0.0,
+       "rgb_spread_mean": 0.0,
+       "rgb_mae_vs_original": 0.0,
+       "white_fraction": 1.0
+      },
+      "score": 0.0,
+      "notes": []
+     },
+     "c3": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_skinbase\\candidate-3.png",
+      "sha256": "1150c30b782cea539dd59440365c5fe1cc93b4cabc986a76e468475317a65e43",
+      "info": {
+       "rule": "original alpha (shape lock)",
+       "key_bleed_cleaned_px": 909,
+       "rgb": "forced 255 (white mask)",
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "class.skin_base",
+       "mode": "white",
+       "size": [
+        478,
+        509
+       ],
+       "opaque_pixels": 41337,
+       "alpha_mean": 0.9839,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 255.0,
+       "luma_orig_mean": 255.0,
+       "luma_p05": 255.0,
+       "luma_p95": 255.0,
+       "dark_fraction": 0.0,
+       "orig_dark_fraction": 0.0,
+       "rgb_spread_mean": 0.0,
+       "rgb_mae_vs_original": 0.0,
+       "white_fraction": 1.0
+      },
+      "score": 0.0,
+      "notes": []
+     }
+    }
+   },
+   "priest_skinshade": {
+    "slot": "class.skin_shade",
+    "chosen": "c1",
+    "candidates": {
+     "c1": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_skinshade\\candidate-1.png",
+      "sha256": "56739221617fcbce4e13b0a6d7f1ad1b916edb897d3bfba6ba9c50d7673f74eb",
+      "info": {
+       "rule": "original alpha (shape lock)",
+       "rgb": "forced 255 (white mask)",
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "class.skin_shade",
+       "mode": "white",
+       "size": [
+        476,
+        508
+       ],
+       "opaque_pixels": 15645,
+       "alpha_mean": 0.8039,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 255.0,
+       "luma_orig_mean": 255.0,
+       "luma_p05": 255.0,
+       "luma_p95": 255.0,
+       "dark_fraction": 0.0,
+       "orig_dark_fraction": 0.0,
+       "rgb_spread_mean": 0.0,
+       "rgb_mae_vs_original": 0.0,
+       "white_fraction": 1.0
+      },
+      "score": 0.0,
+      "notes": []
+     },
+     "c2": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_skinshade\\candidate-2.png",
+      "sha256": "56739221617fcbce4e13b0a6d7f1ad1b916edb897d3bfba6ba9c50d7673f74eb",
+      "info": {
+       "rule": "original alpha (shape lock)",
+       "rgb": "forced 255 (white mask)",
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "class.skin_shade",
+       "mode": "white",
+       "size": [
+        476,
+        508
+       ],
+       "opaque_pixels": 15645,
+       "alpha_mean": 0.8039,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 255.0,
+       "luma_orig_mean": 255.0,
+       "luma_p05": 255.0,
+       "luma_p95": 255.0,
+       "dark_fraction": 0.0,
+       "orig_dark_fraction": 0.0,
+       "rgb_spread_mean": 0.0,
+       "rgb_mae_vs_original": 0.0,
+       "white_fraction": 1.0
+      },
+      "score": 0.0,
+      "notes": []
+     },
+     "c3": {
+      "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_skinshade\\candidate-3.png",
+      "sha256": "56739221617fcbce4e13b0a6d7f1ad1b916edb897d3bfba6ba9c50d7673f74eb",
+      "info": {
+       "rule": "original alpha (shape lock)",
+       "rgb": "forced 255 (white mask)",
+       "transparent_rgb": "restored from original sprite"
+      },
+      "metrics": {
+       "slot": "class.skin_shade",
+       "mode": "white",
+       "size": [
+        476,
+        508
+       ],
+       "opaque_pixels": 15645,
+       "alpha_mean": 0.8039,
+       "alpha_iou_vs_original": 1.0,
+       "registration_offset": [
+        0,
+        0
+       ],
+       "registration_best_iou": 1.0,
+       "centroid_delta": [
+        0.0,
+        0.0
+       ],
+       "shift_px": 0,
+       "luma_mean": 255.0,
+       "luma_orig_mean": 255.0,
+       "luma_p05": 255.0,
+       "luma_p95": 255.0,
+       "dark_fraction": 0.0,
+       "orig_dark_fraction": 0.0,
+       "rgb_spread_mean": 0.0,
+       "rgb_mae_vs_original": 0.0,
+       "white_fraction": 1.0
+      },
+      "score": 0.0,
+      "notes": []
+     }
+    }
+   }
+  },
+  "chosen": {
+   "face09_facebase": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_facebase\\candidate-1.png",
+   "face09_eyewhite": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyewhite\\candidate-1.png",
+   "face09_eyecolor": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyecolor\\candidate-1.png",
+   "face09_eyeglow": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyeglow\\candidate-1.png",
+   "hair07_front": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_front\\candidate-3.png",
+   "hair07_shadow": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_shadow\\candidate-1.png",
+   "hair07_glow": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_glow\\candidate-1.png",
+   "priest_body": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_body\\candidate-2.png",
+   "priest_skinbase": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_skinbase\\candidate-1.png",
+   "priest_skinshade": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_skinshade\\candidate-1.png"
+  }
+ },
+ "gate": {
+  "stage_sha256": "7ce08b271aec69ce56974efe937b5601d98720f015c8528525b5c5fde732dd78",
+  "art": [
+   {
+    "id": "face09_eyewhite",
+    "sprite": "Face09_Female_EyeWhiteBase",
+    "registration_px": 0,
+    "registration_offset": [
+     0,
+     0
+    ],
+    "registration_best_iou": 1.0,
+    "zero_shift_iou": 1.0,
+    "roundtrip_iou": 1.0,
+    "roundtrip_centroid": [
+     0.0,
+     0.0
+    ],
+    "strict_ok": true,
+    "relaxed_ok": true
+   },
+   {
+    "id": "face09_eyecolor",
+    "sprite": "Face09_Female_EyeColor",
+    "registration_px": 0,
+    "registration_offset": [
+     0,
+     0
+    ],
+    "registration_best_iou": 1.0,
+    "zero_shift_iou": 1.0,
+    "roundtrip_iou": 1.0,
+    "roundtrip_centroid": [
+     0.0,
+     0.0
+    ],
+    "strict_ok": true,
+    "relaxed_ok": true
+   },
+   {
+    "id": "face09_facebase",
+    "sprite": "Face09_FemalePortrait_Base",
+    "registration_px": 0,
+    "registration_offset": [
+     0,
+     0
+    ],
+    "registration_best_iou": 1.0,
+    "zero_shift_iou": 1.0,
+    "roundtrip_iou": 1.0,
+    "roundtrip_centroid": [
+     0.0,
+     0.0
+    ],
+    "strict_ok": true,
+    "relaxed_ok": true
+   },
+   {
+    "id": "face09_eyeglow",
+    "sprite": "Face09_FemalePortrait_EyeGlow",
+    "registration_px": 0,
+    "registration_offset": [
+     0,
+     0
+    ],
+    "registration_best_iou": 1.0,
+    "zero_shift_iou": 1.0,
+    "roundtrip_iou": 1.0,
+    "roundtrip_centroid": [
+     0.0,
+     0.0
+    ],
+    "strict_ok": true,
+    "relaxed_ok": true
+   },
+   {
+    "id": "hair07_shadow",
+    "sprite": "Hair_07_Portrait_Female_Shadow",
+    "registration_px": 0,
+    "registration_offset": [
+     0,
+     0
+    ],
+    "registration_best_iou": 0.9982,
+    "zero_shift_iou": 0.9982,
+    "roundtrip_iou": 0.9982,
+    "roundtrip_centroid": [
+     -0.043,
+     -0.039
+    ],
+    "strict_ok": true,
+    "relaxed_ok": true
+   },
+   {
+    "id": "hair07_front",
+    "sprite": "Hair_07_Portrait_Female_Front_Base",
+    "registration_px": 0,
+    "registration_offset": [
+     0,
+     0
+    ],
+    "registration_best_iou": 1.0,
+    "zero_shift_iou": 1.0,
+    "roundtrip_iou": 1.0,
+    "roundtrip_centroid": [
+     0.0,
+     0.0
+    ],
+    "strict_ok": true,
+    "relaxed_ok": true
+   },
+   {
+    "id": "hair07_glow",
+    "sprite": "Hair_07_Portrait_Female_Glow",
+    "registration_px": 0,
+    "registration_offset": [
+     0,
+     0
+    ],
+    "registration_best_iou": 1.0,
+    "zero_shift_iou": 1.0,
+    "roundtrip_iou": 1.0,
+    "roundtrip_centroid": [
+     0.0,
+     0.0
+    ],
+    "strict_ok": true,
+    "relaxed_ok": true
+   },
+   {
+    "id": "priest_body",
+    "sprite": "PriestFemalePortrait",
+    "registration_px": 0,
+    "registration_offset": [
+     0,
+     0
+    ],
+    "registration_best_iou": 1.0,
+    "zero_shift_iou": 1.0,
+    "roundtrip_iou": 1.0,
+    "roundtrip_centroid": [
+     0.006,
+     -0.0
+    ],
+    "strict_ok": true,
+    "relaxed_ok": true
+   },
+   {
+    "id": "priest_skinbase",
+    "sprite": "PriestFemalePortrait_SkinColorBase",
+    "registration_px": 0,
+    "registration_offset": [
+     0,
+     0
+    ],
+    "registration_best_iou": 1.0,
+    "zero_shift_iou": 1.0,
+    "roundtrip_iou": 1.0,
+    "roundtrip_centroid": [
+     0.0,
+     0.0
+    ],
+    "strict_ok": true,
+    "relaxed_ok": true
+   },
+   {
+    "id": "priest_skinshade",
+    "sprite": "PriestFemalePortrait_SkinColorShade",
+    "registration_px": 0,
+    "registration_offset": [
+     0,
+     0
+    ],
+    "registration_best_iou": 0.9983,
+    "zero_shift_iou": 0.9983,
+    "roundtrip_iou": 0.9983,
+    "roundtrip_centroid": [
+     -0.264,
+     -0.055
+    ],
+    "strict_ok": true,
+    "relaxed_ok": true
+   }
+  ],
+  "art_profile_ok": true,
+  "strict": {
+   "ok": true,
+   "errors": 0,
+   "warnings": 0,
+   "codes": []
+  },
+  "relaxed": {
+   "ok": true,
+   "registration_px": 5,
+   "roundtrip_iou": 0.95,
+   "art_profile_ok": true,
+   "waived_count": 0
+  },
+  "strict_error_list": []
+ },
+ "qc": {
+  "window_box": [
+   0,
+   3,
+   1300,
+   1300
+  ],
+  "layers_chosen": {},
+  "composite": {
+   "changed_fraction_canvas": 0.26651,
+   "mean_abs_delta": 2.9,
+   "face_box_changed_fraction": 0.11618
+  },
+  "neck_samples": {
+   "630,720": {
+    "before": [
+     198,
+     195,
+     198,
+     255
+    ],
+    "after": [
+     77,
+     102,
+     83,
+     255
+    ]
+   },
+   "620,760": {
+    "before": [
+     255,
+     215,
+     0,
+     255
+    ],
+    "after": [
+     196,
+     158,
+     7,
+     255
+    ]
+   }
+  },
+  "cheek_sample": {
+   "before": [
+    254,
+    227,
+    208,
+    255
+   ],
+   "after": [
+    254,
+    227,
+    208,
+    255
+   ]
+  },
+  "hair_in_face": {
+   "new_pixels": 1476,
+   "new_fraction_of_face_box": 0.0441,
+   "original_pixels": 1476,
+   "original_fraction_of_face_box": 0.0441,
+   "phase1_pixels": 8056,
+   "phase1_fraction_of_face_box": 0.21
+  },
+  "eyes": {
+   "iris_blobs_new": [
+    {
+     "n": 1233,
+     "cx": 20.07,
+     "cy": 23.48
+    },
+    {
+     "n": 287,
+     "cx": 126.69,
+     "cy": 24.16
+    }
+   ],
+   "iris_blobs_original": [
+    {
+     "n": 1233,
+     "cx": 20.07,
+     "cy": 23.48
+    },
+    {
+     "n": 287,
+     "cx": 126.69,
+     "cy": 24.16
+    }
+   ],
+   "iris_area_new": 1529,
+   "iris_area_original": 1529,
+   "sclera_area_new": 3409,
+   "sclera_area_original": 3409,
+   "iris_centroid_deviation_px": [
+    0.0,
+    0.0
+   ]
+  },
+  "skin_masks": {
+   "priest_skinbase": {
+    "iou_vs_original": 1.0,
+    "new_area": 41213,
+    "original_area": 41213,
+    "phase1_iou": 0.0025
+   },
+   "priest_skinshade": {
+    "iou_vs_original": 1.0,
+    "new_area": 14351,
+    "original_area": 14351,
+    "phase1_iou": 0.0043
+   }
+  },
+  "panel64": {
+   "before": {
+    "face_box_64": [
+     25,
+     22,
+     35,
+     31
+    ],
+    "face_mean_luma": 202.8,
+    "face_luma_std": 50.0,
+    "face_dark_fraction": 0.1,
+    "eye_band_min_luma": 37.1,
+    "eye_band_dark_fraction": 0.1,
+    "distinct_levels": 48
+   },
+   "after": {
+    "face_box_64": [
+     25,
+     22,
+     35,
+     31
+    ],
+    "face_mean_luma": 202.4,
+    "face_luma_std": 50.6,
+    "face_dark_fraction": 0.1,
+    "eye_band_min_luma": 37.0,
+    "eye_band_dark_fraction": 0.1,
+    "distinct_levels": 46
+   }
+  },
+  "layers": {
+   "face09_facebase": {
+    "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_facebase\\candidate-1.png",
+    "size": [
+     199,
+     168
+    ],
+    "opaque_pixels": 2492,
+    "alpha_mean": 0.7688,
+    "rgb_mean": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "face09_eyewhite": {
+    "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyewhite\\candidate-1.png",
+    "size": [
+     170,
+     57
+    ],
+    "opaque_pixels": 3479,
+    "alpha_mean": 0.9379,
+    "rgb_mean": [
+     255.0,
+     255.0,
+     255.0
+    ]
+   },
+   "face09_eyecolor": {
+    "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyecolor\\candidate-1.png",
+    "size": [
+     137,
+     48
+    ],
+    "opaque_pixels": 1556,
+    "alpha_mean": 0.9593,
+    "rgb_mean": [
+     137.7,
+     137.7,
+     137.7
+    ]
+   },
+   "face09_eyeglow": {
+    "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\face09_eyeglow\\candidate-1.png",
+    "size": [
+     136,
+     20
+    ],
+    "opaque_pixels": 182,
+    "alpha_mean": 0.6394,
+    "rgb_mean": [
+     255.0,
+     255.0,
+     255.0
+    ]
+   },
+   "hair07_front": {
+    "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_front\\candidate-3.png",
+    "size": [
+     303,
+     298
+    ],
+    "opaque_pixels": 33557,
+    "alpha_mean": 0.9668,
+    "rgb_mean": [
+     177.9,
+     177.9,
+     177.9
+    ]
+   },
+   "hair07_shadow": {
+    "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_shadow\\candidate-3.png",
+    "size": [
+     186,
+     110
+    ],
+    "opaque_pixels": 1834,
+    "alpha_mean": 0.6547,
+    "rgb_mean": [
+     255.0,
+     255.0,
+     255.0
+    ]
+   },
+   "hair07_glow": {
+    "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\hair07_glow\\candidate-3.png",
+    "size": [
+     295,
+     129
+    ],
+    "opaque_pixels": 944,
+    "alpha_mean": 0.4885,
+    "rgb_mean": [
+     255.0,
+     255.0,
+     255.0
+    ]
+   },
+   "priest_body": {
+    "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_body\\candidate-2.png",
+    "size": [
+     1020,
+     1211
+    ],
+    "opaque_pixels": 428318,
+    "alpha_mean": 0.9876,
+    "rgb_mean": [
+     166.9,
+     171.1,
+     143.2
+    ]
+   },
+   "priest_skinbase": {
+    "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_skinbase\\candidate-2.png",
+    "size": [
+     478,
+     509
+    ],
+    "opaque_pixels": 41339,
+    "alpha_mean": 0.9838,
+    "rgb_mean": [
+     255.0,
+     255.0,
+     255.0
+    ]
+   },
+   "priest_skinshade": {
+    "file": "F:\\dsh-tmp\\paperdoll-parts02\\candidates\\priest_skinshade\\candidate-2.png",
+    "size": [
+     476,
+     508
+    ],
+    "opaque_pixels": 16061,
+    "alpha_mean": 0.7841,
+    "rgb_mean": [
+     255.0,
+     255.0,
+     255.0
+    ]
+   }
+  }
+ },
+ "stage": {
+  "stage_json": "F:\\dsh-tmp\\paperdoll-parts02\\out\\stages\\paperdoll-parts-02.json",
+  "sha256": "7ce08b271aec69ce56974efe937b5601d98720f015c8528525b5c5fde732dd78",
+  "bytes": 162079,
+  "rows": [
+   {
+    "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "stream": "resources.assets.resS",
+    "offset": 197955840,
+    "size": 5592432,
+    "old": "74d8acaa642e2f20",
+    "new": "86643cd61c07aab2",
+    "patch": "paperdoll-parts-02-resources.assets-p223-197955840.z",
+    "patch_bytes": 351656
+   },
+   {
+    "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "stream": "resources.assets.resS",
+    "offset": 365728672,
+    "size": 5592432,
+    "old": "02b3b62d1695e9a8",
+    "new": "8c4c9bd90e270e6f",
+    "patch": "paperdoll-parts-02-resources.assets-p245-365728672.z",
+    "patch_bytes": 52261
+   },
+   {
+    "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+    "stream": "sharedassets2.assets.resS",
+    "offset": 46683216,
+    "size": 699088,
+    "old": "32d2d17f532dfe0f",
+    "new": "9a95b9a7d674393a",
+    "patch": "paperdoll-parts-02-sharedassets2.assets-p91-46683216.z",
+    "patch_bytes": 26782
+   },
+   {
+    "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+    "stream": "sharedassets2.assets.resS",
+    "offset": 71150128,
+    "size": 174800,
+    "old": "466a5214994b50a3",
+    "new": "f76e3c32c5c86bdb",
+    "patch": "paperdoll-parts-02-sharedassets2.assets-p95-71150128.z",
+    "patch_bytes": 3107
+   }
+  ],
+  "files": {
+   "resources.assets.resS": {
+    "old": "847786ae41a96165",
+    "new": "2ce6f68463622aba",
+    "changed_bytes": 8532085,
+    "size": 563917968
+   },
+   "sharedassets2.assets.resS": {
+    "old": "488553e4b1480223",
+    "new": "87f9ca09478863a1",
+    "changed_bytes": 310859,
+    "size": 451186736
+   }
+  },
+  "sprites": 10,
+  "mergeable": true,
+  "patch_total_bytes": 433806,
+  "avatar_changed_fraction": 0.24691
+ },
+ "artifacts": {
+  "01-before-after-1300.jpg": {
+   "path": "F:\\dsh-tmp\\paperdoll-parts02\\qc\\01-before-after-1300.jpg",
+   "bytes": 353936
+  },
+  "02-avatar-before-after.jpg": {
+   "path": "F:\\dsh-tmp\\paperdoll-parts02\\qc\\02-avatar-before-after.jpg",
+   "bytes": 101921
+  },
+  "03-panel64.png": {
+   "path": "F:\\dsh-tmp\\paperdoll-parts02\\qc\\03-panel64.png",
+   "bytes": 16585
+  },
+  "04-face-neck-before-after.png": {
+   "path": "F:\\dsh-tmp\\paperdoll-parts02\\qc\\04-face-neck-before-after.png",
+   "bytes": 613386
+  },
+  "05-panel64-zoom.png": {
+   "path": "F:\\dsh-tmp\\paperdoll-parts02\\qc\\05-panel64-zoom.png",
+   "bytes": 16585
+  },
+  "06-layers-after.png": {
+   "path": "F:\\dsh-tmp\\paperdoll-parts02\\qc\\06-layers-after.png",
+   "bytes": 838255
+  },
+  "qc.json": {
+   "path": "F:\\dsh-tmp\\paperdoll-parts02\\qc\\qc.json",
+   "bytes": 4942
+  },
+  "07-p1-vs-p2-panel64.png": {
+   "path": "F:\\dsh-tmp\\paperdoll-parts02\\report-assets\\07-p1-vs-p2-panel64.png",
+   "bytes": 176228
+  },
+  "08-img2img-bases.png": {
+   "path": "F:\\dsh-tmp\\paperdoll-parts02\\report-assets\\08-img2img-bases.png",
+   "bytes": 193845
+  },
+  "09-candidates-per-slot.png": {
+   "path": "F:\\dsh-tmp\\paperdoll-parts02\\report-assets\\09-candidates-per-slot.png",
+   "bytes": 2154124
+  },
+  "report-assets.json": {
+   "path": "F:\\dsh-tmp\\paperdoll-parts02\\report-assets\\report-assets.json",
+   "bytes": 307
+  }
+ }
+}

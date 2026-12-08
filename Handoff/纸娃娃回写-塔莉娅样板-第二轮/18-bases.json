@@ -1,0 +1,761 @@
+{
+ "state_base": "F:\\dsh-tmp\\portrait-integrate\\work\\state-base",
+ "slots": {
+  "face09_facebase": {
+   "slot": "face.lineart",
+   "group": "face",
+   "role": "face_base",
+   "mode": "gray",
+   "atlas": "Face09_FemaleSpriteAtlas",
+   "atlas_path_id": 7031,
+   "sprite": "Face09_FemalePortrait_Base",
+   "sprite_path_id": 1914,
+   "container": "sharedassets2.assets",
+   "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+   "page_path_id": 95,
+   "rect": [
+    0.08,
+    0.08,
+    198.9,
+    167.85
+   ],
+   "page_box": [
+    0,
+    344,
+    199,
+    168
+   ],
+   "canvas_box": [
+    516,
+    465,
+    199,
+    168
+   ],
+   "tight": [
+    199,
+    168
+   ],
+   "ppu": 100.0,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1300.0,
+    1300.0
+   ],
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\originals\\face09_facebase.png",
+   "sha256": "63577f940a59fd82cde48acb1d00ba4ea02153d4cb1d9683ecc7b10b1c0ceaba",
+   "pixels_sha256": "77995a5d8c1891a774f8360de214fb024f253016872d0ff21c28a88d4aaccebb",
+   "alpha_bbox": [
+    2,
+    2,
+    196,
+    166
+   ],
+   "opaque_pixels": 2492,
+   "soft_alpha_pixels": 1348,
+   "alpha_mean": 0.0573,
+   "mask_file": "F:\\dsh-tmp\\paperdoll-parts02\\masks\\face09_facebase-mask.png",
+   "mask_sha256": "40d7f29b8637beae98617258760d755e9e3e0482e9ffeee422a2bc5ed32011b8",
+   "phase1_evidence_sha_match": false,
+   "clean_game_identical": false
+  },
+  "face09_eyewhite": {
+   "slot": "face.eye_white",
+   "group": "face",
+   "role": "eye_white",
+   "mode": "white",
+   "atlas": "Face09_FemaleSpriteAtlas",
+   "atlas_path_id": 7031,
+   "sprite": "Face09_Female_EyeWhiteBase",
+   "sprite_path_id": 1832,
+   "container": "sharedassets2.assets",
+   "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+   "page_path_id": 95,
+   "rect": [
+    0.03,
+    172.03,
+    169.93,
+    56.9
+   ],
+   "page_box": [
+    0,
+    283,
+    170,
+    57
+   ],
+   "canvas_box": [
+    538,
+    504,
+    170,
+    57
+   ],
+   "tight": [
+    170,
+    57
+   ],
+   "ppu": 100.0,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1300.0,
+    1300.0
+   ],
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\originals\\face09_eyewhite.png",
+   "sha256": "4fb16f428a89d468b9e4d4afbf501989284ee7222ab1a3c72797158817f53a5c",
+   "pixels_sha256": "f9e554088897c93f734919a07795fce5821c927fc51e4fe218adbb75803f9f2c",
+   "alpha_bbox": [
+    2,
+    2,
+    168,
+    55
+   ],
+   "opaque_pixels": 3479,
+   "soft_alpha_pixels": 504,
+   "alpha_mean": 0.3367,
+   "mask_file": "F:\\dsh-tmp\\paperdoll-parts02\\masks\\face09_eyewhite-mask.png",
+   "mask_sha256": "da4003203fafeab0e4d8470cc494cf21f02af50ad692502a2d55c8f2430a241f",
+   "phase1_evidence_sha_match": false,
+   "clean_game_identical": false
+  },
+  "face09_eyecolor": {
+   "slot": "face.eye_color",
+   "group": "face",
+   "role": "eye_color",
+   "mode": "gray",
+   "atlas": "Face09_FemaleSpriteAtlas",
+   "atlas_path_id": 7031,
+   "sprite": "Face09_Female_EyeColor",
+   "sprite_path_id": 1417,
+   "container": "sharedassets2.assets",
+   "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+   "page_path_id": 95,
+   "rect": [
+    0.08,
+    233.03,
+    136.85,
+    47.9
+   ],
+   "page_box": [
+    0,
+    231,
+    137,
+    48
+   ],
+   "canvas_box": [
+    558,
+    509,
+    137,
+    48
+   ],
+   "tight": [
+    137,
+    48
+   ],
+   "ppu": 100.0,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1300.0,
+    1300.0
+   ],
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\originals\\face09_eyecolor.png",
+   "sha256": "1db0fdf89b602bbde450e3c81516e88a34c4ccd00e30e137b5668ae86e37c741",
+   "pixels_sha256": "ac672095317ad2010223690727773b119b11fb905b227460b86ba79ce747ca46",
+   "alpha_bbox": [
+    2,
+    2,
+    134,
+    46
+   ],
+   "opaque_pixels": 1556,
+   "soft_alpha_pixels": 119,
+   "alpha_mean": 0.227,
+   "mask_file": "F:\\dsh-tmp\\paperdoll-parts02\\masks\\face09_eyecolor-mask.png",
+   "mask_sha256": "57c3abe58e8f3b50cf192b8ffbd7210781b689c84ddeeb1b19e1758c9b8bb9e3",
+   "phase1_evidence_sha_match": false,
+   "clean_game_identical": false
+  },
+  "face09_eyeglow": {
+   "slot": "face.eye_glow",
+   "group": "face",
+   "role": "eye_glow",
+   "mode": "white",
+   "atlas": "Face09_FemaleSpriteAtlas",
+   "atlas_path_id": 7031,
+   "sprite": "Face09_FemalePortrait_EyeGlow",
+   "sprite_path_id": 2076,
+   "container": "sharedassets2.assets",
+   "page": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+   "page_path_id": 95,
+   "rect": [
+    0.08,
+    285.03,
+    135.85,
+    19.95
+   ],
+   "page_box": [
+    0,
+    207,
+    136,
+    20
+   ],
+   "canvas_box": [
+    550,
+    526,
+    136,
+    20
+   ],
+   "tight": [
+    136,
+    20
+   ],
+   "ppu": 100.0,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1300.0,
+    1300.0
+   ],
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\originals\\face09_eyeglow.png",
+   "sha256": "1e519eeb8f0a1def0000fafb90f1d7565ccd9992d35f1e3ac365ee37fdd2c673",
+   "pixels_sha256": "30e08b08b3b623677287c5978a1d487cb30f838ee71af06aad614e0d5f3ee515",
+   "alpha_bbox": [
+    2,
+    2,
+    134,
+    18
+   ],
+   "opaque_pixels": 182,
+   "soft_alpha_pixels": 128,
+   "alpha_mean": 0.0428,
+   "mask_file": "F:\\dsh-tmp\\paperdoll-parts02\\masks\\face09_eyeglow-mask.png",
+   "mask_sha256": "28fac5c0afe21449c0024fc86faf56faa48a0676013a9b8f7692be4852578c1e",
+   "phase1_evidence_sha_match": false,
+   "clean_game_identical": false
+  },
+  "hair07_front": {
+   "slot": "hair.front_base",
+   "group": "hair",
+   "role": "hair_base",
+   "mode": "gray",
+   "atlas": "Hair_07_SpriteAtlas",
+   "atlas_path_id": 7045,
+   "sprite": "Hair_07_Portrait_Female_Front_Base",
+   "sprite_path_id": 1220,
+   "container": "sharedassets2.assets",
+   "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+   "page_path_id": 91,
+   "rect": [
+    0.08,
+    302.08,
+    302.85,
+    297.85
+   ],
+   "page_box": [
+    0,
+    424,
+    303,
+    298
+   ],
+   "canvas_box": [
+    304,
+    242,
+    303,
+    298
+   ],
+   "tight": [
+    303,
+    298
+   ],
+   "ppu": 78.76923370361328,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1024.0,
+    1024.0
+   ],
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\originals\\hair07_front.png",
+   "sha256": "cfe8e39dfd5f58eb79e1e6f0b74732e08670a54fe06fe1a5d3b01943eb703653",
+   "pixels_sha256": "a5548dbea19220f3993be13581a313d5668d4297f18391af170c6e1cd5645222",
+   "alpha_bbox": [
+    3,
+    2,
+    301,
+    296
+   ],
+   "opaque_pixels": 33557,
+   "soft_alpha_pixels": 2238,
+   "alpha_mean": 0.3593,
+   "mask_file": "F:\\dsh-tmp\\paperdoll-parts02\\masks\\hair07_front-mask.png",
+   "mask_sha256": "d9b66b2433570b124367a530b1153fa215c32ee173ed91b162947407a64e9f69",
+   "phase1_evidence_sha_match": false,
+   "clean_game_identical": false
+  },
+  "hair07_shadow": {
+   "slot": "hair.front_shadow",
+   "group": "hair",
+   "role": "hair_shadow",
+   "mode": "white",
+   "atlas": "Hair_07_SpriteAtlas",
+   "atlas_path_id": 7045,
+   "sprite": "Hair_07_Portrait_Female_Shadow",
+   "sprite_path_id": 1441,
+   "container": "sharedassets2.assets",
+   "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+   "page_path_id": 91,
+   "rect": [
+    307.04,
+    0.08,
+    185.93,
+    109.87
+   ],
+   "page_box": [
+    307,
+    914,
+    186,
+    110
+   ],
+   "canvas_box": [
+    378,
+    310,
+    186,
+    110
+   ],
+   "tight": [
+    186,
+    110
+   ],
+   "ppu": 78.76923370361328,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1024.0,
+    1024.0
+   ],
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\originals\\hair07_shadow.png",
+   "sha256": "792d2a410741122fde2a669c5672f2fab2fd33ecbad4cdf1fd1d25f40e5227b2",
+   "pixels_sha256": "62171b99302334d95071ac67d884a61023b39c75514788650e8c48ee97ff72aa",
+   "alpha_bbox": [
+    2,
+    3,
+    183,
+    108
+   ],
+   "opaque_pixels": 1834,
+   "soft_alpha_pixels": 977,
+   "alpha_mean": 0.0664,
+   "mask_file": "F:\\dsh-tmp\\paperdoll-parts02\\masks\\hair07_shadow-mask.png",
+   "mask_sha256": "2306c990bb604f654ac5fec2009964594aeed5f82aab82df4caf82f3794a67e3",
+   "phase1_evidence_sha_match": false,
+   "clean_game_identical": false
+  },
+  "hair07_glow": {
+   "slot": "hair.front_glow",
+   "group": "hair",
+   "role": "hair_glow",
+   "mode": "white",
+   "atlas": "Hair_07_SpriteAtlas",
+   "atlas_path_id": 7045,
+   "sprite": "Hair_07_Portrait_Female_Glow",
+   "sprite_path_id": 1863,
+   "container": "sharedassets2.assets",
+   "page": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+   "page_path_id": 91,
+   "rect": [
+    0.04,
+    604.08,
+    294.88,
+    128.85
+   ],
+   "page_box": [
+    0,
+    291,
+    295,
+    129
+   ],
+   "canvas_box": [
+    311,
+    279,
+    295,
+    129
+   ],
+   "tight": [
+    295,
+    129
+   ],
+   "ppu": 78.76923370361328,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1024.0,
+    1024.0
+   ],
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\originals\\hair07_glow.png",
+   "sha256": "ca360df478b99c811f84c73073748199acea31dbfb064807a39a25e729a65b78",
+   "pixels_sha256": "53866d0cec2918951650b6e3bb7969e35f60f9746840c13a68ce952d177a9a91",
+   "alpha_bbox": [
+    2,
+    3,
+    293,
+    127
+   ],
+   "opaque_pixels": 944,
+   "soft_alpha_pixels": 805,
+   "alpha_mean": 0.0134,
+   "mask_file": "F:\\dsh-tmp\\paperdoll-parts02\\masks\\hair07_glow-mask.png",
+   "mask_sha256": "bac9bfd6c51924bf0db7f553117f39a9aefb477e5adaf791c38492ea9584bf4d",
+   "phase1_evidence_sha_match": false,
+   "clean_game_identical": false
+  },
+  "priest_body": {
+   "slot": "class.body",
+   "group": "body",
+   "role": "body",
+   "mode": "none",
+   "atlas": "ClassesSpriteAtlas",
+   "atlas_path_id": 18559,
+   "sprite": "PriestFemalePortrait",
+   "sprite_path_id": 2826,
+   "container": "resources.assets",
+   "page": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "page_path_id": 223,
+   "rect": [
+    0.08,
+    0.0,
+    1019.85,
+    1210.92
+   ],
+   "page_box": [
+    0,
+    837,
+    1020,
+    1211
+   ],
+   "canvas_box": [
+    175,
+    89,
+    1020,
+    1211
+   ],
+   "tight": [
+    1020,
+    1211
+   ],
+   "ppu": 100.0,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1300.0,
+    1300.0
+   ],
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\originals\\priest_body.png",
+   "sha256": "6af3c9c61239d4d7439c060dbc1dc305217fcbd7b7823d7ff4a2bb17b93ad10f",
+   "pixels_sha256": "65c0088129d85b66bbcb7a4e2a7ea696021365c4b4cd02e0792f6b6813b8ef7f",
+   "alpha_bbox": [
+    2,
+    2,
+    1017,
+    1211
+   ],
+   "opaque_pixels": 428318,
+   "soft_alpha_pixels": 11236,
+   "alpha_mean": 0.3425,
+   "mask_file": "F:\\dsh-tmp\\paperdoll-parts02\\masks\\priest_body-mask.png",
+   "mask_sha256": "45558581e7169abca217de36ada34b965e4af1f74ed9420772871b39caf878da",
+   "phase1_evidence_sha_match": true,
+   "clean_game_identical": true
+  },
+  "priest_skinbase": {
+   "slot": "class.skin_base",
+   "group": "body",
+   "role": "skinbase",
+   "mode": "white",
+   "atlas": "ClassesSpriteAtlas",
+   "atlas_path_id": 18559,
+   "sprite": "PriestFemalePortrait_SkinColorBase",
+   "sprite_path_id": 3009,
+   "container": "resources.assets",
+   "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "page_path_id": 245,
+   "rect": [
+    789.08,
+    1025.08,
+    477.85,
+    508.89
+   ],
+   "page_box": [
+    789,
+    514,
+    478,
+    509
+   ],
+   "canvas_box": [
+    489,
+    495,
+    478,
+    509
+   ],
+   "tight": [
+    478,
+    509
+   ],
+   "ppu": 100.0,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1300.0,
+    1300.0
+   ],
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\originals\\priest_skinbase.png",
+   "sha256": "1150c30b782cea539dd59440365c5fe1cc93b4cabc986a76e468475317a65e43",
+   "pixels_sha256": "90bb39d87d0c560c6597f7539d2c72463eea36045de8814edd5dd9e92d1471df",
+   "alpha_bbox": [
+    2,
+    2,
+    476,
+    507
+   ],
+   "opaque_pixels": 41339,
+   "soft_alpha_pixels": 1468,
+   "alpha_mean": 0.1672,
+   "mask_file": "F:\\dsh-tmp\\paperdoll-parts02\\masks\\priest_skinbase-mask.png",
+   "mask_sha256": "c6c1a0c16657bfb80335d56951e220d7e93512bb4e02156dba986b9aeedfc0e8",
+   "phase1_evidence_sha_match": true,
+   "clean_game_identical": true
+  },
+  "priest_skinshade": {
+   "slot": "class.skin_shade",
+   "group": "body",
+   "role": "skinshade",
+   "mode": "white",
+   "atlas": "ClassesSpriteAtlas",
+   "atlas_path_id": 18559,
+   "sprite": "PriestFemalePortrait_SkinColorShade",
+   "sprite_path_id": 3501,
+   "container": "resources.assets",
+   "page": "sactx-13-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "page_path_id": 245,
+   "rect": [
+    1275.03,
+    1025.08,
+    475.9,
+    507.89
+   ],
+   "page_box": [
+    1275,
+    515,
+    476,
+    508
+   ],
+   "canvas_box": [
+    490,
+    496,
+    476,
+    508
+   ],
+   "tight": [
+    476,
+    508
+   ],
+   "ppu": 100.0,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "m_rect": [
+    0.0,
+    0.0,
+    1300.0,
+    1300.0
+   ],
+   "file": "F:\\dsh-tmp\\paperdoll-parts02\\originals\\priest_skinshade.png",
+   "sha256": "56739221617fcbce4e13b0a6d7f1ad1b916edb897d3bfba6ba9c50d7673f74eb",
+   "pixels_sha256": "c3a6824afcf066d139a5fd22d3540a87903519cd398ff31c3e2c384630e8da35",
+   "alpha_bbox": [
+    2,
+    2,
+    474,
+    506
+   ],
+   "opaque_pixels": 16061,
+   "soft_alpha_pixels": 5218,
+   "alpha_mean": 0.0522,
+   "mask_file": "F:\\dsh-tmp\\paperdoll-parts02\\masks\\priest_skinshade-mask.png",
+   "mask_sha256": "e2b74b420ddfc36945003cf90c7c2f1595855c32bfcf3d407f403b7827636daa",
+   "phase1_evidence_sha_match": true,
+   "clean_game_identical": true
+  }
+ },
+ "targets": {
+  "face": {
+   "base_kind": "face_composite_nohair",
+   "work": [
+    832,
+    704
+   ],
+   "source_file": "F:\\dsh-tmp\\paperdoll-parts02\\bases\\face-source.png",
+   "source_sha256": "6751d0f12d6935bef6b547d5ad7ad76bb10f1d54e8e9e8d3b7e811287bdbf774",
+   "source_pixels_sha256": "b3901fc4f8e11821c40f1c871792ff8e92574455c28241c477b57682610ba535",
+   "base_file": "F:\\dsh-tmp\\paperdoll-parts02\\bases\\face-base.png",
+   "base_sha256": "8b25af5e3263e3373ca6e76dfc095c2a12917f1f52ca03cc9426e9ad9f75d4cf",
+   "working_size": [
+    832,
+    704
+   ],
+   "key": "magenta",
+   "key_rgb": [
+    255,
+    0,
+    255
+   ],
+   "subject_ratio": 0.9391,
+   "mean_abs_delta_key_vs_subject": 100.6,
+   "stretch": {
+    "from": [
+     199,
+     168
+    ],
+    "to": [
+     832,
+     704
+    ],
+    "aspect_delta": 0.0027
+   },
+   "canvas_box": [
+    516,
+    465,
+    199,
+    168
+   ],
+   "crop_size": [
+    199,
+    168
+   ]
+  },
+  "hair": {
+   "base_kind": "hair_front_layer",
+   "work": [
+    768,
+    768
+   ],
+   "source_file": "F:\\dsh-tmp\\paperdoll-parts02\\originals\\hair07_front.png",
+   "source_sha256": "cfe8e39dfd5f58eb79e1e6f0b74732e08670a54fe06fe1a5d3b01943eb703653",
+   "base_file": "F:\\dsh-tmp\\paperdoll-parts02\\bases\\hair-base.png",
+   "base_sha256": "a389410b6dbf9ee5d17815756dbf6d98dcdb2707b05c11f7ef7ee50553aa464b",
+   "working_size": [
+    768,
+    768
+   ],
+   "key": "magenta",
+   "key_rgb": [
+    255,
+    0,
+    255
+   ],
+   "subject_ratio": 0.3735,
+   "mean_abs_delta_key_vs_subject": 110.8,
+   "stretch": {
+    "from": [
+     303,
+     298
+    ],
+    "to": [
+     768,
+     768
+    ],
+    "aspect_delta": 0.0168
+   }
+  },
+  "body": {
+   "base_kind": "body_layer",
+   "work": [
+    1024,
+    1216
+   ],
+   "source_file": "F:\\dsh-tmp\\paperdoll-parts02\\originals\\priest_body.png",
+   "source_sha256": "6af3c9c61239d4d7439c060dbc1dc305217fcbd7b7823d7ff4a2bb17b93ad10f",
+   "base_file": "F:\\dsh-tmp\\paperdoll-parts02\\bases\\body-base.png",
+   "base_sha256": "bb3fcacde174c05e88aa0aef430aaa072deae0d73f7d8a5559f06744de9605b2",
+   "working_size": [
+    1024,
+    1216
+   ],
+   "key": "green",
+   "key_rgb": [
+    0,
+    200,
+    0
+   ],
+   "subject_ratio": 0.3481,
+   "mean_abs_delta_key_vs_subject": 123.8,
+   "stretch": {
+    "from": [
+     1020,
+     1211
+    ],
+    "to": [
+     1024,
+     1216
+    ],
+    "aspect_delta": 0.0002
+   }
+  }
+ },
+ "clean_game": "F:\\dsh-tmp\\guild-clean",
+ "recipe": {
+  "gender": "FEMALE",
+  "face": "Face09",
+  "hair": "Hair_07",
+  "skin": "PALE",
+  "hair_rgb": [
+   0.29,
+   0.3,
+   0.32,
+   1.0
+  ],
+  "eye_rgb": [
+   0.1,
+   0.55,
+   0.5,
+   1.0
+  ],
+  "body": "PriestFemalePortrait",
+  "body_atlas_path_id": 18559
+ }
+}
