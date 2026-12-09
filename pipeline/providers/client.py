@@ -162,7 +162,7 @@ class GenerationClient:
                     last_error = ProviderError("unsupported", msg)
                     continue
 
-            n_total = max(1, int(step.n or route.n))
+            n_total = max(1, int(step.n or (req.n if req.n else route.n)))
             chunk = max(1, int(provider.caps.max_n))
             n_chunks = (n_total + chunk - 1) // chunk
             collected, cost_total, latency_total = [], 0.0, 0.0

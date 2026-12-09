@@ -29,7 +29,13 @@ import threading
 from datetime import datetime
 from pathlib import Path
 
-from .base import BudgetExceeded, HERE, PriceQuote, now_iso, read_json, write_json_atomic
+if __package__ in (None, ""):  # 允许 python pipeline/providers/cost_ledger.py 直接运行
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from providers.base import (BudgetExceeded, HERE, PriceQuote, now_iso, read_json,
+                                write_json_atomic)
+else:
+    from .base import (BudgetExceeded, HERE, PriceQuote, now_iso, read_json,
+                       write_json_atomic)
 
 SCHEMA = "guildrepaint.providers.cost/1"
 DEFAULT_LEDGER = HERE / "cost_ledger.jsonl"

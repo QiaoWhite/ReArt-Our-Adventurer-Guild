@@ -53,8 +53,8 @@ EXIT_RAM = 5
 EXIT_DEADLINE = 6
 EXIT_PARTIAL = 7
 
-TASK_TYPES = {"cmd", "python", "shell", "qa", "prompt", "manual", "noop"}
-RUNNABLE_TYPES = {"cmd", "python", "shell", "qa", "prompt", "noop"}
+TASK_TYPES = {"cmd", "python", "shell", "qa", "prompt", "manual", "noop", "generate"}
+RUNNABLE_TYPES = {"cmd", "python", "shell", "qa", "prompt", "noop", "generate"}
 
 
 # --------------------------------------------------------------------------- io
@@ -347,6 +347,8 @@ def task_argv(task, variables, item: dict | None = None) -> list[str]:
         return build_qa_argv(task, variables)
     if ttype == "prompt":
         return build_prompt_argv(task, variables)
+    if ttype == "generate":
+        return build_generate_argv(task, variables)
     return []
 
 
@@ -405,6 +407,66 @@ def build_prompt_argv(task, variables) -> list[str]:
         for v in vals:
             argv += ["--" + k, expand_path_str(str(v), variables)]
     return argv
+
+
+def build_generate_argv(task, variables) -> list[str]:
+    """type=generate：把展开后的 params 落成 task spec，交给 providers/generate_task.py。
+
+    分层：provider 选择 / fallback / 预算闸门 / 成本台账 / QA 都在 pipeline/providers，
+    runner 只负责把声明写成文件并调度进程（保持 runner 薄，dry-run 也能看到完整 argv）。
+    """
+    p = deep_expand(task.get("params") or {}, variables)
+    if not isinstance(p, dict) or not p:
+        raise BatchError("generate task %s needs params (asset_class/out_dir)" % task["id"])
+    if not p.get("asset_class"):
+        raise BatchError("generate task %s needs params.asset_class" % task["id"])
+    state_dir = Path(variables.get("state_dir") or ".")
+    spec_path = state_dir / "tasks" / (sanitize(task["id"]) + ".generate.json")
+    spec = dict(p)
+    spec.setdefault("schema", "guildrepaint.providers.task/1")
+    spec.setdefault("id", task["id"])
+    spec.setdefault("task_id", task["id"])
+    spec["state_dir"] = str(state_dir)
+    write_json(spec_path, spec)
+    argv = [PY, str(HERE / "providers" / "generate_task.py"), "--task-file", str(spec_path)]
+    if p.get("dry_run"):
+        argv.append("--dry-run")
+    if p.get("allow_network"):
+        argv.append("--allow-network")
+    if p.get("budget_cny") is not None:
+        argv += ["--budget-cny", str(p["budget_cny"])]
+    return argv
+
+
+def attach_generate_manifest(task, variables, rec: dict) -> None:
+    """把 generate 任务产出的 manifest/QA 挂到 task 记录上，让 report.py 能列出 QA。
+
+    generate_task.py 已经跑过 qa.py；这里只读取结果，不重复执行。
+    """
+    p = deep_expand(task.get("params") or {}, variables)
+    raw = p.get("out_dir")
+    if not raw:
+        return
+    out_dir = Path(expand_path_str(str(raw), variables))
+    manifest_path = out_dir / "manifest.json"
+    rec["generate"] = {"manifest": str(manifest_path)}
+    try:
+        manifest = read_json(manifest_path)
+    except Exception as exc:
+        rec["generate"]["manifest_error"] = repr(exc)
+        return
+    qa_cfg = manifest.get("qa") or {}
+    counts = manifest.get("counts") or {}
+    rec["generate"].update({"run_id": manifest.get("run_id"), "mode": manifest.get("mode"),
+                            "route": (manifest.get("route") or {}).get("chain_key"),
+                            "counts": counts, "cost": manifest.get("cost") or {}})
+    rec["qa"] = {"out": str(out_dir / "qa"),
+                 "metrics": qa_cfg.get("metrics"),
+                 "exceptions": qa_cfg.get("exceptions"),
+                 "contact_sheet": qa_cfg.get("contact_sheet"),
+                 "verdict": qa_cfg.get("verdict"),
+                 "failures": counts.get("QA_FAIL", 0),
+                 "warnings": None}
 
 
 # ------------------------------------------------------------------ process
@@ -790,6 +852,8 @@ def execute_task(task, state, deadline, defaults) -> dict:
                 rec["qa"]["verdict"] = None
         if task["type"] == "prompt":
             rec["prompts"] = [o["path"] for o in outs]
+        if task["type"] == "generate":
+            attach_generate_manifest(task, variables, rec)
     else:
         ended = [u for u in unit_records if not u["ok"]]
         u = ended[-1] if ended else {}

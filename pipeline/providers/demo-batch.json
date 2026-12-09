@@ -1,0 +1,102 @@
+{
+ "schema": "guildrepaint.pipeline.batch/1",
+ "id": "providers-demo",
+ "title": "云端生图接入示例（默认全 mock：无 key / 无网络 / 不占 GPU）",
+ "description": "演示 provider 抽象如何接进声明式任务图：prompt 库渲染 -> type=generate 按 routing 选 provider -> generate_task 内跑 qa.py -> manifest/contact sheet，最后 report.py 汇总。",
+ "version": 1,
+ "max_hours": 1,
+ "defaults": {
+  "cwd": "F:/Program Files/Steam/steamapps/common/Our Adventurer Guild",
+  "timeout_s": 900,
+  "retries": 0,
+  "ram_guard": {
+   "max_used_frac": 0.92,
+   "min_free_gb": 0.3,
+   "wait_s": 60
+  }
+ },
+ "report": {
+  "title": "providers demo · 云端生图接入（mock）",
+  "require_pass": false,
+  "limits": [
+   "默认全 mock：没有 API key 且未设置 GUILDREPAINT_ALLOW_NETWORK=1 时绝不真调用；输出是 PIL 画的假图，只验证管线不是验美术。",
+   "generate 任务的机械 QA 由 providers/generate_task.py 内部调用 pipeline/qa.py（fail_mode=screen，结果在 manifest.qa），report 里只作参考不阻断。",
+   "真调用需要：设置 ARK_API_KEY / SILICONFLOW_API_KEY / MODELSCOPE_API_KEY（pollinations 免 key），并显式 allow_network；comfy-local 还受 providers.json 的 paused/gate_flag 控制，GPU 被本地批次占用时不得提交。",
+   "mock 记录写进 pipeline/providers/cost_ledger.jsonl（billing=mock），预算闸门默认不计 mock 支出。"
+  ]
+ },
+ "tasks": [
+  {
+   "id": "render-icon-prompts",
+   "type": "prompt",
+   "description": "prompt_lib 渲染 item.icon 卡片，输出 render/1 JSON 给 generate 用",
+   "params": {
+    "mode": "emit",
+    "set": "ui_item",
+    "card": "item.icon",
+    "format": "cards",
+    "matrix": [
+     "subject=small red health potion round glass bottle cork stopper,steel short sword simple crossguard leather grip"
+    ],
+    "out": "{state_dir}/prompts/item-icons.json"
+   },
+   "outputs": [
+    "{state_dir}/prompts/item-icons.json"
+   ]
+  },
+  {
+   "id": "gen-icons",
+   "type": "generate",
+   "description": "icon/cheap：cloud 链（siliconflow -> pollinations -> comfy-local），512，n=2，QA 自动重试 1 轮",
+   "deps": [
+    "render-icon-prompts"
+   ],
+   "params": {
+    "asset_class": "icon",
+    "tier": "cheap",
+    "prompt_file": "{state_dir}/prompts/item-icons.json",
+    "out_dir": "{state_dir}/gen-icons",
+    "n": 2,
+    "seed": 1000,
+    "qa": {
+     "stage": "gen_image",
+     "auto_retry": 1,
+     "hard_fail": false
+    }
+   },
+   "outputs": [
+    "{state_dir}/gen-icons/manifest.json",
+    "{state_dir}/gen-icons/gen/*.png"
+   ],
+   "timeout_s": 900
+  },
+  {
+   "id": "gen-scene-draft",
+   "type": "generate",
+   "description": "scene/cheap：1024 草稿（只出构图，正式 2K 走 premium）",
+   "params": {
+    "asset_class": "scene",
+    "tier": "cheap",
+    "prompts": [
+     {
+      "id": "hub.whole.draft",
+      "positive": "anime RPG guild hub interior wide establishing shot, warm ivory stone, wooden beams, heraldic banners"
+     }
+    ],
+    "out_dir": "{state_dir}/gen-scene",
+    "n": 1,
+    "seed": 2000,
+    "qa": {
+     "stage": "gen_image",
+     "auto_retry": 0,
+     "hard_fail": false
+    }
+   },
+   "outputs": [
+    "{state_dir}/gen-scene/manifest.json",
+    "{state_dir}/gen-scene/gen/*.png"
+   ],
+   "timeout_s": 900
+  }
+ ]
+}

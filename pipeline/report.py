@@ -231,6 +231,35 @@ def build_report(batch, status, metrics_recs, exc_recs, sheets, title, flag_path
             A("- %s → **%s**：%s" % (tid, st, esc(err or "")))
         A("")
 
+    gen_rows = []
+    for tid, t in tasks.items():
+        g = t.get("generate") or {}
+        if g:
+            gen_rows.append((tid, g))
+    if gen_rows:
+        A("### 2.1 生成阶段（type=generate，providers 层）")
+        A("")
+        A("| task | mode | route | prompts | images | PASS/RETRY/QA_FAIL | real CNY | mock CNY | run_id |")
+        A("|---|---|---|---|---|---|---|---|---|")
+        total_real = 0.0
+        total_mock = 0.0
+        for tid, g in gen_rows:
+            counts = g.get("counts") or {}
+            cost = g.get("cost") or {}
+            total_real += float(cost.get("real_cny") or 0)
+            total_mock += float(cost.get("mock_cny") or 0)
+            A("| %s | %s | %s | %s | %s | %s/%s/%s | %.4f | %.4f | %s |" % (
+                tid, g.get("mode"), g.get("route"), counts.get("prompts"), counts.get("images"),
+                counts.get("PASS"), counts.get("RETRY"), counts.get("QA_FAIL"),
+                float(cost.get("real_cny") or 0), float(cost.get("mock_cny") or 0), g.get("run_id")))
+        A("")
+        A("成本合计：real CNY %.4f / mock CNY %.4f（mock 不计费；real=0 表示全程未发生网络调用）。" % (
+            total_real, total_mock))
+        A("")
+        for tid, g in gen_rows:
+            A("- %s manifest：%s" % (tid, md_link(g.get("manifest"))))
+        A("")
+
     A("## 3. 机械验收 (QA)")
     A("")
     if not metrics_recs:
