@@ -1,0 +1,580 @@
+{
+ "stage": "paperdoll-parts-04",
+ "payload": "F:\\Program Files\\Steam\\steamapps\\common\\Our Adventurer Guild\\GuildRepaint\\tools\\payload",
+ "base": "F:\\dsh-tmp\\paperdoll-all\\state-characters11",
+ "clean": "F:\\dsh-tmp\\guild-clean\\Our Adventuring Guild_Data",
+ "counts": {
+  "append": 6,
+  "update-with-legacy": 14
+ },
+ "rows": [
+  {
+   "texture": "sactx-2-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "file": "resources.assets.resS",
+   "offset": 175586128,
+   "size": 5592432,
+   "stage_key": "paperdoll-parts-04-resources.assets-p220-175586128.z",
+   "base_sha_ok": true,
+   "final_sha_ok": true,
+   "status": "append",
+   "merge_row": [
+    "sactx-2-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "resources.assets.resS",
+    175586128,
+    5592432,
+    "4e796a2c44d75db7e89d0a692b8aa6aaf16b135241d4cf30c9687b79710b28d7",
+    "71db7d367a291cc1737100f9f0bd472c2d22f773676295b9b7ce84bd44201683",
+    "paperdoll-parts-04-175586128.z"
+   ],
+   "clean_matches_base": true
+  },
+  {
+   "texture": "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "file": "resources.assets.resS",
+   "offset": 197955840,
+   "size": 5592432,
+   "stage_key": "paperdoll-parts-04-resources.assets-p223-197955840.z",
+   "base_sha_ok": true,
+   "final_sha_ok": true,
+   "status": "append",
+   "merge_row": [
+    "sactx-3-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "resources.assets.resS",
+    197955840,
+    5592432,
+    "74d8acaa642e2f20758ba99491ef0fe5f9844ee8549e0c272301927edfe6233f",
+    "94e9b93c54e6f072b8d52275f3669fdc6add51ae10f8348eb6945106ff90d60b",
+    "paperdoll-parts-04-197955840.z"
+   ],
+   "clean_matches_base": true
+  },
+  {
+   "texture": "sactx-5-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "file": "resources.assets.resS",
+   "offset": 242695264,
+   "size": 5592432,
+   "stage_key": "paperdoll-parts-04-resources.assets-p229-242695264.z",
+   "base_sha_ok": true,
+   "final_sha_ok": true,
+   "status": "append",
+   "merge_row": [
+    "sactx-5-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "resources.assets.resS",
+    242695264,
+    5592432,
+    "e388dbbbf9d521e16ff69cbc332e649f5df2837b3129102dbd4db3810147fcde",
+    "410a37953aaeda3b17d03aa92eaa732c496c9ae5ef8f6d32aa5301d3bd7947db",
+    "paperdoll-parts-04-242695264.z"
+   ],
+   "clean_matches_base": true
+  },
+  {
+   "texture": "sactx-7-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "file": "resources.assets.resS",
+   "offset": 281842256,
+   "size": 5592432,
+   "stage_key": "paperdoll-parts-04-resources.assets-p234-281842256.z",
+   "base_sha_ok": true,
+   "final_sha_ok": true,
+   "status": "append",
+   "merge_row": [
+    "sactx-7-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "resources.assets.resS",
+    281842256,
+    5592432,
+    "1e7c587d266a3db9c960b0f08dc5a7e3a3fbba884069ea392018b03bcfaaa55a",
+    "265ec39c0efe8a1af39deff530c106d04f2769785a7e05ebf5224d7ee8b11e5e",
+    "paperdoll-parts-04-281842256.z"
+   ],
+   "clean_matches_base": true
+  },
+  {
+   "texture": "sactx-10-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "file": "resources.assets.resS",
+   "offset": 332174096,
+   "size": 5592432,
+   "stage_key": "paperdoll-parts-04-resources.assets-p240-332174096.z",
+   "base_sha_ok": true,
+   "final_sha_ok": true,
+   "status": "append",
+   "merge_row": [
+    "sactx-10-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "resources.assets.resS",
+    332174096,
+    5592432,
+    "d2d379f41b67658d0f7ce4e3744f24a463ce7173bc13e5077b209259ff353b5d",
+    "71e7a45d8aaba4907caf3d781776553e434a67aac8a32c9746abb429324d0224",
+    "paperdoll-parts-04-332174096.z"
+   ],
+   "clean_matches_base": true
+  },
+  {
+   "texture": "sactx-11-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+   "file": "resources.assets.resS",
+   "offset": 348951376,
+   "size": 5592432,
+   "stage_key": "paperdoll-parts-04-resources.assets-p242-348951376.z",
+   "base_sha_ok": true,
+   "final_sha_ok": true,
+   "status": "append",
+   "merge_row": [
+    "sactx-11-2048x2048-DXT5|BC3-ClassesSpriteAtlas-06db4df5",
+    "resources.assets.resS",
+    348951376,
+    5592432,
+    "34e748cb0ef9bfcda674335fa1208a98582e385e24c2003c4db68132d89d9f66",
+    "a81cd14d7019dbdbc02122ab2e27b85b219215b941b37e5b54af7b51851b4aad",
+    "paperdoll-parts-04-348951376.z"
+   ],
+   "clean_matches_base": true
+  },
+  {
+   "texture": "sactx-0-256x512-DXT5|BC3-Face04_MaleSpriteAtlas-aaa70ef4",
+   "file": "sharedassets1.assets.resS",
+   "offset": 124737632,
+   "size": 174800,
+   "stage_key": "paperdoll-parts-04-sharedassets1.assets-p63-124737632.z",
+   "base_sha_ok": true,
+   "final_sha_ok": true,
+   "shipped": {
+    "key": "sharedassets1-63.z",
+    "old": "39a4bbe5f4fb39cafcfdafa9a6352e1efd66d84f7713f258cedaacf0a804e578",
+    "new": "aff7abeb05477dea0eb731f0ffe7fff0bb6ab61d7299399512c15a608cc0c54d",
+    "known_legacy": false
+   },
+   "shipped_patch_ok": true,
+   "clean_matches_shipped_old": true,
+   "status": "update-with-legacy",
+   "legacy": {
+    "file": "legacy-sharedassets1-63.z",
+    "previous_new": "aff7abeb05477dea0eb731f0ffe7fff0bb6ab61d7299399512c15a608cc0c54d",
+    "clean_ok": true
+   },
+   "merge_row": [
+    "sactx-0-256x512-DXT5|BC3-Face04_MaleSpriteAtlas-aaa70ef4",
+    "sharedassets1.assets.resS",
+    124737632,
+    174800,
+    "39a4bbe5f4fb39cafcfdafa9a6352e1efd66d84f7713f258cedaacf0a804e578",
+    "e72a32f870bb44479a3c5949a5657409a0effa13867fa953de5eb4ddf10562dd",
+    "sharedassets1-63.z"
+   ]
+  },
+  {
+   "texture": "sactx-0-256x512-DXT5|BC3-Hair_14_SpriteAtlas-0c9dced1",
+   "file": "sharedassets2.assets.resS",
+   "offset": 5001360,
+   "size": 174800,
+   "stage_key": "paperdoll-parts-04-sharedassets2.assets-p60-5001360.z",
+   "base_sha_ok": true,
+   "final_sha_ok": true,
+   "shipped": {
+    "key": "sharedassets2-60.z",
+    "old": "f06aeee1f339ec5d2c6b91be7226ae7da308f781fd2cf2a6022cd42f1da13dc5",
+    "new": "44101b0a72b035978ab54e3f37f55b412025f1f908907fba730903766d9a8343",
+    "known_legacy": false
+   },
+   "shipped_patch_ok": true,
+   "clean_matches_shipped_old": true,
+   "status": "update-with-legacy",
+   "legacy": {
+    "file": "legacy-sharedassets2-60.z",
+    "previous_new": "44101b0a72b035978ab54e3f37f55b412025f1f908907fba730903766d9a8343",
+    "clean_ok": true
+   },
+   "merge_row": [
+    "sactx-0-256x512-DXT5|BC3-Hair_14_SpriteAtlas-0c9dced1",
+    "sharedassets2.assets.resS",
+    5001360,
+    174800,
+    "f06aeee1f339ec5d2c6b91be7226ae7da308f781fd2cf2a6022cd42f1da13dc5",
+    "3e8928f4bf93c8032e3253b4929b62e1fe2ceb5a5ced04c85f73a6c362479521",
+    "sharedassets2-60.z"
+   ]
+  },
+  {
+   "texture": "sactx-0-1024x512-DXT5|BC3-Hair29_SpriteAtlas-1342f8e4",
+   "file": "sharedassets2.assets.resS",
+   "offset": 7273312,
+   "size": 699088,
+   "stage_key": "paperdoll-parts-04-sharedassets2.assets-p62-7273312.z",
+   "base_sha_ok": true,
+   "final_sha_ok": true,
+   "shipped": {
+    "key": "sharedassets2-62.z",
+    "old": "57db32fd6cc37056a77d5bda73da1cbe0be88048e05ce5d040b2523c912bebd4",
+    "new": "249ba7b5a79ee7da6509e9e64dcadf53d5256958dcf0694192041c7b5e44577a",
+    "known_legacy": false
+   },
+   "shipped_patch_ok": true,
+   "clean_matches_shipped_old": true,
+   "status": "update-with-legacy",
+   "legacy": {
+    "file": "legacy-sharedassets2-62.z",
+    "previous_new": "249ba7b5a79ee7da6509e9e64dcadf53d5256958dcf0694192041c7b5e44577a",
+    "clean_ok": true
+   },
+   "merge_row": [
+    "sactx-0-1024x512-DXT5|BC3-Hair29_SpriteAtlas-1342f8e4",
+    "sharedassets2.assets.resS",
+    7273312,
+    699088,
+    "57db32fd6cc37056a77d5bda73da1cbe0be88048e05ce5d040b2523c912bebd4",
+    "181fce3be79ce277fc3bec77e3e77c931c50cc5da628e1048d05d5950b9471eb",
+    "sharedassets2-62.z"
+   ]
+  },
+  {
+   "texture": "sactx-0-256x512-DXT5|BC3-Face01_FemaleSpriteAtlas-1a6f7e0e",
+   "file": "sharedassets2.assets.resS",
+   "offset": 9545376,
+   "size": 174800,
+   "stage_key": "paperdoll-parts-04-sharedassets2.assets-p66-9545376.z",
+   "base_sha_ok": true,
+   "final_sha_ok": true,
+   "shipped": {
+    "key": "sharedassets2-66.z",
+    "old": "5f30d7309938eb5a475fdb5fec1173c6bffcf680d029a814101b3f6f04d0655a",
+    "new": "b6e210a635f5e1930ed86c6aeeb651bd164fdd5a4e6ef5b334f4e5409dc24ac8",
+    "known_legacy": false
+   },
+   "shipped_patch_ok": true,
+   "clean_matches_shipped_old": true,
+   "status": "update-with-legacy",
+   "legacy": {
+    "file": "legacy-sharedassets2-66.z",
+    "previous_new": "b6e210a635f5e1930ed86c6aeeb651bd164fdd5a4e6ef5b334f4e5409dc24ac8",
+    "clean_ok": true
+   },
+   "merge_row": [
+    "sactx-0-256x512-DXT5|BC3-Face01_FemaleSpriteAtlas-1a6f7e0e",
+    "sharedassets2.assets.resS",
+    9545376,
+    174800,
+    "5f30d7309938eb5a475fdb5fec1173c6bffcf680d029a814101b3f6f04d0655a",
+    "cc3d4ecc88634b327c0bffceb38690dec3ac7c7134a3a25524bf8ea71eab9f56",
+    "sharedassets2-66.z"
+   ]
+  },
+  {
+   "texture": "sactx-0-256x256-DXT5|BC3-Faces14_SpriteAtlas-3abba26d",
+   "file": "sharedassets2.assets.resS",
+   "offset": 35235776,
+   "size": 87408,
+   "stage_key": "paperdoll-parts-04-sharedassets2.assets-p74-35235776.z",
+   "base_sha_ok": true,
+   "final_sha_ok": true,
+   "shipped": {
+    "key": "sharedassets2-74.z",
+    "old": "97c0b8a13b58f6c79b7c1f4cc677a6c987843b74323f1c438e394741e44bf4eb",
+    "new": "1e8190c0582363bb1d3113c9f065d602e85fd43ce7556cc728f119561ae2b807",
+    "known_legacy": false
+   },
+   "shipped_patch_ok": true,
+   "clean_matches_shipped_old": true,
+   "status": "update-with-legacy",
+   "legacy": {
+    "file": "legacy-sharedassets2-74.z",
+    "previous_new": "1e8190c0582363bb1d3113c9f065d602e85fd43ce7556cc728f119561ae2b807",
+    "clean_ok": true
+   },
+   "merge_row": [
+    "sactx-0-256x256-DXT5|BC3-Faces14_SpriteAtlas-3abba26d",
+    "sharedassets2.assets.resS",
+    35235776,
+    87408,
+    "97c0b8a13b58f6c79b7c1f4cc677a6c987843b74323f1c438e394741e44bf4eb",
+    "f039276b5a9b4976b06c256ce52f48af84042aad565a2ae1ba77d71ce5c6b406",
+    "sharedassets2-74.z"
+   ]
+  },
+  {
+   "texture": "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+   "file": "sharedassets2.assets.resS",
+   "offset": 46683216,
+   "size": 699088,
+   "stage_key": "paperdoll-parts-04-sharedassets2.assets-p91-46683216.z",
+   "base_sha_ok": true,
+   "final_sha_ok": true,
+   "shipped": {
+    "key": "sharedassets2-91.z",
+    "old": "f4f5bcc8216ed3eab3c5fcbf25046cedb54ac5f873cba327517e17b52280339c",
+    "new": "32d2d17f532dfe0f4ffe8fab574f9a6db5767bafffafce79eeac8f741511e29a",
+    "known_legacy": false
+   },
+   "shipped_patch_ok": true,
+   "clean_matches_shipped_old": true,
+   "status": "update-with-legacy",
+   "legacy": {
+    "file": "legacy-sharedassets2-91.z",
+    "previous_new": "32d2d17f532dfe0f4ffe8fab574f9a6db5767bafffafce79eeac8f741511e29a",
+    "clean_ok": true
+   },
+   "merge_row": [
+    "sactx-0-512x1024-DXT5|BC3-Hair_07_SpriteAtlas-77b0ddc0",
+    "sharedassets2.assets.resS",
+    46683216,
+    699088,
+    "f4f5bcc8216ed3eab3c5fcbf25046cedb54ac5f873cba327517e17b52280339c",
+    "0a135ad7a4fbfed3319bed34d9eaf53663a93f1621252c4217a88dfccc98d2dc",
+    "sharedassets2-91.z"
+   ]
+  },
+  {
+   "texture": "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+   "file": "sharedassets2.assets.resS",
+   "offset": 71150128,
+   "size": 174800,
+   "stage_key": "paperdoll-parts-04-sharedassets2.assets-p95-71150128.z",
+   "base_sha_ok": true,
+   "final_sha_ok": true,
+   "shipped": {
+    "key": "sharedassets2-95.z",
+    "old": "77a6452cea69519cd06ad2901ba9a351d450038ef3509ccffe1149e659d4ae07",
+    "new": "466a5214994b50a3ac997f6f1a6a9f0213cb07faf1baf5b2732dca2619074005",
+    "known_legacy": false
+   },
+   "shipped_patch_ok": true,
+   "clean_matches_shipped_old": true,
+   "status": "update-with-legacy",
+   "legacy": {
+    "file": "legacy-sharedassets2-95.z",
+    "previous_new": "466a5214994b50a3ac997f6f1a6a9f0213cb07faf1baf5b2732dca2619074005",
+    "clean_ok": true
+   },
+   "merge_row": [
+    "sactx-0-256x512-DXT5|BC3-Face09_FemaleSpriteAtlas-79f9028a",
+    "sharedassets2.assets.resS",
+    71150128,
+    174800,
+    "77a6452cea69519cd06ad2901ba9a351d450038ef3509ccffe1149e659d4ae07",
+    "135d4bcb7ec16532eadc9655409e93a94440a8628a6a020bd07ca0ef8c6049ff",
+    "sharedassets2-95.z"
+   ]
+  },
+  {
+   "texture": "sactx-0-256x512-DXT5|BC3-Face07_MaleSpriteAtlas-91b319b3",
+   "file": "sharedassets2.assets.resS",
+   "offset": 74820320,
+   "size": 174800,
+   "stage_key": "paperdoll-parts-04-sharedassets2.assets-p100-74820320.z",
+   "base_sha_ok": true,
+   "final_sha_ok": true,
+   "shipped": {
+    "key": "sharedassets2-100.z",
+    "old": "3ccc333186bb8d96babf53b7f264cf71d65cf2a14d5f3b7d891aa493f6886b7f",
+    "new": "8d6ef4a930db4d24aead7cb45b70b271de83fa11ca1d7013188a27c6be12c0bd",
+    "known_legacy": false
+   },
+   "shipped_patch_ok": true,
+   "clean_matches_shipped_old": true,
+   "status": "update-with-legacy",
+   "legacy": {
+    "file": "legacy-sharedassets2-100.z",
+    "previous_new": "8d6ef4a930db4d24aead7cb45b70b271de83fa11ca1d7013188a27c6be12c0bd",
+    "clean_ok": true
+   },
+   "merge_row": [
+    "sactx-0-256x512-DXT5|BC3-Face07_MaleSpriteAtlas-91b319b3",
+    "sharedassets2.assets.resS",
+    74820320,
+    174800,
+    "3ccc333186bb8d96babf53b7f264cf71d65cf2a14d5f3b7d891aa493f6886b7f",
+    "a671cc2166db86fd385ca77ed57dcd5a4fd2710383c2933da2fb1adadb14c9e0",
+    "sharedassets2-100.z"
+   ]
+  },
+  {
+   "texture": "sactx-0-256x256-DXT5|BC3-Faces13_SpriteAtlas-93b93d6e",
+   "file": "sharedassets2.assets.resS",
+   "offset": 76043760,
+   "size": 87408,
+   "stage_key": "paperdoll-parts-04-sharedassets2.assets-p103-76043760.z",
+   "base_sha_ok": true,
+   "final_sha_ok": true,
+   "shipped": {
+    "key": "sharedassets2-103.z",
+    "old": "bb335b3f9e86e0ad81d2a8a96e7f929329397d7ca95967fc61cac0a0e26c987b",
+    "new": "3188cfc9fba04bd51699c130ccb8aead780345679bf5f6a60b95d746771eb64a",
+    "known_legacy": false
+   },
+   "shipped_patch_ok": true,
+   "clean_matches_shipped_old": true,
+   "status": "update-with-legacy",
+   "legacy": {
+    "file": "legacy-sharedassets2-103.z",
+    "previous_new": "3188cfc9fba04bd51699c130ccb8aead780345679bf5f6a60b95d746771eb64a",
+    "clean_ok": true
+   },
+   "merge_row": [
+    "sactx-0-256x256-DXT5|BC3-Faces13_SpriteAtlas-93b93d6e",
+    "sharedassets2.assets.resS",
+    76043760,
+    87408,
+    "bb335b3f9e86e0ad81d2a8a96e7f929329397d7ca95967fc61cac0a0e26c987b",
+    "7d5cc75fba062578ed42c475581f8b88c6278e6c2a5f32a15602fc90d85811be",
+    "sharedassets2-103.z"
+   ]
+  },
+  {
+   "texture": "sactx-0-512x1024-DXT5|BC3-Hair_23_SpriteAtlas-b227ed6d",
+   "file": "sharedassets2.assets.resS",
+   "offset": 82073312,
+   "size": 699088,
+   "stage_key": "paperdoll-parts-04-sharedassets2.assets-p110-82073312.z",
+   "base_sha_ok": true,
+   "final_sha_ok": true,
+   "shipped": {
+    "key": "sharedassets2-110.z",
+    "old": "a6d9375d5481e34f0115aa6b2451805531adc9e01a5bc52baccf8f0b63d88759",
+    "new": "ce5274710c97d635831811c644e9c7acd5d9c3507b9f0a2cce058b23fafd2d44",
+    "known_legacy": false
+   },
+   "shipped_patch_ok": true,
+   "clean_matches_shipped_old": true,
+   "status": "update-with-legacy",
+   "legacy": {
+    "file": "legacy-sharedassets2-110.z",
+    "previous_new": "ce5274710c97d635831811c644e9c7acd5d9c3507b9f0a2cce058b23fafd2d44",
+    "clean_ok": true
+   },
+   "merge_row": [
+    "sactx-0-512x1024-DXT5|BC3-Hair_23_SpriteAtlas-b227ed6d",
+    "sharedassets2.assets.resS",
+    82073312,
+    699088,
+    "a6d9375d5481e34f0115aa6b2451805531adc9e01a5bc52baccf8f0b63d88759",
+    "5c1cd4206a58057b40cdbd33daf784d20dce641ace77ea855bd661ac8ddcdbfc",
+    "sharedassets2-110.z"
+   ]
+  },
+  {
+   "texture": "sactx-0-512x1024-DXT5|BC3-Hair_37_SpriteAtlas-d5bd943f",
+   "file": "sharedassets2.assets.resS",
+   "offset": 103569488,
+   "size": 699088,
+   "stage_key": "paperdoll-parts-04-sharedassets2.assets-p121-103569488.z",
+   "base_sha_ok": true,
+   "final_sha_ok": true,
+   "shipped": {
+    "key": "sharedassets2-121.z",
+    "old": "e6b2a426b1514c3e55127c7a6131e9cd4888767e22e413838c57d59de8543687",
+    "new": "67855bf202c92d8d4eb09fb7e310c5617d8416c5ec2bf9d509865ddc1881b6e5",
+    "known_legacy": false
+   },
+   "shipped_patch_ok": true,
+   "clean_matches_shipped_old": true,
+   "status": "update-with-legacy",
+   "legacy": {
+    "file": "legacy-sharedassets2-121.z",
+    "previous_new": "67855bf202c92d8d4eb09fb7e310c5617d8416c5ec2bf9d509865ddc1881b6e5",
+    "clean_ok": true
+   },
+   "merge_row": [
+    "sactx-0-512x1024-DXT5|BC3-Hair_37_SpriteAtlas-d5bd943f",
+    "sharedassets2.assets.resS",
+    103569488,
+    699088,
+    "e6b2a426b1514c3e55127c7a6131e9cd4888767e22e413838c57d59de8543687",
+    "3d27dfd97c73b972a1a6fe8465d2c065b6995f6b51ac84d7df85feed7160447e",
+    "sharedassets2-121.z"
+   ]
+  },
+  {
+   "texture": "sactx-0-512x1024-DXT5|BC3-Hair_01_SpriteAtlas-df8eefa4",
+   "file": "sharedassets2.assets.resS",
+   "offset": 106021792,
+   "size": 699088,
+   "stage_key": "paperdoll-parts-04-sharedassets2.assets-p126-106021792.z",
+   "base_sha_ok": true,
+   "final_sha_ok": true,
+   "shipped": {
+    "key": "sharedassets2-126.z",
+    "old": "0413699c838f2aa95c9315e0da10524ed2d71b22a733c87051caf39688744ffb",
+    "new": "7ac634d23a3c0bb1e93e2f9dc9347c7d1b4036ebd3a2433d3d1c48ae072343b9",
+    "known_legacy": false
+   },
+   "shipped_patch_ok": true,
+   "clean_matches_shipped_old": true,
+   "status": "update-with-legacy",
+   "legacy": {
+    "file": "legacy-sharedassets2-126.z",
+    "previous_new": "7ac634d23a3c0bb1e93e2f9dc9347c7d1b4036ebd3a2433d3d1c48ae072343b9",
+    "clean_ok": true
+   },
+   "merge_row": [
+    "sactx-0-512x1024-DXT5|BC3-Hair_01_SpriteAtlas-df8eefa4",
+    "sharedassets2.assets.resS",
+    106021792,
+    699088,
+    "0413699c838f2aa95c9315e0da10524ed2d71b22a733c87051caf39688744ffb",
+    "c14acd81ce90a22b748106af6d333e863c9bea5341f584fe12f11acb05d886d9",
+    "sharedassets2-126.z"
+   ]
+  },
+  {
+   "texture": "sactx-0-1024x1024-DXT5|BC3-Hair_16_SpriteAtlas-ee679bf8",
+   "file": "sharedassets2.assets.resS",
+   "offset": 110216336,
+   "size": 1398128,
+   "stage_key": "paperdoll-parts-04-sharedassets2.assets-p133-110216336.z",
+   "base_sha_ok": true,
+   "final_sha_ok": true,
+   "shipped": {
+    "key": "sharedassets2-133.z",
+    "old": "e93858d0c1e4226cc8b19ee5728be72ef10348b1f1cfb86aeb9baca43b2e5057",
+    "new": "317c834c4dc2203fb164fdd67a4b70c7ab831794dde2969a2c15c253e3003ab2",
+    "known_legacy": false
+   },
+   "shipped_patch_ok": true,
+   "clean_matches_shipped_old": true,
+   "status": "update-with-legacy",
+   "legacy": {
+    "file": "legacy-sharedassets2-133.z",
+    "previous_new": "317c834c4dc2203fb164fdd67a4b70c7ab831794dde2969a2c15c253e3003ab2",
+    "clean_ok": true
+   },
+   "merge_row": [
+    "sactx-0-1024x1024-DXT5|BC3-Hair_16_SpriteAtlas-ee679bf8",
+    "sharedassets2.assets.resS",
+    110216336,
+    1398128,
+    "e93858d0c1e4226cc8b19ee5728be72ef10348b1f1cfb86aeb9baca43b2e5057",
+    "a62ac1843d453765bcdab32abafce7dff4079a99d38083c6e5c1e79b93985be9",
+    "sharedassets2-133.z"
+   ]
+  },
+  {
+   "texture": "sactx-0-512x512-DXT5|BC3-Hair_43_SpriteAtlas-ef2695f6",
+   "file": "sharedassets2.assets.resS",
+   "offset": 111614464,
+   "size": 349552,
+   "stage_key": "paperdoll-parts-04-sharedassets2.assets-p134-111614464.z",
+   "base_sha_ok": true,
+   "final_sha_ok": true,
+   "shipped": {
+    "key": "sharedassets2-134.z",
+    "old": "54ba43f09145184e1cc1ce902b599e80cf3909fb16d5e82d8ecc3f0840b1ff7b",
+    "new": "61d0147eca2ce5a1a252d666358c0d82eea1ee8b77d1e98ecafeca75c0d13772",
+    "known_legacy": false
+   },
+   "shipped_patch_ok": true,
+   "clean_matches_shipped_old": true,
+   "status": "update-with-legacy",
+   "legacy": {
+    "file": "legacy-sharedassets2-134.z",
+    "previous_new": "61d0147eca2ce5a1a252d666358c0d82eea1ee8b77d1e98ecafeca75c0d13772",
+    "clean_ok": true
+   },
+   "merge_row": [
+    "sactx-0-512x512-DXT5|BC3-Hair_43_SpriteAtlas-ef2695f6",
+    "sharedassets2.assets.resS",
+    111614464,
+    349552,
+    "54ba43f09145184e1cc1ce902b599e80cf3909fb16d5e82d8ecc3f0840b1ff7b",
+    "1550936bb7080656f5caf5e26ea68d4e0a490341e39ca8f07ed471d85194aa36",
+    "sharedassets2-134.z"
+   ]
+  }
+ ]
+}
