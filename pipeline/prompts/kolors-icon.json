@@ -1,0 +1,10 @@
+{
+ "note": "Kolors 强制二次元平涂模板（2026-12-10 实测有效；negative 必须包含 realistic/oil painting/3d/gradient）",
+ "positive": "masterpiece, best quality, anime game item icon, cel shading, flat colors, clean thick lineart, dark warm brown outlines, 2d illustration, vibrant flat colors, crisp edges, {subject}, simple dark background, centered, no text",
+ "negative": "realistic, photorealistic, 3d render, cgi, oil painting, thick painting, brush strokes, semi-realistic, painting, gradient shading, soft airbrush, blurry, lowres, watermark, text, frame, border",
+ "providers": {
+  "kolors": "Kwai-Kolors/Kolors",
+  "qwen": "Qwen/Qwen-Image",
+  "zhipu": "cogview-3-flash"
+ }
+}

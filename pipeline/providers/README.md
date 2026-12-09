@@ -23,10 +23,13 @@ python pipeline/providers/generate_task.py --asset-class character --tier standa
 # 3) 真跑（需要 key + allow-network）
 python pipeline/providers/generate_task.py --task-file my-task.json --allow-network
 
-# 4) 成本汇总
-python pipeline/providers/cost_ledger.py summary --by provider,model,asset_class --budget 60
+# 4) 成本汇总（免费额度用 real-free 区分）
+python pipeline/providers/cost_ledger.py summary --by provider,model,asset_class --budget 0
 
-# 5) runner 集成示例（默认 mock）
+# 5) 检测一张图是否带 AI生成 水印
+python pipeline/providers/watermark.py --image path/to/img.png --json
+
+# 6) runner 集成示例（默认 mock）
 python pipeline/runner.py --batch pipeline/providers/demo-batch.json --dry-run
 ~~~
 
@@ -37,13 +40,16 @@ python pipeline/runner.py --batch pipeline/providers/demo-batch.json --dry-run
 | base.py | Capability/GenerateRequest/GenerateResult/Provider + 错误/重试/限速/HTTP/价格 |
 | mock.py | 无 key 时的安全替身（真 PNG，带 seed / provider 标签） |
 | ark.py / siliconflow.py / modelscope.py / pollinations.py / comfy_local.py | 五个适配器 |
+| zhipu.py | 智谱 CogView-3-Flash（免费档，带「AI生成」水印；仅草稿/候选） |
+| watermark.py | 水印检测（右下角胶囊几何 + 模板 NCC）；--make-template 重建签名 |
 | registry.py | provider 注册 + mock 闸门 + 按 step.model 取实例 |
 | routing.py | routing.json 解析：asset_class × tier -> fallback 链 |
 | client.py | 链式编排：fallback、重试、预算闸门、记账 |
 | cost_ledger.py | append-only 台账 + 汇总 CLI + BudgetGuard |
 | generate_task.py | 任务 CLI（runner 与手工共用），内含 qa.py 调用与 manifest |
-| selftest.py | 11 项无 key 自测 |
+| selftest.py | 13 项无 key 自测（含 zhipu 免费草稿、水印检测） |
 | pricing.json / providers.json / routing.json | 价格假设 / provider 运行时配置 / 路由与预算 |
+| watermark_template.png/.json | 水印签名（从真实带水印产出裁出，仅用于检测） |
 | workflows/txt2img_sdxl.json | comfy-local 的 txt2img 模板（占位符替换） |
 | demo-batch.json | runner 集成示例（prompt 库 -> generate -> QA -> report） |
 | cost_ledger.jsonl | 实际调用台账（append-only） |

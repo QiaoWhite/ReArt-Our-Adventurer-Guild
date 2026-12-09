@@ -4,14 +4,14 @@
  "owner": "cloud-gen-integration (GuildRepaint)",
  "note": "本地生图为唯一来源（用户 2026-12-10 决定取消云端付费）；chains 默认全部指向 comfy-local，cloud provider 代码保留但禁用。唯一例外（lead 2026-12-10 指定）：icon/ui 的 cheap 档允许免费 zhipu:cogview-3-flash 做草稿/候选（带 AI生成 水印，禁止进 final）；SiliconFlow Kolors 该账号 402 余额不足，暂不参与任何链。付费 provider（ark/siliconflow/modelscope）保持 disabled。",
  "budget": {
-  "budget_cny": 0,
+  "budget_cny": 8,
   "per_call_max_cny": 8,
   "on_exceed": "stop",
   "include_mock": false,
   "require_known_price": true,
   "ledger": "pipeline/providers/cost_ledger.jsonl",
   "env_override": "GUILDREPAINT_BUDGET_CNY",
-  "note": "云端已取消，预算 0；任何真实付费调用都不允许（GUILDREPAINT_ALLOW_NETWORK 必须为 0）。"
+  "note": "用户充值 10 元；首批物品图标预算上限 8 元，超限即停。免费模型（zhipu/Kolors）成本 0 不占预算。"
  },
  "defaults": {
   "max_retries": 2,
@@ -246,18 +246,31 @@
  "chains": {
   "icon:cheap": [
    "zhipu:cogview-3-flash",
-   "pollinations:flux",
+   {
+    "provider": "siliconflow",
+    "model": "Kwai-Kolors/Kolors",
+    "size": 512,
+    "degrade": true
+   },
    {
     "provider": "comfy-local",
     "model": "animagine-xl-4.0.safetensors",
-    "size": 512
+    "size": 512,
+    "degrade": true
    }
   ],
   "icon:standard": [
    {
+    "provider": "siliconflow",
+    "model": "Qwen/Qwen-Image",
+    "size": 768
+   },
+   "zhipu:cogview-3-flash",
+   {
     "provider": "comfy-local",
     "model": "animagine-xl-4.0.safetensors",
-    "size": 768
+    "size": 768,
+    "degrade": true
    }
   ],
   "icon:premium": [
@@ -269,18 +282,31 @@
   ],
   "ui:cheap": [
    "zhipu:cogview-3-flash",
-   "pollinations:flux",
+   {
+    "provider": "siliconflow",
+    "model": "Kwai-Kolors/Kolors",
+    "size": 512,
+    "degrade": true
+   },
    {
     "provider": "comfy-local",
     "model": "animagine-xl-4.0.safetensors",
-    "size": 512
+    "size": 512,
+    "degrade": true
    }
   ],
   "ui:standard": [
    {
+    "provider": "siliconflow",
+    "model": "Qwen/Qwen-Image",
+    "size": 1024
+   },
+   "zhipu:cogview-3-flash",
+   {
     "provider": "comfy-local",
     "model": "animagine-xl-4.0.safetensors",
-    "size": 1024
+    "size": 1024,
+    "degrade": true
    }
   ],
   "ui:premium": [

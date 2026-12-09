@@ -239,8 +239,8 @@ def build_report(batch, status, metrics_recs, exc_recs, sheets, title, flag_path
     if gen_rows:
         A("### 2.1 生成阶段（type=generate，providers 层）")
         A("")
-        A("| task | mode | route | prompts | images | PASS/RETRY/QA_FAIL | real CNY | mock CNY | run_id |")
-        A("|---|---|---|---|---|---|---|---|---|")
+        A("| task | mode | route | prompts | images | PASS/RETRY/QA_FAIL | WATERMARK | FINAL_READY | real CNY | mock CNY | run_id |")
+        A("|---|---|---|---|---|---|---|---|---|---|---|")
         total_real = 0.0
         total_mock = 0.0
         for tid, g in gen_rows:
@@ -248,13 +248,22 @@ def build_report(batch, status, metrics_recs, exc_recs, sheets, title, flag_path
             cost = g.get("cost") or {}
             total_real += float(cost.get("real_cny") or 0)
             total_mock += float(cost.get("mock_cny") or 0)
-            A("| %s | %s | %s | %s | %s | %s/%s/%s | %.4f | %.4f | %s |" % (
+            watermark = int(counts.get("WATERMARK") or 0)
+            final_ready = int(counts.get("FINAL_READY") or 0)
+            run_id = str(g.get("run_id") or "")
+            if watermark:
+                run_id += " ⚠"
+            A("| %s | %s | %s | %s | %s | %s/%s/%s | %s | %s | %.4f | %.4f | %s |" % (
                 tid, g.get("mode"), g.get("route"), counts.get("prompts"), counts.get("images"),
                 counts.get("PASS"), counts.get("RETRY"), counts.get("QA_FAIL"),
-                float(cost.get("real_cny") or 0), float(cost.get("mock_cny") or 0), g.get("run_id")))
+                watermark, final_ready,
+                float(cost.get("real_cny") or 0), float(cost.get("mock_cny") or 0), run_id))
         A("")
-        A("成本合计：real CNY %.4f / mock CNY %.4f（mock 不计费；real=0 表示全程未发生网络调用）。" % (
+        A("成本合计：real CNY %.4f / mock CNY %.4f（mock 不计费；免费档 billing=real-free 的 cost 仍记 0；real=0 表示全程未发生付费调用）。" % (
             total_real, total_mock))
+        if any(int((g.get("counts") or {}).get("WATERMARK") or 0) for _tid, g in gen_rows):
+            A("")
+            A("⚠ = counts.WATERMARK > 0：该任务含带 AI 生成水印的条目，不能直接进 final（见该任务 manifest 的水印检测）。")
         A("")
         for tid, g in gen_rows:
             A("- %s manifest：%s" % (tid, md_link(g.get("manifest"))))
