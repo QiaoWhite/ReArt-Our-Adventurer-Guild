@@ -1,0 +1,146 @@
+{
+ "version": 1,
+ "updated": "2026-12-10",
+ "currency": "CNY",
+ "note": "价格是【假设值】，未在真实 key 下验证；cloud-api-survey 的调查结果回来后请校准此文件。verified=false 的条目必须先核对官方价格页再用于预算决策。comfy-local / pollinations 计为 0（本机 GPU 电费与免费额度不计入）。",
+ "source_policy": "每张价目都带 source_url；未标注来源的按 assumption 处理。",
+ "providers": {
+  "ark": {
+   "display": "火山方舟 Seedream（REST /api/v3/images/generations）",
+   "default_per_image": null,
+   "models": {
+    "doubao-seedream-3-0-t2i-250415": {
+     "per_image": 0.2,
+     "sizes": {
+      "512x512": 0.1,
+      "768x768": 0.15,
+      "2048x2048": 0.4
+     },
+     "verified": false,
+     "assumption": true,
+     "source_url": "https://docs.volcengine.com/docs/ark/model-pricing",
+     "note": "项目《二次元AI美术技术调研》记录 Seedream-4.0 约 0.20 元/张；3.0 按同档假设。"
+    },
+    "doubao-seedream-4-0-250828": {
+     "per_image": 0.2,
+     "sizes": {
+      "1536x1536": 0.3,
+      "2048x2048": 0.3,
+      "1024x1024": 0.2
+     },
+     "verified": false,
+     "assumption": true,
+     "source_url": "https://docs.volcengine.com/docs/ark/model-pricing",
+     "note": "组图 <=15 张/请求（调研结论）；单价按 0.20 元/张假设。"
+    },
+    "doubao-seedream-5-5": {
+     "per_image": 0.23,
+     "sizes": {
+      "1536x1536": 0.4,
+      "2048x2048": 0.52
+     },
+     "verified": false,
+     "assumption": true,
+     "source_url": "https://docs.volcengine.com/docs/ark/model-pricing",
+     "note": "调研记录 0.05 入 / 0.13-0.52 出 元；原生 RGBA、参考图 <=10。模型 ID 需在控制台核对。"
+    }
+   }
+  },
+  "siliconflow": {
+   "display": "硅基流动 SiliconFlow（/v1/images/generations，同步）",
+   "default_per_image": null,
+   "models": {
+    "Kwai-Kolors/Kolors": {
+     "per_image": 0.02,
+     "sizes": {},
+     "verified": false,
+     "assumption": true,
+     "source_url": "https://siliconflow.cn/pricing",
+     "note": "中文二次元向，1024 上限；低价档首选假设。"
+    },
+    "black-forest-labs/FLUX.1-schnell": {
+     "per_image": 0.01,
+     "sizes": {},
+     "verified": false,
+     "assumption": true,
+     "source_url": "https://siliconflow.cn/pricing",
+     "note": "快、便宜、风格偏写实；草稿档。"
+    },
+    "Qwen/Qwen-Image": {
+     "per_image": 0.05,
+     "sizes": {},
+     "verified": false,
+     "assumption": true,
+     "source_url": "https://siliconflow.cn/pricing",
+     "note": "指令遵循强，适合 UI/道具描述型 prompt。"
+    },
+    "stabilityai/stable-diffusion-3-5-large": {
+     "per_image": 0.05,
+     "sizes": {},
+     "verified": false,
+     "assumption": true,
+     "source_url": "https://siliconflow.cn/pricing",
+     "note": "备选风格档。"
+    }
+   }
+  },
+  "modelscope": {
+   "display": "魔搭 ModelScope API-Inference（异步 submit+poll）",
+   "default_per_image": null,
+   "models": {
+    "MusePublic/489_ckpt_FLUX_1": {
+     "per_image": 0,
+     "sizes": {},
+     "verified": false,
+     "assumption": true,
+     "source_url": "https://modelscope.cn/docs/model-service/API-Inference/intro",
+     "note": "免费额度模型；有并发/频率限制，按 0 元记账。模型 ID 需核对。"
+    }
+   }
+  },
+  "pollinations": {
+   "display": "Pollinations（免 key，GET 直出，强限速）",
+   "default_per_image": 0,
+   "models": {
+    "flux": {
+     "per_image": 0,
+     "sizes": {},
+     "verified": true,
+     "assumption": false,
+     "source_url": "https://github.com/pollinations/pollinations/blob/master/APIDOCS.md",
+     "note": "免 key；严格限速（约 1 请求/6s 量级），只适合草稿/填充。"
+    },
+    "turbo": {
+     "per_image": 0,
+     "sizes": {},
+     "verified": true,
+     "assumption": false,
+     "source_url": "https://github.com/pollinations/pollinations/blob/master/APIDOCS.md",
+     "note": "免 key；质量低。"
+    }
+   }
+  },
+  "comfy-local": {
+   "display": "本机 ComfyUI 127.0.0.1:8188（GPU 共享，作为兜底/高质量通道）",
+   "default_per_image": 0,
+   "models": {
+    "animagine-xl-4.0.safetensors": {
+     "per_image": 0,
+     "sizes": {},
+     "verified": true,
+     "assumption": false,
+     "source_url": "http://127.0.0.1:8188/object_info/CheckpointLoaderSimple",
+     "note": "本机已安装（已探测）；电费不计入成本，只计 GPU 时间。GPU 被怪物批次占用时禁止提交。"
+    },
+    "animagine-xl-3.1.safetensors": {
+     "per_image": 0,
+     "sizes": {},
+     "verified": true,
+     "assumption": false,
+     "source_url": "http://127.0.0.1:8188/object_info/CheckpointLoaderSimple",
+     "note": "本机已安装；旧版模型。"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "version": 1,
+ "updated": "2026-12-10",
+ "note": "provider 运行时配置。api_key_env 为 null 表示免 key（仍受 allow_network 控制）。paused=true 让该 provider 在本轮不可用（GPU 被占用时用）。",
+ "allow_network_env": "GUILDREPAINT_ALLOW_NETWORK",
+ "providers": {
+  "ark": {
+   "kind": "ark",
+   "enabled": true,
+   "api_key_env": "ARK_API_KEY",
+   "base_url": "https://ark.cn-beijing.volces.com",
+   "endpoint": "/api/v3/images/generations",
+   "default_model": "doubao-seedream-3-0-t2i-250415",
+   "timeout_s": 180,
+   "rate": {
+    "min_interval_s": 0.5,
+    "max_concurrency": 2
+   },
+   "params": {
+    "watermark": false,
+    "response_format": "url",
+    "send_negative": false
+   },
+   "note": "Seedream API 无 negative 字段（调研结论），负向词需写进正向 prompt（pipeline/prompts 已内嵌 no text/no watermark）。"
+  },
+  "siliconflow": {
+   "kind": "siliconflow",
+   "enabled": true,
+   "api_key_env": "SILICONFLOW_API_KEY",
+   "base_url": "https://api.siliconflow.cn",
+   "endpoint": "/v1/images/generations",
+   "default_model": "Kwai-Kolors/Kolors",
+   "timeout_s": 120,
+   "rate": {
+    "min_interval_s": 0.4,
+    "max_concurrency": 2
+   },
+   "params": {
+    "num_inference_steps": 24,
+    "guidance_scale": 7.5,
+    "send_negative": true
+   },
+   "note": "同步返回 images[].url。"
+  },
+  "modelscope": {
+   "kind": "modelscope",
+   "enabled": true,
+   "api_key_env": "MODELSCOPE_API_KEY",
+   "base_url": "https://api-inference.modelscope.cn",
+   "endpoint": "/v1/images/generations",
+   "task_endpoint": "/v1/tasks/{task_id}",
+   "default_model": "MusePublic/489_ckpt_FLUX_1",
+   "timeout_s": 90,
+   "poll_interval_s": 3,
+   "poll_timeout_s": 240,
+   "rate": {
+    "min_interval_s": 1,
+    "max_concurrency": 1
+   },
+   "params": {
+    "send_negative": true
+   },
+   "note": "异步：submit 拿 task_id，轮询 /v1/tasks/{id}。"
+  },
+  "pollinations": {
+   "kind": "pollinations",
+   "enabled": true,
+   "api_key_env": null,
+   "base_url": "https://image.pollinations.ai",
+   "endpoint": "/prompt/{prompt}",
+   "default_model": "flux",
+   "timeout_s": 180,
+   "rate": {
+    "min_interval_s": 6,
+    "max_concurrency": 1
+   },
+   "params": {
+    "nologo": true,
+    "enhance": false,
+    "safe": false
+   },
+   "note": "免 key、强限速；只做草稿/填充，绝不当主力。"
+  },
+  "comfy-local": {
+   "kind": "comfy_local",
+   "enabled": true,
+   "paused": false,
+   "api_key_env": null,
+   "base_url": "http://127.0.0.1:8188",
+   "workflow": "workflows/txt2img_sdxl.json",
+   "default_model": "animagine-xl-4.0.safetensors",
+   "timeout_s": 60,
+   "poll_timeout_s": 900,
+   "rate": {
+    "min_interval_s": 0,
+    "max_concurrency": 1
+   },
+   "gate_flag": null,
+   "params": {},
+   "note": "GPU 由本地批次占用时 paused=true 或写 gate_flag；绝不在批处理中途 interrupt 别人的任务。"
+  }
+ }
+}

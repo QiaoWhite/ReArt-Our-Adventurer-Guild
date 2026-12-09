@@ -1,0 +1,282 @@
+{
+ "schema": "guildrepaint.pipeline.batch/1",
+ "id": "scene-ground-controlnet",
+ "title": "Hub 场景 · ControlNet A/B → 人工选优里程碑 → ground-only → 拆分重组（GPU gate 关闭，当前 dry-run）",
+ "description": "把 scene-whole 的 6 张 ControlNet A/B 从生成、机械筛、LLM 里程碑选优、地面-only、拆分重组到 QA 写成任务图；GPU 阶段统一由 scene-controlnet-go.flag 控制。",
+ "version": 1,
+ "max_hours": 6,
+ "defaults": {
+  "cwd": "F:/Program Files/Steam/steamapps/common/Our Adventurer Guild",
+  "timeout_s": 3600,
+  "retries": 0,
+  "ram_guard": {
+   "max_used_frac": 0.94,
+   "min_free_gb": 0.5,
+   "wait_s": 600
+  }
+ },
+ "report": {
+  "title": "scene ground-only → ControlNet A/B 迁移示例",
+  "require_pass": true,
+  "limits": [
+   "本 batch 尚未真实执行：controlnet-gen / ground-gen 都受 F:/dsh-tmp/scene-controlnet-go.flag 控制（lead 在 GPU 释放后写），本次交付只验证 dry-run 计划。",
+   "gen_controlnet.py 读取 F:/dsh-tmp/scene-whole/spec_controlnet.json；pipeline/prompts/scene.json 是同一 prompt 的规范化副本，脚本接入 prompt-file 是下一步迁移项。",
+   "A/B 候选只做 screen（advisory），最终选优必须由人/LLM 在 select 里程碑写 selection 文件；C 端通过后才允许进正式批次。",
+   "split/recompose 目前直接以 2048 画布 PNG 为产物，图集写回（page/rect/BC3）不在本 batch 范围。",
+   "机械 QA 通过不等于艺术验收；contact sheet 仍需人眼/LLM 看一次。"
+  ]
+ },
+ "tasks": [
+  {
+   "id": "render-whole-prompt",
+   "type": "prompt",
+   "description": "渲染整图 prompt（固定 prompt，A/B 只改 spec 参数）",
+   "params": {
+    "mode": "emit",
+    "set": "scene",
+    "card": "scene.hub_whole_controlnet",
+    "var": [
+     "time_of_day=afternoon"
+    ],
+    "out": "{state_dir}/prompts/scene-whole.json"
+   },
+   "outputs": [
+    "{state_dir}/prompts/scene-whole.json"
+   ]
+  },
+  {
+   "id": "render-ground-prompt",
+   "type": "prompt",
+   "description": "渲染地面-only prompt（独立 img2img from 干净 HubBase1）",
+   "params": {
+    "mode": "emit",
+    "set": "scene",
+    "card": "scene.hub_ground_only",
+    "var": [
+     "time_of_day=day"
+    ],
+    "out": "{state_dir}/prompts/scene-ground.json"
+   },
+   "outputs": [
+    "{state_dir}/prompts/scene-ground.json"
+   ]
+  },
+  {
+   "id": "controlnet-gen",
+   "type": "python",
+   "description": "SD1.5 + ControlNet(lineart) 6 张 A/B（串行；脚本内部也等同一个 go flag）",
+   "script": "F:/dsh-tmp/scene-whole/gen_controlnet.py",
+   "deps": [
+    "render-whole-prompt"
+   ],
+   "gate_flag": "F:/dsh-tmp/scene-controlnet-go.flag",
+   "outputs": [
+    "F:/dsh-tmp/scene-whole/gen-cn/cn-A/candidate-01.png",
+    "F:/dsh-tmp/scene-whole/gen-cn/cn-B/candidate-01.png",
+    "F:/dsh-tmp/scene-whole/gen-cn/cn-C/candidate-01.png",
+    "F:/dsh-tmp/scene-whole/gen-cn/cn-D/candidate-01.png",
+    "F:/dsh-tmp/scene-whole/gen-cn/cn-E/candidate-01.png",
+    "F:/dsh-tmp/scene-whole/gen-cn/cn-F/candidate-01.png"
+   ],
+   "timeout_s": 3600,
+   "ram_guard": {
+    "max_used_frac": 0.92,
+    "min_free_gb": 1.5,
+    "wait_s": 900
+   }
+  },
+  {
+   "id": "layout-screen",
+   "type": "python",
+   "description": "逐候选布局检查（相位/NCC/设施 NCC）",
+   "script": "F:/dsh-tmp/scene-whole/layout_check.py",
+   "foreach": {
+    "glob": "F:/dsh-tmp/scene-whole/gen-cn/cn-*/candidate-01.png"
+   },
+   "args": [
+    "--image",
+    "{item}",
+    "--out",
+    "{state_dir}/reports/layout-{parent_name}.json"
+   ],
+   "deps": [
+    "controlnet-gen"
+   ],
+   "outputs": [
+    "{state_dir}/reports/layout-{parent_name}.json"
+   ],
+   "timeout_s": 900
+  },
+  {
+   "id": "palette-screen",
+   "type": "shell",
+   "description": "逐候选调色板检查（S/V/warm/cool）；qc.py 只打印 JSON，用 redirect 落盘",
+   "foreach": {
+    "glob": "F:/dsh-tmp/scene-whole/gen-cn/cn-*/candidate-01.png"
+   },
+   "cmd": "\"{python}\" \"F:/dsh-tmp/scene-whole/qc.py\" --ref \"F:/dsh-tmp/scene-whole/ref/scene_ref_2048.png\" --images \"{item}\" > \"{state_dir}/reports/qc-{parent_name}.json\"",
+   "deps": [
+    "controlnet-gen"
+   ],
+   "outputs": [
+    "{state_dir}/reports/qc-{parent_name}.json"
+   ],
+   "timeout_s": 600
+  },
+  {
+   "id": "candidate-screen",
+   "type": "qa",
+   "description": "6 张 A/B 机械筛（screen：失败只记录+排名，不阻断），输出 ranking.json + contact sheet",
+   "deps": [
+    "layout-screen",
+    "palette-screen"
+   ],
+   "params": {
+    "stage": "scene_whole",
+    "title": "ControlNet A/B screen (6 candidates)",
+    "images": [
+     "F:/dsh-tmp/scene-whole/gen-cn/cn-*/candidate-01.png"
+    ],
+    "ref": "F:/dsh-tmp/scene-whole/ref/scene_ref_2048.png",
+    "stage_report": [
+     "{state_dir}/reports/layout-*.json",
+     "{state_dir}/reports/qc-*.json"
+    ],
+    "sheet_images": [
+     "F:/dsh-tmp/scene-whole/ctrl/lineart_1024x576.png",
+     "F:/dsh-tmp/scene-whole/ref/scene_ref_2048.png"
+    ],
+    "fail_mode": "screen",
+    "ranking": true,
+    "out": "{state_dir}/qa/scene-cn-screen"
+   },
+   "timeout_s": 1800,
+   "ram_guard": {
+    "max_used_frac": 0.92,
+    "wait_s": 600
+   }
+  },
+  {
+   "id": "select",
+   "type": "manual",
+   "description": "LLM/人里程碑：看 contact sheet + ranking.json，写 selection 文件后才允许继续 GPU",
+   "deps": [
+    "candidate-screen"
+   ],
+   "params": {
+    "selection_file": "F:/dsh-tmp/pipeline/selection/scene-ground-controlnet.json",
+    "hint_file": "{state_dir}/qa/scene-cn-screen/contact_sheet.png",
+    "instruction": "选择一张整图（机械分只是参考，艺术判断优先）。写 {\"whole\": \"F:/dsh-tmp/scene-whole/gen-cn/cn-X/candidate-01.png\", \"reviewer\": \"...\", \"why\": \"...\"}",
+    "required_keys": [
+     "whole"
+    ],
+    "exports": {
+     "whole": "whole"
+    }
+   }
+  },
+  {
+   "id": "ground-gen",
+   "type": "python",
+   "description": "地面-only：独立 img2img from 干净 HubBase1（不走失败整图 inpaint）",
+   "script": "F:/dsh-tmp/scene-whole/gen_whole.py",
+   "args": [
+    "--tasks",
+    "hub-ground-only-02",
+    "--force"
+   ],
+   "deps": [
+    "select"
+   ],
+   "gate_flag": "F:/dsh-tmp/scene-controlnet-go.flag",
+   "outputs": [
+    "F:/dsh-tmp/scene-whole/gen/hub-ground-only-02/candidate-01.png"
+   ],
+   "timeout_s": 1800,
+   "ram_guard": {
+    "max_used_frac": 0.92,
+    "min_free_gb": 1.5,
+    "wait_s": 900
+   }
+  },
+  {
+   "id": "ground-qc",
+   "type": "python",
+   "description": "地面-only 机械检查（结构区边缘能量/颜色连续性/seam）",
+   "script": "F:/dsh-tmp/scene-whole/ground_qc.py",
+   "args": [
+    "--ground",
+    "F:/dsh-tmp/scene-whole/gen/hub-ground-only-02/candidate-01.png",
+    "--whole",
+    "{whole}",
+    "--out",
+    "{state_dir}/reports/ground-qc-01.json"
+   ],
+   "deps": [
+    "ground-gen"
+   ],
+   "outputs": [
+    "{state_dir}/reports/ground-qc-01.json"
+   ],
+   "timeout_s": 600
+  },
+  {
+   "id": "split",
+   "type": "python",
+   "description": "按原 20 层 alpha 拆分整图并重组（CPU）",
+   "script": "F:/dsh-tmp/scene-whole/split_pipeline.py",
+   "args": [
+    "--whole",
+    "{whole}",
+    "--ground",
+    "F:/dsh-tmp/scene-whole/gen/hub-ground-only-02/candidate-01.png",
+    "--out",
+    "{state_dir}/split",
+    "--dilate",
+    "3"
+   ],
+   "deps": [
+    "ground-qc"
+   ],
+   "outputs": [
+    "{state_dir}/split/split-report.json",
+    "{state_dir}/split/recompose_2048.png",
+    "{state_dir}/split/diff_2048.png",
+    "{state_dir}/split/ground_only_2048.png"
+   ],
+   "timeout_s": 1800,
+   "ram_guard": {
+    "max_used_frac": 0.93,
+    "min_free_gb": 0.4,
+    "wait_s": 600
+   }
+  },
+  {
+   "id": "split-qa",
+   "type": "qa",
+   "description": "拆分重组机械门 + contact sheet（对照所选整图）",
+   "deps": [
+    "split"
+   ],
+   "params": {
+    "stage": "split_recompose",
+    "title": "scene split/recompose (selected ControlNet whole)",
+    "images": [
+     "{state_dir}/split/recompose_2048.png"
+    ],
+    "ref": "{whole}",
+    "stage_report": [
+     "{state_dir}/split/split-report.json"
+    ],
+    "sheet_images": [
+     "{state_dir}/split/recompose_1282x752.png",
+     "{state_dir}/split/ground_only_2048.png",
+     "{state_dir}/split/diff_2048.png"
+    ],
+    "fail_mode": "gate",
+    "out": "{state_dir}/qa/scene-split"
+   },
+   "timeout_s": 900
+  }
+ ]
+}

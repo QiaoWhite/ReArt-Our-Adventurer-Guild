@@ -1,0 +1,60 @@
+{
+ "schema": "guildrepaint.prompts.set/1",
+ "set": "monster",
+ "purpose": "怪物/动物战斗精灵重绘（img2img，保留 retail 剪影；3/4 朝向 + 体积感）",
+ "source": "F:/dsh-tmp/monster-v2/inventory/prompts-v2.json (2026-12-10 00:38, monster-redraw-v2) + F:/dsh-tmp/monster-v2/Handoff/怪物与动物重绘方案.md",
+ "policy": "模型不得在批次里现写 prompt；新资产先在本库加卡片，再由 pipeline/prompt_lib.py 渲染。",
+ "shared": {
+  "style": "masterpiece, best quality, highres, anime cel-shading game sprite, match the facing direction and pose of the input sprite, same body angle and composition as the input, isometric game sprite, single creature, solo, full body, volumetric form, strong ambient occlusion, soft rim light from upper-left, two-tone hard-edged cel shadows, deep inner shadow, dark warm-brown ink lineart, thick clean outline, consistent top-left key light, saturated but not neon, keep the same silhouette and body angle as the input; do not mirror or flip the character; same facing direction as the input image",
+  "background": "solid flat magenta background, chroma key, #FF00FF backdrop, no ground shadow, no text, no watermark",
+  "negative": "flat paper cutout, flat shading, no shadows, unlit, photorealistic, 3d render, realistic skin texture, painterly thick paint, photo lighting, scenery, floor, ground shadow, drop shadow, mirrored pose, flipped character, multiple characters, duplicate body, extra limbs, missing limbs, cropped head, cropped feet, text, watermark, signature, blurry, lowres, jpeg artifacts, 2x2 grid, character sheet, multiple views, border, frame"
+ },
+ "tables": {
+  "pose_tags": {
+   "idle": "standing idle battle stance, weapon held ready, looking at viewer",
+   "attack": "attacking, lunging forward, weapon swing, dynamic action pose",
+   "hit": "taking a hit, recoiling, flinching in pain, hit reaction",
+   "casting": "casting a spell, channeling magic, glowing hands, magic aura"
+  },
+  "units": {
+   "Wolf": "grey wolf beast, long lean body, thick neck mane, two long black horns curving backwards, crimson eyes, exposed ivory claws and fangs, cold grey fur with dark grey shadow",
+   "FrostWolf": "frost wolf, ice-blue white fur, frost crystal shimmer on mane edge, darker horns and claws, cold mist breath",
+   "Zombie": "zombie, undead, rotting grey-green decayed skin, sunken eye sockets with blank white eyes, exposed ribs, torn grey-blue rags, leather belt, bare decayed feet, hunched shambling posture, patches of exposed bone",
+   "GiantSpider": "giant spider, purple-black chitin carapace, white markings on abdomen, eight segmented long legs, many red compound eyes, dripping venom mandibles",
+   "Cultist": "cultist, dark hooded robe, cloth mask covering the face, only shadowed eyes visible, dark red trim, old gold ornaments, dagger at the belt",
+   "BanditGrunt": "bandit grunt, brown leather armor over rough cloth, short sword, round wooden shield, ragged headscarf, thick leather belt, medium build",
+   "BanditBrute": "bandit brute, hooded, massive muscular body, one-shoulder fur, spiked mace, iron bracers, leather belt, fierce expression",
+   "BanditCrossbowman": "bandit crossbowman, light leather armor, chest straps, wooden crossbow, bolt pouch, headscarf, alert pose",
+   "Goblin_Grunt": "goblin grunt, short green skin, long pointed ears, yellow eyes, ragged loincloth, crude iron shoulder plate, rusty curved blade",
+   "Boar": "wild boar, stocky low body, black bristly mane, curved tusks, small red eyes, hooves, snout",
+   "Brownbear": "brown bear, thick fur, round ears, shoulder hump, sharp claws, heavy quadruped stance",
+   "Eagle": "giant eagle, dark brown feathers, white head and neck, golden beak and talons, spread wing feathers",
+   "Ghoul": "ghoul, grey-purple skin, skeletal thin body, lipless fangs, hunched back, long arms, tattered wraps"
+  }
+ },
+ "cards": {
+  "monster.unit": {
+   "description": "单只怪物/动物，单姿势；unit 与 pose 必须来自 tables",
+   "template": "{style}, {subject}, {pose_tags}, {background}",
+   "vars": {
+    "subject": "{units[unit]}",
+    "pose_tags": "{pose_tags[pose]}"
+   },
+   "required": [
+    "unit",
+    "pose"
+   ],
+   "negative": "{negative}",
+   "examples": [
+    {
+     "unit": "Zombie",
+     "pose": "idle"
+    },
+    {
+     "unit": "Wolf",
+     "pose": "attack"
+    }
+   ]
+  }
+ }
+}

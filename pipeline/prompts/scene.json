@@ -1,0 +1,65 @@
+{
+ "schema": "guildrepaint.prompts.set/1",
+ "set": "scene",
+ "purpose": "Hub 场景整图 / 地面-only / 酒馆昼景（SD1.5+ControlNet lineart 与独立 img2img 两条路线）",
+ "source": "F:/dsh-tmp/scene-whole/spec_controlnet.json (2026-12-10 00:15) + F:/dsh-tmp/scene-whole/gen_whole.py TASKS (hub-ground-only-02, tavern-day-01)",
+ "policy": "整图 prompt 固定；A/B 只允许改 spec_controlnet.json 的参数矩阵，不允许模型在批次里逐张现写 prompt。",
+ "shared": {
+  "style": "anime coloring, cel shading, flat color, clean lineart, muted colors, low saturation, warm sunlight from upper left, cool blue-purple shadows, game background, 16:9, masterpiece, best quality, very aesthetic",
+  "negative": "lowres, worst quality, low quality, normal quality, jpeg artifacts, blurry, sketch, pencil sketch, crosshatching, hatching, scribbles, rough messy lines, line noise, text, watermark, signature, logo, ui, hud, letters, numbers, photorealistic, realistic, 3d, render, cgi, oil painting, thick painting, brush strokes, depth of field, bokeh, high saturation, neon, oversaturated, strong contrast, fisheye, perspective distortion, tilted horizon, cropped, frame, border, multiple views, collage, split screen, characters, people",
+  "whole_base": "no humans, scenery, isometric view, high angle, medieval fantasy guild courtyard, stone castle keep, crenellated curtain wall, round corner towers, red-roofed church with bell tower, timber-framed dormitory, stone blacksmith forge, alchemist shop with green dome, timber tavern, wooden market stall, stone memorial, open packed-earth plaza, cliff edge, dark green treetops, blue banners, cel shading, flat color, muted colors, low saturation, soft ambient occlusion"
+ },
+ "tables": {
+  "times": {
+   "day": "broad daylight, warm sunlight from upper left",
+   "afternoon": "warm afternoon sunlight from upper left",
+   "overcast": "soft overcast light, cool ambient shadows"
+  }
+ },
+ "cards": {
+  "scene.hub_whole_controlnet": {
+   "description": "Hub 完整场景整图（ControlNet lineart 锁 13 层布局；A/B 参数在 spec，不在 prompt）",
+   "template": "{whole_base}, {time_phrase}, {style}",
+   "vars": {
+    "time_phrase": "{times[time_of_day]}"
+   },
+   "defaults": {
+    "time_of_day": "afternoon"
+   },
+   "required": [],
+   "negative": "{negative}",
+   "examples": [
+    {
+     "time_of_day": "afternoon"
+    }
+   ]
+  },
+  "scene.hub_ground_only": {
+   "description": "Hub 地面-only（独立 img2img from 干净 HubBase1；不从失败整图 inpaint）",
+   "template": "no humans, empty medieval fantasy guild courtyard ground only, seen from a high 3/4 isometric angle, open packed-earth plaza with faint flagstone paving paths, subtle wheel ruts, small grass tufts and pebbles, dry rocky cliff edge at the right and bottom, paved terrace ground in front of the castle, {time_phrase}, cool blue-purple ambient occlusion shadows, flat cel shading, large smooth colour blocks, no buildings, no walls, no roofs, no structures, no props, no characters, no text, seamless open ground, {style}",
+   "vars": {
+    "time_phrase": "{times[time_of_day]}"
+   },
+   "defaults": {
+    "time_of_day": "day"
+   },
+   "required": [],
+   "negative": "{negative}",
+   "examples": [
+    {
+     "time_of_day": "day"
+    }
+   ]
+  },
+  "scene.tavern_day": {
+   "description": "酒馆昼景（单张整图；用户裁决只做轻微调色统一，不重画）",
+   "template": "no humans, medieval fantasy tavern interior, one-point perspective, wooden bar counter on the left, large arched mullioned window on the right with golden afternoon light, hanging blue guild banners with simple heraldic emblem, exposed timber beams, barrels and stools and square tables, warm lantern glow, cool blue-purple shadows, low detail slightly dark centre so characters read, bottom quarter simple dark wood floor, no signage, {style}",
+   "defaults": {},
+   "required": [],
+   "negative": "{negative}",
+   "examples": [
+    {}
+   ]
+  }
+ }
+}

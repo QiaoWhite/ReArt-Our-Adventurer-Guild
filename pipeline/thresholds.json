@@ -1,0 +1,142 @@
+{
+ "version": 1,
+ "updated": "2026-12-10",
+ "owner": "pipeline-automation (GuildRepaint)",
+ "calibration": {
+  "method": "python pipeline/qa.py 对已知样本成对计算；数值见 pipeline/README.md §5 与 F:/dsh-tmp/pipeline/calibration/",
+  "samples": {
+   "monster_candidate": "F:/dsh-tmp/monster-v2/cand/Zombie/{idle,attack,hit,casting}-a.png vs src/Zombie/*_rgba.png (2026-12-10 00:24)",
+   "split_recompose": "F:/dsh-tmp/scene-whole/out-r2/recompose_2048.png vs gen/hub-whole-01/candidate-01.png",
+   "scene_whole_fail": "F:/dsh-tmp/scene-whole/gen/hub-whole-01/candidate-01.png vs ref/scene_ref_2048.png (known-bad, must FAIL)"
+  },
+  "notes": [
+   "阈值是机械筛选线，不是艺术验收；通过不等于好看，失败也不等于必须丢弃（可能是预期风格变化）。",
+   "monster_readback / portrait_processed 由单单位/历史样本推得，属 provisional，正式批次前需按全量样本复核。"
+  ]
+ },
+ "metrics": {
+  "registration_px": {"max": 4},
+  "registration_peak": {"min": 0.10},
+  "ncc_edge": {"min": 0.55},
+  "mad": {"max": 6.0},
+  "alpha_iou": {"min": 0.85},
+  "edge_energy_ratio": {"min": 0.6, "max": 1.5},
+  "readable64_ncc": {"min": 0.60},
+  "readable64_lstd": {"min": 0.04},
+  "size_mismatch": {"max": 0}
+ },
+ "aggregate": {},
+ "stage_report": {},
+ "stages": {
+  "monster_candidate": {
+   "min_pairs": 1,
+   "metrics": {
+    "registration_px": {"max": 3},
+    "registration_peak": {"min": 0.80},
+    "ncc_edge": {"min": 0.25},
+    "mad": {"max": 45.0},
+    "alpha_iou": {"min": 0.85},
+    "edge_energy_ratio": {"min": 0.6, "max": 2.2},
+    "readable64_ncc": {"min": 0.60},
+    "readable64_lstd": {"min": 0.04},
+    "size_mismatch": {"max": 0}
+   },
+   "aggregate": {
+    "alpha_iou": {"min_mean": 0.85},
+    "ncc_edge": {"min_mean": 0.30},
+    "mad": {"max_mean": 42.0}
+   },
+   "stage_report": {
+    "registration.iou_after": {"min": 0.80, "match_file": "*-a.json"}
+   }
+  },
+  "monster_readback": {
+   "min_pairs": 1,
+   "metrics": {
+    "registration_px": {"max": 4},
+    "registration_peak": {"min": 0.70},
+    "alpha_iou": {"min": 0.80},
+    "ncc_edge": {"min": 0.25},
+    "mad": {"max": 55.0},
+    "edge_energy_ratio": {"min": 0.5, "max": 2.5},
+    "readable64_ncc": {"min": 0.55},
+    "size_mismatch": {"max": 0}
+   },
+   "aggregate": {
+    "alpha_iou": {"min_mean": 0.82}
+   },
+   "stage_report": {
+    "summary.worst_mad_intended": {"max": 2.0, "match_file": "readback.json"},
+    "summary.pages": {"min": 1, "match_file": "readback.json"},
+    "pages.*.changed_frac_vs_retail": {"min": 0.002, "match_file": "readback.json"}
+   }
+  },
+  "portrait_processed": {
+   "min_pairs": 1,
+   "metrics": {
+    "registration_px": {"max": 3},
+    "registration_peak": {"min": 0.75},
+    "alpha_iou": {"min": 0.80},
+    "ncc_edge": {"min": 0.20},
+    "mad": {"max": 55.0},
+    "edge_energy_ratio": {"min": 0.5, "max": 2.5},
+    "readable64_ncc": {"min": 0.55},
+    "size_mismatch": {"max": 0}
+   }
+  },
+  "scene_whole": {
+   "min_pairs": 1,
+   "metrics": {
+    "registration_px": {"max": 4},
+    "registration_peak": {"min": 0.08, "warn_only": true},
+    "ncc_edge": {"min": 0.55},
+    "mad": {"max": 6.0},
+    "alpha_iou": {"skip": true},
+    "edge_energy_ratio": {"min": 0.6, "max": 1.5},
+    "readable64_ncc": {"skip": true},
+    "readable64_lstd": {"skip": true},
+    "size_mismatch": {"max": 0}
+   },
+   "aggregate": {
+    "ncc_edge": {"min_mean": 0.55}
+   },
+   "stage_report": {
+    "phase_shift_px": {"skip": true, "match_file": "layout-*.json"},
+    "edge_ncc": {"min": 0.55, "match_file": "layout-*.json"},
+    "facilities.*.edge_ncc": {"min": 0.45, "match_file": "layout-*.json"},
+    "S_mean": {"min": 0.25, "max": 0.35, "match_file": "qc-*.json"},
+    "V_mean": {"min": 0.40, "max": 0.55, "match_file": "qc-*.json"},
+    "warm_frac": {"min": 0.60, "match_file": "qc-*.json"},
+    "cool_frac": {"max": 0.20, "match_file": "qc-*.json"}
+   }
+  },
+  "scene_ground_only": {
+   "min_pairs": 0,
+   "stage_report": {
+    "edge_energy.reduction": {"min": 0.30, "match_file": "ground-qc-*.json"},
+    "struct_vs_ring_colour_delta": {"max": 0.02, "match_file": "ground-qc-*.json"},
+    "seam_gradient_band": {"max": 0.20, "match_file": "ground-qc-*.json"}
+   }
+  },
+  "split_recompose": {
+   "min_pairs": 1,
+   "metrics": {
+    "registration_px": {"max": 0},
+    "registration_peak": {"min": 0.50},
+    "ncc_edge": {"min": 0.97},
+    "mad": {"max": 0.50},
+    "alpha_iou": {"skip": true},
+    "edge_energy_ratio": {"min": 0.95, "max": 1.05},
+    "readable64_ncc": {"skip": true},
+    "readable64_lstd": {"skip": true},
+    "size_mismatch": {"max": 0}
+   },
+   "stage_report": {
+    "recompose.mad_visible": {"max": 0.50, "match_file": "split-report.json"},
+    "recompose.mad_edge_band": {"max": 4.0, "match_file": "split-report.json"},
+    "recompose.frac_gt8": {"max": 0.01, "match_file": "split-report.json"},
+    "layers.*.alpha_preserved": {"equals": true, "match_file": "split-report.json"}
+   }
+  }
+ }
+}

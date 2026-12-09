@@ -1,0 +1,95 @@
+{
+ "schema": "guildrepaint.prompts.set/1",
+ "set": "character_portrait",
+ "purpose": "冒险者头像三层生成（脸/发/服饰），用于 paperdoll 与头像批次；颜色在后处理提取，不在 prompt 里追求纯线稿",
+ "source": "F:/dsh-tmp/portrait-gen/pgen.py prompts_for() (2026-12-09 12:06) + GuildRepaint/Handoff/角色头像重绘方案.md",
+ "policy": "prompt 只描述可复用部件；具体角色/肤色/发色作为变量传入，不允许逐张即兴。",
+ "shared": {
+  "base": "masterpiece, best quality, very aesthetic, absurdres, newest",
+  "face_negative_extra": "hair, bangs, long hair, hair covering face, monochrome, greyscale, grey fill, gradient shading, half face, cropped face, photorealistic, 3d render, painting, scenery",
+  "hair_negative_extra": "long hair, flowing hair, very long hair, person, woman, man, girl, boy, portrait, bust, face, head, skin, body, neck, shoulders, ears, multiple heads, crowd, white background, transparent background, outline only, empty fill",
+  "outfit_negative_extra": "full body, legs, feet, chibi, head",
+  "negative": "lowres, worst quality, low quality, normal quality, jpeg artifacts, blurry, text, watermark, signature, multiple characters, duplicate, cropped, out of frame"
+ },
+ "tables": {
+  "skin_tones": {
+   "fair": "fair skin",
+   "tan": "light tan skin",
+   "olive": "olive skin",
+   "brown": "warm brown skin",
+   "pale": "pale skin"
+  },
+  "hair_colors": {
+   "silver": "silver-grey hair",
+   "blonde": "golden blonde hair",
+   "auburn": "auburn red hair",
+   "black": "black hair",
+   "brown": "chestnut brown hair",
+   "blue": "dark blue hair"
+  },
+  "hair_styles": {
+   "bob": "short bob hair, chin-length bob, side-swept fringe",
+   "long": "long straight hair, center part, past shoulders",
+   "twin": "twin tails, long twin-tail hair",
+   "short": "short cropped hair, messy short cut",
+   "ponytail": "high ponytail, tied back hair"
+  }
+ },
+ "cards": {
+  "portrait.face": {
+   "description": "头部正脸（无发无头饰的上色脸层）",
+   "template": "{base}, anime face close-up, front view, looking at viewer, symmetrical face, both eyes open, flat colors, cel shading, clean lineart, {skin_tone}, {expression} expression, simple white background, no hair, no bangs, no headwear",
+   "vars": {
+    "skin_tone": "{skin_tones[skin]}"
+   },
+   "defaults": {
+    "skin": "fair",
+    "expression": "neutral"
+   },
+   "required": [],
+   "negative": "{negative}, {face_negative_extra}",
+   "examples": [
+    {
+     "skin": "fair"
+    }
+   ]
+  },
+  "portrait.hair": {
+   "description": "独立假发/发型层（不属于任何头）",
+   "template": "{base}, single wig, hairstyle product, {hair_style_text}, {hair_color_text}, isolated hair, no head, no face, no skin, no body, no neck, front view, cel shading, clean lineart, solid green background, chroma key, bright green background",
+   "vars": {
+    "hair_style_text": "{hair_styles[hair]}",
+    "hair_color_text": "{hair_colors[hair_color]}"
+   },
+   "defaults": {
+    "hair": "bob",
+    "hair_color": "silver"
+   },
+   "required": [],
+   "negative": "{negative}, {hair_negative_extra}",
+   "examples": [
+    {
+     "hair": "bob",
+     "hair_color": "silver"
+    }
+   ]
+  },
+  "portrait.outfit_body": {
+   "description": "服饰/身体层（具体职业作为变量）",
+   "template": "{base}, anime game character, {outfit_subject}, flat colors, cel shading, clean lineart, solid green background, chroma key, front view, {extra}",
+   "vars": {},
+   "defaults": {
+    "extra": ""
+   },
+   "required": [
+    "outfit_subject"
+   ],
+   "negative": "{negative}, {outfit_negative_extra}",
+   "examples": [
+    {
+     "outfit_subject": "simple brown leather adventurer tunic, wide belt, cloth trousers"
+    }
+   ]
+  }
+ }
+}

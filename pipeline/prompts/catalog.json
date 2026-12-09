@@ -1,0 +1,76 @@
+{
+ "schema": "guildrepaint.prompts.catalog/1",
+ "updated": "2026-12-10",
+ "principle": "批次只引用卡片 ID + 变量；LLM 不再逐张写 prompt。新资产先在对应 set 加卡片（带 examples），再跑 --check。",
+ "sets": [
+  {
+   "set": "monster",
+   "file": "pipeline/prompts/monster.json",
+   "cards": [
+    "monster.unit"
+   ],
+   "vars": [
+    "unit",
+    "pose"
+   ],
+   "used_by": [
+    "batches/monster-v2.json"
+   ]
+  },
+  {
+   "set": "scene",
+   "file": "pipeline/prompts/scene.json",
+   "cards": [
+    "scene.hub_whole_controlnet",
+    "scene.hub_ground_only",
+    "scene.tavern_day"
+   ],
+   "vars": [
+    "time_of_day"
+   ],
+   "used_by": [
+    "batches/scene-ground-controlnet.json"
+   ]
+  },
+  {
+   "set": "character_portrait",
+   "file": "pipeline/prompts/character.json",
+   "cards": [
+    "portrait.face",
+    "portrait.hair",
+    "portrait.outfit_body"
+   ],
+   "vars": [
+    "skin",
+    "hair",
+    "hair_color",
+    "outfit_subject"
+   ],
+   "used_by": [
+    "未来 portrait 迁移"
+   ]
+  },
+  {
+   "set": "ui_item",
+   "file": "pipeline/prompts/ui_item.json",
+   "cards": [
+    "ui.plate",
+    "item.icon"
+   ],
+   "vars": [
+    "subject",
+    "framing",
+    "chroma_key"
+   ],
+   "used_by": [
+    "未来 UI/物品批次"
+   ]
+  }
+ ],
+ "commands": {
+  "check": "python pipeline/prompt_lib.py --check",
+  "list": "python pipeline/prompt_lib.py --list",
+  "render_monster": "python pipeline/prompt_lib.py --render --set monster --card monster.unit --var unit=Zombie --var pose=idle",
+  "emit_monster_52": "python pipeline/prompt_lib.py --emit --set monster --card monster.unit --matrix unit=Wolf,FrostWolf,Zombie,GiantSpider,Boar,Brownbear,Cultist,BanditGrunt,BanditBrute,BanditCrossbowman,Goblin_Grunt,Eagle,Ghoul --matrix pose=idle,attack,hit,casting --out F:/dsh-tmp/pipeline/prompts/monster-v2.json"
+ }
+}

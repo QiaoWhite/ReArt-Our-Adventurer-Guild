@@ -1,0 +1,65 @@
+{
+ "schema": "guildrepaint.prompts.set/1",
+ "set": "ui_item",
+ "purpose": "UI 九宫格/图标与物品图标（I1）的固定风格卡片",
+ "source": "F:/dsh-tmp/ui-gen/jobs.json U1-01 (2026-12-09 21:47) + F:/dsh-tmp/item-gen/lib.py STYLE_CORE/NEG_COMMON/NEG_COMPOSE/FRAMING",
+ "policy": "九宫格/物品图标只允许从卡片+变量生成；新控件必须先在 ui-gen 或 item-gen 建立卡片并登记到这里。",
+ "shared": {
+  "ui_style": "anime RPG interface art, hand-painted cel shading, flat base colors with one hard second-tone shadow, clean dark warm-brown outline, warm ivory parchment surface, muted antique gold trim, low saturation, warm top-left key light, cool violet-tinted shadow, crisp clean edges",
+  "item_style": "masterpiece, best quality, absurdres, anime RPG interface art, hand-painted cel shading, flat base colors with one hard second-tone shadow, clean dark warm-brown outline, low saturation, muted antique gold accents, warm top-left key light, cool violet-tinted shadow, crisp clean edges",
+  "item_compose": "inventory item icon, single object, centered, whole object in frame, {chroma_background}, no text, no letters, no numbers, no watermark, no frame, no border, no pedestal, no ground shadow, no drop shadow",
+  "item_negative": "photorealistic, 3d render, glossy plastic, photo reflection, neon, fluorescent colors, oversaturated, rainbow gradient, noisy texture, film grain, jpeg artifacts, soft airbrush shading, blurry, lowres, worst quality, low quality, text, letters, numbers, watermark, signature, logo, frame, border, ornament frame, pedestal, ground shadow, drop shadow, multiple objects, two objects, duplicate, clutter, cropped, out of frame, perspective distortion, human, hand, finger",
+  "ui_negative": "text, letters, numbers, typography, watermark, signature, logo, screenshot, ui mockup, photorealistic, 3d render, glossy plastic, photo reflection, neon, fluorescent colors, oversaturated, rainbow gradient, noisy texture, film grain, jpeg artifacts, drop shadow, outer glow, vignette, perspective, tilted, multiple objects, clutter, thin hairlines, blurry, cropped, off-center"
+ },
+ "tables": {
+  "framings": {
+   "I1-01": "bottle standing upright, front three-quarter view, transparent glass with visible liquid, shiny glass highlight",
+   "I1-02": "ring standing upright, tilted three-quarter view, oval band silhouette, one large faceted gem",
+   "I1-03": "pendant hanging from a short chain loop above, front view, chain above pendant, single large pendant",
+   "I1-04": "single object resting, front three-quarter view, broad flat colour planes, few large shapes",
+   "I1-05": "object standing upright, front three-quarter view, compact silhouette"
+  },
+  "chroma_keys": {
+   "green": "solid #00FF00 chroma background",
+   "magenta": "solid magenta background, chroma key"
+  }
+ },
+ "cards": {
+  "ui.plate": {
+   "description": "对话框/面板类九宫格底板（几何约束必须保留）",
+   "template": "{ui_style}, centered symmetrical front view, isolated on solid #00FF00 chroma background, no text, no letters, no numbers, no watermark, {subject}, nine-slice friendly layout: all ornament confined to the outer border band, perfectly flat untextured center, uniform border thickness on all four sides, no seam lines, no detail crossing the stretch zone",
+   "defaults": {},
+   "required": [
+    "subject"
+   ],
+   "negative": "{ui_negative}",
+   "examples": [
+    {
+     "subject": "rounded rectangular dialogue speech bubble plate, small pointed tail at the lower-left corner, warm ivory parchment fill, double border of muted antique gold plus dark warm brown, one thin inner hairline"
+    }
+   ]
+  },
+  "item.icon": {
+   "description": "物品图标（单一物体、透明/色键底、多尺寸可辨识）",
+   "template": "{item_style}, {subject}, {framing_text}, {compose}",
+   "vars": {
+    "framing_text": "{framings[framing]}",
+    "compose": "{item_compose}"
+   },
+   "defaults": {
+    "framing": "I1-05",
+    "chroma_key": "green",
+    "chroma_background": "{chroma_keys[chroma_key]}"
+   },
+   "required": [
+    "subject"
+   ],
+   "negative": "{item_negative}",
+   "examples": [
+    {
+     "subject": "small health potion, round glass bottle, red liquid, cork stopper, simple belt pouch label"
+    }
+   ]
+  }
+ }
+}

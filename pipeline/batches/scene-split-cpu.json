@@ -1,0 +1,87 @@
+{
+ "schema": "guildrepaint.pipeline.batch/1",
+ "id": "scene-split-cpu",
+ "title": "CPU 冒烟：场景拆分 → 重组 → 机械 QA → 报告/done flag（用已知失败整图验证机制，GPU 0 秒）",
+ "description": "不依赖 GPU：用 existing 的 hub-whole-01（已知失败的 SDXL 整图）+ 旧 ground-only 重跑 split_pipeline.py，QA 对照 whole 与 split-report，产出 report.md + done.flag。",
+ "version": 1,
+ "max_hours": 1,
+ "defaults": {
+  "cwd": "F:/Program Files/Steam/steamapps/common/Our Adventurer Guild",
+  "timeout_s": 1800,
+  "retries": 0,
+  "ram_guard": {
+   "max_used_frac": 0.92,
+   "min_free_gb": 0.4,
+   "wait_s": 300
+  }
+ },
+ "report": {
+  "title": "CPU smoke · scene split recompose",
+  "require_pass": true,
+  "limits": [
+   "输入整图是 2026-12-09 的已知失败样本（SDXL denoise 0.62），本批次只验证拆分/重组/QA/report/flag 机制，不代表可用美术。",
+   "不启动游戏、不写真实游戏、不使用 GPU；所有产物在 F:/dsh-tmp/pipeline/scene-split-cpu。",
+   "split_pipeline.py 的 20 层/掩码来自 F:/dsh-tmp/scene-whole/ref，属 scene-whole 工作区只读输入。"
+  ]
+ },
+ "tasks": [
+  {
+   "id": "split-recompose",
+   "type": "python",
+   "description": "split_pipeline.py: 20 层拆分 + 地面-only 替换 + 重组/差异图",
+   "script": "F:/dsh-tmp/scene-whole/split_pipeline.py",
+   "args": [
+    "--whole",
+    "F:/dsh-tmp/scene-whole/gen/hub-whole-01/candidate-01.png",
+    "--ground",
+    "F:/dsh-tmp/scene-gen/_old/hub-ground-01-candidate-01.png",
+    "--out",
+    "{state_dir}/split",
+    "--dilate",
+    "3"
+   ],
+   "outputs": [
+    "{state_dir}/split/split-report.json",
+    "{state_dir}/split/recompose_2048.png",
+    "{state_dir}/split/recompose_1282x752.png",
+    "{state_dir}/split/diff_2048.png",
+    "{state_dir}/split/ground_only_2048.png",
+    "{state_dir}/split/split/layers/00_HubBase1.png"
+   ],
+   "timeout_s": 1800,
+   "ram_guard": {
+    "max_used_frac": 0.92,
+    "min_free_gb": 0.4,
+    "wait_s": 300
+   },
+   "skip_if_exists": true
+  },
+  {
+   "id": "qa-split",
+   "type": "qa",
+   "description": "重组 vs 整图（配准/NCC/MAD/edge）+ split-report 阈值（alpha 保持/MAD/edge band）",
+   "deps": [
+    "split-recompose"
+   ],
+   "params": {
+    "stage": "split_recompose",
+    "title": "CPU smoke: split recompose vs input whole",
+    "images": [
+     "{state_dir}/split/recompose_2048.png"
+    ],
+    "ref": "F:/dsh-tmp/scene-whole/gen/hub-whole-01/candidate-01.png",
+    "stage_report": [
+     "{state_dir}/split/split-report.json"
+    ],
+    "sheet_images": [
+     "{state_dir}/split/recompose_1282x752.png",
+     "{state_dir}/split/ground_only_2048.png",
+     "{state_dir}/split/diff_2048.png"
+    ],
+    "fail_mode": "gate",
+    "out": "{state_dir}/qa/split-recompose"
+   },
+   "timeout_s": 900
+  }
+ ]
+}

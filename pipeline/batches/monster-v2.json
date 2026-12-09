@@ -1,0 +1,217 @@
+{
+ "schema": "guildrepaint.pipeline.batch/1",
+ "id": "monster-v2",
+ "title": "怪物重绘 v2 · 候选生成 → 注册 → 投影 → 回读（迁移示例，GPU gate 关闭，当前只跑 dry-run）",
+ "description": "把 monster-redraw-v2 的人工串联步骤写成任务图：prompt 由 pipeline/prompts 渲染；GPU 阶段由 gate 控制；CPU 注册/投影/回读串行；机械 QA 在候选与回读两处设门。",
+ "version": 1,
+ "max_hours": 8,
+ "defaults": {
+  "cwd": "F:/Program Files/Steam/steamapps/common/Our Adventurer Guild",
+  "timeout_s": 3600,
+  "retries": 0,
+  "ram_guard": {
+   "max_used_frac": 0.94,
+   "min_free_gb": 0.5,
+   "wait_s": 600
+  }
+ },
+ "report": {
+  "title": "monster-v2 迁移示例",
+  "require_pass": true,
+  "limits": [
+   "本 batch 尚未在 GPU 上真实执行：生成任务受 F:/dsh-tmp/pipeline/gates/monster-v2-go.flag 控制（GPU 由 monster-redraw-v2 占用），本次交付只验证 dry-run 计划。",
+   "生成/注册/投影/回读脚本仍属 F:/dsh-tmp/monster-v2（由原 subagent 维护）；本 batch 只编排、不复制脚本。",
+   "monster_readback 阈值由单单位（Zombie）与历史样本推得，属 provisional；正式批次要全量复核。",
+   "只产出可逆 UnityFS stage + applied.bundle，不安装、不写真实游戏、不 commit。",
+   "机械 QA 通过不等于艺术验收；contact sheet 仍需人眼/LLM 看一次。"
+  ]
+ },
+ "tasks": [
+  {
+   "id": "render-prompts",
+   "type": "prompt",
+   "description": "从 pipeline/prompts/monster.json 渲染 13 单位 × 4 姿势的 prompt inventory（不再现场写 prompt）",
+   "params": {
+    "mode": "emit",
+    "set": "monster",
+    "format": "inventory",
+    "out": "{state_dir}/prompts/monster-v2-inventory.json"
+   },
+   "outputs": [
+    "{state_dir}/prompts/monster-v2-inventory.json"
+   ]
+  },
+  {
+   "id": "gen",
+   "type": "python",
+   "description": "ComfyUI img2img 生成（52 张，串行）；GPU gate 由 lead 写入",
+   "script": "F:/dsh-tmp/monster-v2/scripts/gen_monster_v2.py",
+   "args": [
+    "--units",
+    "Wolf",
+    "FrostWolf",
+    "Zombie",
+    "GiantSpider",
+    "Boar",
+    "Brownbear",
+    "Cultist",
+    "BanditGrunt",
+    "BanditBrute",
+    "BanditCrossbowman",
+    "Goblin_Grunt",
+    "Eagle",
+    "Ghoul",
+    "--poses",
+    "idle",
+    "attack",
+    "hit",
+    "casting",
+    "--candidates",
+    "a",
+    "--denoise",
+    "a:0.60",
+    "--prompt-file",
+    "{state_dir}/prompts/monster-v2-inventory.json"
+   ],
+   "deps": [
+    "render-prompts"
+   ],
+   "gate_flag": "F:/dsh-tmp/pipeline/gates/monster-v2-go.flag",
+   "outputs": [
+    "F:/dsh-tmp/monster-v2/gen/*/*-raw.png"
+   ],
+   "timeout_s": 7200,
+   "ram_guard": {
+    "max_used_frac": 0.92,
+    "min_free_gb": 1.2,
+    "wait_s": 900
+   }
+  },
+  {
+   "id": "register",
+   "type": "python",
+   "description": "软洋红键 + 轮廓缩放/平移注册，写 cand/ 与 register-report.json",
+   "script": "F:/dsh-tmp/monster-v2/scripts/register_v2.py",
+   "deps": [
+    "gen"
+   ],
+   "outputs": [
+    "F:/dsh-tmp/monster-v2/cand/register-report.json",
+    "F:/dsh-tmp/monster-v2/cand/*/*.png"
+   ],
+   "timeout_s": 1800,
+   "ram_guard": {
+    "max_used_frac": 0.92,
+    "wait_s": 600
+   }
+  },
+  {
+   "id": "orientation-audit",
+   "type": "python",
+   "description": "朝向审计（retail vs 生成剪影，镜像检测）",
+   "script": "F:/dsh-tmp/monster-v2/scripts/orientation_audit.py",
+   "deps": [
+    "register"
+   ],
+   "outputs": [
+    "F:/dsh-tmp/monster-v2/qa/orientation.json"
+   ],
+   "timeout_s": 900
+  },
+  {
+   "id": "candidate-qa",
+   "type": "qa",
+   "description": "候选机械门：配准/alpha IoU/NCC/edge/64px；任一单位不过则停止投影",
+   "deps": [
+    "orientation-audit"
+   ],
+   "params": {
+    "stage": "monster_candidate",
+    "title": "monster v2 candidates (13 units x 4 poses)",
+    "images": [
+     "F:/dsh-tmp/monster-v2/cand"
+    ],
+    "ref": "F:/dsh-tmp/monster-v2/src",
+    "image_strip": "-[a-z]$",
+    "ref_suffix": "_rgba",
+    "stage_report": [
+     "F:/dsh-tmp/monster-v2/cand/*/*.json"
+    ],
+    "fail_mode": "gate",
+    "out": "{state_dir}/qa/monster-candidate"
+   },
+   "timeout_s": 1800,
+   "ram_guard": {
+    "max_used_frac": 0.92,
+    "wait_s": 600
+   }
+  },
+  {
+   "id": "project",
+   "type": "python",
+   "description": "把注册候选投影进 retail clip 纹理页（--apply 写 stage + applied.bundle）",
+   "script": "F:/dsh-tmp/monster-v2/scripts/project_v2.py",
+   "args": [
+    "--apply"
+   ],
+   "deps": [
+    "candidate-qa"
+   ],
+   "outputs": [
+    "F:/dsh-tmp/monster-v2/stage/monster-v2-stage.json",
+    "F:/dsh-tmp/monster-v2/stage/applied.bundle"
+   ],
+   "timeout_s": 7200,
+   "ram_guard": {
+    "max_used_frac": 0.94,
+    "min_free_gb": 0.5,
+    "wait_s": 900
+   }
+  },
+  {
+   "id": "readback",
+   "type": "python",
+   "description": "从 applied.bundle 解码改动页，与 intended 对比，合成回读图",
+   "script": "F:/dsh-tmp/monster-v2/scripts/readback_v2.py",
+   "deps": [
+    "project"
+   ],
+   "outputs": [
+    "F:/dsh-tmp/monster-v2/qa/readback.json",
+    "F:/dsh-tmp/monster-v2/qa/after/*/*.png"
+   ],
+   "timeout_s": 3600,
+   "ram_guard": {
+    "max_used_frac": 0.94,
+    "wait_s": 900
+   }
+  },
+  {
+   "id": "readback-qa",
+   "type": "qa",
+   "description": "回读机械门：回读合成 vs retail 源（alpha IoU/配准/NCC/64px）+ readback.json 一致性",
+   "deps": [
+    "readback"
+   ],
+   "params": {
+    "stage": "monster_readback",
+    "title": "monster v2 readback composites vs retail",
+    "images": [
+     "F:/dsh-tmp/monster-v2/qa/after"
+    ],
+    "ref": "F:/dsh-tmp/monster-v2/src",
+    "ref_suffix": "_rgba",
+    "stage_report": [
+     "F:/dsh-tmp/monster-v2/qa/readback.json"
+    ],
+    "fail_mode": "gate",
+    "out": "{state_dir}/qa/monster-readback"
+   },
+   "timeout_s": 1800,
+   "ram_guard": {
+    "max_used_frac": 0.92,
+    "wait_s": 600
+   }
+  }
+ ]
+}

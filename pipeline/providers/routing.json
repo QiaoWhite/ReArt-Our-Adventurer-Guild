@@ -1,0 +1,394 @@
+{
+ "version": 1,
+ "updated": "2026-12-10",
+ "owner": "cloud-gen-integration (GuildRepaint)",
+ "note": "asset_class × tier → fallback 链（cloud→cloud→local）。最后一级永远是 comfy-local 兜底；真正提交本机 GPU 前必须确认 GPU 空闲（providers.json 的 paused/gate_flag）。",
+ "budget": {
+  "budget_cny": 60,
+  "per_call_max_cny": 8,
+  "on_exceed": "stop",
+  "include_mock": false,
+  "require_known_price": true,
+  "ledger": "pipeline/providers/cost_ledger.jsonl",
+  "env_override": "GUILDREPAINT_BUDGET_CNY",
+  "note": "budget_cny 只统计真实（非 mock）调用的累计成本；超限即抛 BudgetExceeded 并停止整个批次。"
+ },
+ "defaults": {
+  "max_retries": 2,
+  "retry_base_s": 1.5,
+  "retry_max_s": 8,
+  "timeout_s": 120,
+  "poll_timeout_s": 300,
+  "max_workers": 2,
+  "n_default": 2
+ },
+ "tiers": {
+  "cheap": {
+   "label": "草稿/试错",
+   "per_image_cost_max_cny": 0.02,
+   "note": "便宜快，接受风格波动与不可复现。"
+  },
+  "standard": {
+   "label": "主用量",
+   "per_image_cost_max_cny": 0.25,
+   "note": "主力质量与身份一致性。"
+  },
+  "premium": {
+   "label": "高质量",
+   "per_image_cost_max_cny": 0.6,
+   "note": "透明通道/最大尺寸，优先 Seedream 5.5。"
+  }
+ },
+ "asset_classes": {
+  "icon": {
+   "label": "图标（物品/技能/状态/成就）",
+   "prompt_set": "ui_item",
+   "size_by_tier": {
+    "cheap": 512,
+    "standard": 768,
+    "premium": 1024
+   },
+   "n_by_tier": {
+    "cheap": 2,
+    "standard": 3,
+    "premium": 4
+   },
+   "qa": {
+    "stage": "gen_image",
+    "fail_mode": "screen",
+    "title": "cloud gen mechanical screen",
+    "override": {
+     "min_pairs": 0,
+     "image_metrics": {
+      "readable64_lstd": {
+       "min": 0.03
+      },
+      "luma_std": {
+       "min": 0.03
+      },
+      "edge_energy": {
+       "min": 0.01
+      },
+      "palette_V": {
+       "min": 0.08
+      }
+     }
+    },
+    "auto_retry": 1,
+    "hard_fail": false,
+    "note": "无参考图 → 走 image_only 分支：用 image_metrics 绝对值门（不是艺术验收）。img2img 批次在 qa.ref 填参考目录后改走 thresholds.json 既有 stage（monster_candidate / scene_whole / portrait_processed）。"
+   },
+   "notes": "必须是小尺寸、可读性强；单张成本目标 < 0.05 元。"
+  },
+  "ui": {
+   "label": "UI 面板/按钮/边框（九宫格、绿幕键）",
+   "prompt_set": "ui_item",
+   "size_by_tier": {
+    "cheap": 512,
+    "standard": 1024,
+    "premium": 1024
+   },
+   "n_by_tier": {
+    "cheap": 2,
+    "standard": 3,
+    "premium": 4
+   },
+   "qa": {
+    "stage": "gen_image",
+    "fail_mode": "screen",
+    "title": "cloud gen mechanical screen",
+    "override": {
+     "min_pairs": 0,
+     "image_metrics": {
+      "readable64_lstd": {
+       "min": 0.03
+      },
+      "luma_std": {
+       "min": 0.03
+      },
+      "edge_energy": {
+       "min": 0.01
+      },
+      "palette_V": {
+       "min": 0.08
+      }
+     }
+    },
+    "auto_retry": 1,
+    "hard_fail": false,
+    "note": "无参考图 → 走 image_only 分支：用 image_metrics 绝对值门（不是艺术验收）。img2img 批次在 qa.ref 填参考目录后改走 thresholds.json 既有 stage（monster_candidate / scene_whole / portrait_processed）。"
+   },
+   "notes": "需要 alpha/绿幕后期；premium 走 Seedream 5.5 原生 RGBA。"
+  },
+  "character": {
+   "label": "角色（NPC 立绘/头像/纸娃娃部件）",
+   "prompt_set": "character",
+   "size_by_tier": {
+    "cheap": 768,
+    "standard": 1024,
+    "premium": 1024
+   },
+   "n_by_tier": {
+    "cheap": 2,
+    "standard": 2,
+    "premium": 4
+   },
+   "qa": {
+    "stage": "gen_image",
+    "fail_mode": "screen",
+    "title": "cloud gen mechanical screen",
+    "override": {
+     "min_pairs": 0,
+     "image_metrics": {
+      "readable64_lstd": {
+       "min": 0.03
+      },
+      "luma_std": {
+       "min": 0.03
+      },
+      "edge_energy": {
+       "min": 0.01
+      },
+      "palette_V": {
+       "min": 0.08
+      }
+     }
+    },
+    "auto_retry": 1,
+    "hard_fail": false,
+    "note": "有参考图（原立绘）时把 qa.ref 指向参考目录，改走 portrait_processed。"
+   },
+   "notes": "身份一致性靠参考图 + 锚点设定图；1024² 为主。"
+  },
+  "monster": {
+   "label": "怪物/动物（4 姿势候选）",
+   "prompt_set": "monster",
+   "size_by_tier": {
+    "cheap": 768,
+    "standard": 1024,
+    "premium": 1024
+   },
+   "n_by_tier": {
+    "cheap": 1,
+    "standard": 2,
+    "premium": 4
+   },
+   "qa": {
+    "stage": "gen_image",
+    "fail_mode": "screen",
+    "title": "cloud gen mechanical screen",
+    "override": {
+     "min_pairs": 0,
+     "image_metrics": {
+      "readable64_lstd": {
+       "min": 0.03
+      },
+      "luma_std": {
+       "min": 0.03
+      },
+      "edge_energy": {
+       "min": 0.01
+      },
+      "palette_V": {
+       "min": 0.08
+      }
+     }
+    },
+    "auto_retry": 1,
+    "hard_fail": false,
+    "note": "有 retail 源图时 qa.ref 指向 src/，改走 monster_candidate 配准门。"
+   },
+   "notes": "怪物要跟 retail 剪影/朝向对齐；纯文生图只适合概念稿。"
+  },
+  "scene": {
+   "label": "场景整图（hub 等）",
+   "prompt_set": "scene",
+   "size_by_tier": {
+    "cheap": 1024,
+    "standard": 1536,
+    "premium": 2048
+   },
+   "n_by_tier": {
+    "cheap": 1,
+    "standard": 1,
+    "premium": 1
+   },
+   "qa": {
+    "stage": "gen_image",
+    "fail_mode": "screen",
+    "title": "scene gen mechanical screen",
+    "override": {
+     "min_pairs": 0,
+     "image_metrics": {
+      "luma_std": {
+       "min": 0.03
+      },
+      "edge_energy": {
+       "min": 0.005
+      },
+      "palette_V": {
+       "min": 0.08
+      }
+     }
+    },
+    "auto_retry": 0,
+    "hard_fail": false,
+    "note": "整图替换最终仍要过 scene_whole（对 retail 边缘 NCC/布局）——那一步在投影/回读链里，不在生成任务里。"
+   },
+   "notes": "1536–2048；单张最贵，先 cheap 1024 出构图再 premium 重出。"
+  }
+ },
+ "chains": {
+  "icon:cheap": [
+   "siliconflow:Kwai-Kolors/Kolors",
+   "pollinations:flux",
+   {
+    "provider": "comfy-local",
+    "model": "animagine-xl-4.0.safetensors",
+    "size": 512
+   }
+  ],
+  "icon:standard": [
+   "ark:doubao-seedream-3-0-t2i-250415",
+   "siliconflow:Qwen/Qwen-Image",
+   {
+    "provider": "comfy-local",
+    "model": "animagine-xl-4.0.safetensors",
+    "size": 768
+   }
+  ],
+  "icon:premium": [
+   "ark:doubao-seedream-4-0-250828",
+   "siliconflow:Qwen/Qwen-Image",
+   {
+    "provider": "comfy-local",
+    "model": "animagine-xl-4.0.safetensors",
+    "size": 1024
+   }
+  ],
+  "ui:cheap": [
+   "siliconflow:Kwai-Kolors/Kolors",
+   "pollinations:flux",
+   {
+    "provider": "comfy-local",
+    "model": "animagine-xl-4.0.safetensors",
+    "size": 512
+   }
+  ],
+  "ui:standard": [
+   "ark:doubao-seedream-3-0-t2i-250415",
+   "siliconflow:Qwen/Qwen-Image",
+   {
+    "provider": "comfy-local",
+    "model": "animagine-xl-4.0.safetensors",
+    "size": 1024
+   }
+  ],
+  "ui:premium": [
+   "ark:doubao-seedream-5-5",
+   {
+    "provider": "siliconflow",
+    "model": "Qwen/Qwen-Image",
+    "size": 1024
+   },
+   {
+    "provider": "comfy-local",
+    "model": "animagine-xl-4.0.safetensors",
+    "size": 1024
+   }
+  ],
+  "character:cheap": [
+   "siliconflow:Kwai-Kolors/Kolors",
+   "pollinations:flux",
+   {
+    "provider": "comfy-local",
+    "model": "animagine-xl-4.0.safetensors",
+    "size": 768
+   }
+  ],
+  "character:standard": [
+   "ark:doubao-seedream-4-0-250828",
+   "siliconflow:Qwen/Qwen-Image",
+   {
+    "provider": "comfy-local",
+    "model": "animagine-xl-4.0.safetensors",
+    "size": 1024
+   }
+  ],
+  "character:premium": [
+   "ark:doubao-seedream-5-5",
+   "siliconflow:stabilityai/stable-diffusion-3-5-large",
+   {
+    "provider": "comfy-local",
+    "model": "animagine-xl-4.0.safetensors",
+    "size": 1024
+   }
+  ],
+  "monster:cheap": [
+   "siliconflow:Kwai-Kolors/Kolors",
+   "pollinations:flux",
+   {
+    "provider": "comfy-local",
+    "model": "animagine-xl-4.0.safetensors",
+    "size": 768
+   }
+  ],
+  "monster:standard": [
+   "ark:doubao-seedream-4-0-250828",
+   "siliconflow:Qwen/Qwen-Image",
+   {
+    "provider": "comfy-local",
+    "model": "animagine-xl-4.0.safetensors",
+    "size": 1024
+   }
+  ],
+  "monster:premium": [
+   "ark:doubao-seedream-5-5",
+   "siliconflow:stabilityai/stable-diffusion-3-5-large",
+   {
+    "provider": "comfy-local",
+    "model": "animagine-xl-4.0.safetensors",
+    "size": 1024
+   }
+  ],
+  "scene:cheap": [
+   "siliconflow:Kwai-Kolors/Kolors",
+   "pollinations:flux",
+   {
+    "provider": "comfy-local",
+    "model": "animagine-xl-4.0.safetensors",
+    "size": 1024
+   }
+  ],
+  "scene:standard": [
+   "ark:doubao-seedream-4-0-250828",
+   {
+    "provider": "siliconflow",
+    "model": "Qwen/Qwen-Image",
+    "size": 1024,
+    "degrade": true
+   },
+   {
+    "provider": "comfy-local",
+    "model": "animagine-xl-4.0.safetensors",
+    "size": 1024,
+    "degrade": true
+   }
+  ],
+  "scene:premium": [
+   "ark:doubao-seedream-5-5",
+   {
+    "provider": "siliconflow",
+    "model": "stabilityai/stable-diffusion-3-5-large",
+    "size": 1024,
+    "degrade": true
+   },
+   {
+    "provider": "comfy-local",
+    "model": "animagine-xl-4.0.safetensors",
+    "size": 1536,
+    "degrade": true
+   }
+  ]
+ }
+}

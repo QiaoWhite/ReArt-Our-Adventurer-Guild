@@ -1,0 +1,105 @@
+{
+ "schema": "guildrepaint.pipeline.batch/1",
+ "id": "replace-me",
+ "title": "新批次：<一句话说明链路与验收>",
+ "version": 1,
+ "max_hours": 4,
+ "defaults": {
+  "cwd": "F:/Program Files/Steam/steamapps/common/Our Adventurer Guild",
+  "timeout_s": 3600,
+  "retries": 0,
+  "ram_guard": {
+   "max_used_frac": 0.94,
+   "min_free_gb": 0.5,
+   "wait_s": 600
+  }
+ },
+ "report": {
+  "title": "新批次报告标题",
+  "require_pass": true,
+  "limits": [
+   "哪些环节没跑过 / 阈值是否 provisional / 是否只做了机器验收",
+   "不启动游戏、不写真实游戏、不 commit"
+  ]
+ },
+ "tasks": [
+  {
+   "id": "render-prompts",
+   "type": "prompt",
+   "description": "从 prompt 卡片渲染（可选；没有 prompt 阶段就删掉）",
+   "params": {
+    "mode": "emit",
+    "set": "monster",
+    "format": "inventory",
+    "out": "{state_dir}/prompts/inventory.json"
+   },
+   "outputs": [
+    "{state_dir}/prompts/inventory.json"
+   ]
+  },
+  {
+   "id": "gpu-stage",
+   "type": "python",
+   "description": "GPU/长任务：必须加 gate_flag；--prompt-file 用上面渲染的 inventory",
+   "script": "F:/dsh-tmp/<workspace>/<script>.py",
+   "args": [
+    "--out",
+    "{state_dir}/out"
+   ],
+   "deps": [
+    "render-prompts"
+   ],
+   "gate_flag": "F:/dsh-tmp/pipeline/gates/<batch-id>-go.flag",
+   "outputs": [
+    "{state_dir}/out/*.png"
+   ],
+   "timeout_s": 7200,
+   "ram_guard": {
+    "max_used_frac": 0.92,
+    "min_free_gb": 1,
+    "wait_s": 900
+   }
+  },
+  {
+   "id": "manual-select",
+   "type": "manual",
+   "description": "LLM/人里程碑：写 selection 后才放行下游（没有里程碑就删掉）",
+   "deps": [
+    "gpu-stage"
+   ],
+   "params": {
+    "selection_file": "F:/dsh-tmp/pipeline/selection/<batch-id>.json",
+    "hint_file": "{state_dir}/qa/screen/contact_sheet.png",
+    "required_keys": [
+     "picked"
+    ],
+    "exports": {
+     "picked": "picked"
+    },
+    "instruction": "看 contact_sheet + ranking.json，写 {\"picked\": \"<path>\"}"
+   }
+  },
+  {
+   "id": "qa-gate",
+   "type": "qa",
+   "description": "最终机械门；screen 用于筛选，gate 用于验收",
+   "deps": [
+    "gpu-stage"
+   ],
+   "params": {
+    "stage": "monster_candidate",
+    "title": "最终验收",
+    "images": [
+     "{state_dir}/out"
+    ],
+    "ref": "F:/dsh-tmp/<workspace>/ref",
+    "stage_report": [
+     "{state_dir}/reports/*.json"
+    ],
+    "fail_mode": "gate",
+    "out": "{state_dir}/qa/final"
+   },
+   "timeout_s": 1800
+  }
+ ]
+}
