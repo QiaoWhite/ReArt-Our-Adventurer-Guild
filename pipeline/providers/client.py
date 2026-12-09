@@ -130,6 +130,12 @@ class GenerationClient:
                                         error="provider %r not in registry" % step.provider))
                 last_error = ProviderError("config", "unknown provider %r" % step.provider)
                 continue
+            if getattr(rt, "disabled", False):
+                msg = "%s disabled in providers.json" % step.provider
+                attempts.append(Attempt(idx, step.provider, step.model or "", ok=False,
+                                        error_kind="unavailable", error=msg))
+                last_error = ProviderError("unavailable", msg)
+                continue
             provider, is_mock = self.registry.effective(step.provider, step.model)
             if provider is None:
                 continue
@@ -251,6 +257,7 @@ class GenerationClient:
                 error: ProviderError | None = None, latency_s: float = 0.0,
                 cost_cny: float | None = None, prompt_id: str = "", mode: str = "",
                 n: int = 0, retries: int = 0, meta: dict | None = None) -> dict:
+        free_tier = bool((meta or {}).get("free_tier")) and float(cost_cny or 0.0) == 0.0
         rec = {
             "run_id": self.run_id,
             "batch": self.batch,
@@ -268,7 +275,9 @@ class GenerationClient:
             "error_kind": error.kind if error is not None else None,
             "error": (error.message[:500] if error is not None else None),
             "mock": bool(is_mock),
-            "billing": "mock" if is_mock else "real",
+            # billing: mock=假图 / real=真调用计费 / real-free=真调用但免费额度（成本 0，也不占预算）
+            "billing": "mock" if is_mock else ("real-free" if free_tier else "real"),
+            "free_tier": bool(free_tier),
             "asset_class": route.asset_class,
             "tier": route.tier,
             "route": route.chain_key,

@@ -56,6 +56,7 @@ from providers.client import GenerationClient
 from providers.cost_ledger import CostLedger
 from providers.registry import Registry
 from providers.routing import Routing, RoutingError
+from providers.watermark import detect as detect_watermark
 
 TASK_SCHEMA = "guildrepaint.providers.task/1"
 MANIFEST_SCHEMA = "guildrepaint.providers.manifest/1"
@@ -220,6 +221,57 @@ def run_qa(qa_cfg: dict, gen_dir: Path, qa_dir: Path, route, quiet: bool = False
     log("[qa] stage=%s verdict=%s failures=%d seconds=%.2f" % (
         stage, result["verdict"], len(failures), seconds), quiet)
     return result
+
+
+# --------------------------------------------------------------------------- watermark
+
+def run_watermark_check(entries: list, qa_cfg: dict, qa_dir: Path, quiet: bool = False) -> dict:
+    """对最终图做水印检测；watermark=true 的条目 final.allowed=false（禁止自动进 final）。
+
+    免费档（zhipu cogview）必带「AI生成」水印；comfy/openai 类不带。检测本身也保护
+    "以后换了 provider 却仍然带水印" 的情况，所以默认对所有 provider 开启。
+    """
+    enabled = bool(qa_cfg.get("watermark_check", True))
+    rows = []
+    flagged_entries = 0
+    for entry in entries:
+        imgs = []
+        for p in (entry.get("images") or []):
+            if not Path(p).is_file():
+                continue
+            try:
+                rec = detect_watermark(p)
+            except Exception as exc:  # 检测失败不应阻断生成
+                rec = {"watermark": False, "score": 0.0, "method": "error",
+                       "error": repr(exc)}
+            rec["image"] = str(p)
+            imgs.append(rec)
+        wm = any(bool(r.get("watermark")) for r in imgs)
+        entry["watermark"] = {
+            "detected": bool(wm and enabled),
+            "checked": bool(enabled),
+            "method": next((r.get("method") for r in imgs if r.get("watermark")), None),
+            "score": round(max([float(r.get("score") or 0.0) for r in imgs] or [0.0]), 4),
+            "images": imgs,
+        }
+        if wm and enabled:
+            flagged_entries += 1
+        rows.extend(imgs)
+    doc = {"schema": "guildrepaint.providers.watermark/1", "generated_at": now_iso(),
+           "enabled": enabled, "images": rows,
+           "images_checked": len(rows),
+           "images_flagged": sum(1 for r in rows if r.get("watermark")),
+           "entries_flagged": flagged_entries,
+           "thresholds": {"ncc": 0.55, "method": "pill-geometry + template-ncc"}}
+    qa_dir.mkdir(parents=True, exist_ok=True)
+    path = qa_dir / "watermark.json"
+    write_json_atomic(path, doc)
+    log("[watermark] checked=%d flagged_images=%d flagged_entries=%d -> %s" % (
+        doc["images_checked"], doc["images_flagged"], flagged_entries, path), quiet)
+    return {"enabled": enabled, "path": str(path),
+            "entries_flagged": flagged_entries,
+            "images_flagged": doc["images_flagged"],
+            "images_checked": doc["images_checked"]}
 
 
 # --------------------------------------------------------------------------- task
@@ -455,6 +507,21 @@ def run(task: dict, args) -> int:
     for entry in entries:
         if entry["status"] == "GENERATED":
             entry["status"] = "PASS"
+    wm = run_watermark_check(entries, qa_cfg, qa_dir, quiet=quiet)
+    for entry in entries:
+        blocked = []
+        if entry.get("mock"):
+            blocked.append("mock")
+        if (entry.get("watermark") or {}).get("detected"):
+            blocked.append("watermark")
+        if entry["status"] != "PASS":
+            blocked.append("status:%s" % entry["status"])
+        entry["final"] = {
+            "allowed": not blocked,
+            "blocked_by": blocked,
+            "note": ("带 AI生成 水印，禁止进 final；成品仍走本地 ComfyUI" if "watermark" in blocked
+                     else None),
+        }
     ledger_recs = [r for r in ledger.records() if r.get("run_id") == run_id]
     totals = {"calls": len(ledger_recs), "images": 0, "cost_cny": 0.0,
               "real_cny": 0.0, "mock_cny": 0.0, "failed_calls": 0}
@@ -476,6 +543,8 @@ def run(task: dict, args) -> int:
     counts = {s: 0 for s in ("PASS", "RETRY", "QA_FAIL", "EXC", "SKIPPED_BUDGET")}
     for entry in entries:
         counts[entry["status"]] = counts.get(entry["status"], 0) + 1
+    counts["WATERMARK"] = wm["entries_flagged"]
+    counts["FINAL_READY"] = sum(1 for e in entries if (e.get("final") or {}).get("allowed"))
     manifest = {
         "schema": MANIFEST_SCHEMA,
         "generated_at": now_iso(),
@@ -494,7 +563,12 @@ def run(task: dict, args) -> int:
                "metrics": qa_runs[-1].get("metrics") if qa_runs else None,
                "exceptions": qa_runs[-1].get("exceptions") if qa_runs else None,
                "contact_sheet": qa_runs[-1].get("contact_sheet") if qa_runs else None,
-               "verdict": qa_runs[-1].get("verdict") if qa_runs else None},
+               "verdict": qa_runs[-1].get("verdict") if qa_runs else None,
+               "watermark": {"enabled": wm["enabled"], "flagged_entries": wm["entries_flagged"],
+                             "flagged_images": wm["images_flagged"],
+                             "checked_images": wm["images_checked"],
+                             "report": wm["path"],
+                             "policy": "watermark=true -> final.allowed=false（禁止自动进 final）"}},
         "providers": registry.describe(),
         "counts": {"prompts": len(entries), "images": totals["images"], **counts},
         "cost": totals,

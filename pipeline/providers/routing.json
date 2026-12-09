@@ -2,7 +2,7 @@
  "version": 1,
  "updated": "2026-12-10",
  "owner": "cloud-gen-integration (GuildRepaint)",
- "note": "本地生图为唯一来源（用户 2026-12-10 决定取消云端付费）；chains 全部指向 comfy-local。cloud provider 代码保留但禁用。",
+ "note": "本地生图为唯一来源（用户 2026-12-10 决定取消云端付费）；chains 默认全部指向 comfy-local，cloud provider 代码保留但禁用。唯一例外（lead 2026-12-10 指定）：icon/ui 的 cheap 档允许免费 zhipu:cogview-3-flash 做草稿/候选（带 AI生成 水印，禁止进 final）；SiliconFlow Kolors 该账号 402 余额不足，暂不参与任何链。付费 provider（ark/siliconflow/modelscope）保持 disabled。",
  "budget": {
   "budget_cny": 0,
   "per_call_max_cny": 8,
@@ -20,7 +20,8 @@
   "timeout_s": 120,
   "poll_timeout_s": 300,
   "max_workers": 2,
-  "n_default": 2
+  "n_default": 2,
+  "watermark_check": true
  },
  "tiers": {
   "cheap": {
@@ -76,9 +77,11 @@
     },
     "auto_retry": 1,
     "hard_fail": false,
-    "note": "无参考图 → 走 image_only 分支：用 image_metrics 绝对值门（不是艺术验收）。img2img 批次在 qa.ref 填参考目录后改走 thresholds.json 既有 stage（monster_candidate / scene_whole / portrait_processed）。"
+    "note": "无参考图 → 走 image_only 分支：用 image_metrics 绝对值门（不是艺术验收）。img2img 批次在 qa.ref 填参考目录后改走 thresholds.json 既有 stage（monster_candidate / scene_whole / portrait_processed）。",
+    "watermark_check": true,
+    "forbid_final_if_watermark": true
    },
-   "notes": "必须是小尺寸、可读性强；单张成本目标 < 0.05 元。"
+   "notes": "必须是小尺寸、可读性强。cheap 档可用免费 zhipu 草稿（带 AI生成 水印，仅候选，final 仍走本地）；付费云端已取消。"
   },
   "ui": {
    "label": "UI 面板/按钮/边框（九宫格、绿幕键）",
@@ -116,9 +119,11 @@
     },
     "auto_retry": 1,
     "hard_fail": false,
-    "note": "无参考图 → 走 image_only 分支：用 image_metrics 绝对值门（不是艺术验收）。img2img 批次在 qa.ref 填参考目录后改走 thresholds.json 既有 stage（monster_candidate / scene_whole / portrait_processed）。"
+    "note": "无参考图 → 走 image_only 分支：用 image_metrics 绝对值门（不是艺术验收）。img2img 批次在 qa.ref 填参考目录后改走 thresholds.json 既有 stage（monster_candidate / scene_whole / portrait_processed）。",
+    "watermark_check": true,
+    "forbid_final_if_watermark": true
    },
-   "notes": "需要 alpha/绿幕后期；premium 走 Seedream 5.5 原生 RGBA。"
+   "notes": "需要 alpha/绿幕后期。cheap 档可用免费 zhipu 草稿（带水印，仅候选，final 走本地）；付费云端已取消。"
   },
   "character": {
    "label": "角色（NPC 立绘/头像/纸娃娃部件）",
@@ -240,6 +245,8 @@
  },
  "chains": {
   "icon:cheap": [
+   "zhipu:cogview-3-flash",
+   "pollinations:flux",
    {
     "provider": "comfy-local",
     "model": "animagine-xl-4.0.safetensors",
@@ -261,6 +268,8 @@
    }
   ],
   "ui:cheap": [
+   "zhipu:cogview-3-flash",
+   "pollinations:flux",
    {
     "provider": "comfy-local",
     "model": "animagine-xl-4.0.safetensors",

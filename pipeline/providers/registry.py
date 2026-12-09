@@ -29,6 +29,7 @@ from .ark import ArkProvider
 from .comfy_local import ComfyLocalProvider
 from .mock import MockProvider
 from .modelscope import ModelScopeProvider
+from .zhipu import ZhipuProvider
 from .pollinations import PollinationsProvider
 from .siliconflow import SiliconFlowProvider
 
@@ -57,6 +58,11 @@ CAPS = {
                               supports_transparent=False, supports_async=True, max_n=4,
                               max_side_px=1536, sizes=(),
                               notes="本机 SDXL；GPU 共享，兜底通道。"),
+    "zhipu": Capability(supports_ref_images=False, max_ref_images=0, supports_negative=False,
+                        supports_transparent=False, supports_async=False, max_n=1,
+                        max_side_px=1440, sizes=(),
+                        notes="CogView-3-Flash 免费档：右下角 AI生成 水印；仅草稿/候选。"
+                              "官方尺寸有限，请求 512/768 时适配器按面积取官方尺寸生成再本地缩放。"),
 }
 
 REAL_CLASSES = {
@@ -66,6 +72,7 @@ REAL_CLASSES = {
     "pollinations": PollinationsProvider,
     "comfy_local": ComfyLocalProvider,
     "comfy-local": ComfyLocalProvider,
+    "zhipu": ZhipuProvider,
 }
 
 
@@ -91,10 +98,12 @@ class ProviderRuntime:
     api_key_env: str | None = None
     kind: str = ""
     cfg: dict = field(default_factory=dict)
+    disabled: bool = False
 
     def to_dict(self) -> dict:
         return {"name": self.name, "kind": self.kind, "mock": self.mock,
                 "enabled": self.enabled, "available": self.available,
+                "disabled": self.disabled,
                 "reason": self.reason or None, "api_key_env": self.api_key_env,
                 "model": getattr(self.provider, "model", None),
                 "capability": self.provider.caps.to_dict()}
@@ -172,6 +181,11 @@ class Registry:
                           poll_timeout_s=cfg.get("poll_timeout_s", 900),
                           paused=bool(cfg.get("paused", False)),
                           gate_flag=cfg.get("gate_flag"))
+        elif kind == "zhipu":
+            kwargs.update(api_key=api_key, base_url=cfg.get("base_url"),
+                          endpoint=cfg.get("endpoint", "/api/paas/v4/images/generations"),
+                          timeout_s=cfg.get("timeout_s", 180),
+                          free_tier=bool(cfg.get("free_tier", True)))
         return kwargs
 
     def _build(self, name: str, cfg: dict) -> ProviderRuntime:
@@ -184,10 +198,11 @@ class Registry:
             provider = MockProvider(name, model=default_model, caps=caps, pricing=self.pricing,
                                     reason=reason, config=cfg,
                                     latency_s=float(cfg.get("mock_latency_s", 0.02)))
+            is_disabled = not bool(cfg.get("enabled", True))
             return ProviderRuntime(name=name, provider=provider, mock=True, reason=reason,
-                                   enabled=bool(cfg.get("enabled", True)),
-                                   available=bool(cfg.get("enabled", True)) and reason != "disabled in providers.json",
-                                   api_key_env=key_env, kind=kind, cfg=cfg)
+                                   enabled=not is_disabled, available=not is_disabled,
+                                   api_key_env=key_env, kind=kind, cfg=cfg,
+                                   disabled=is_disabled)
         cls = REAL_CLASSES.get(kind) or REAL_CLASSES.get(name)
         if cls is None:
             raise ProviderError("config", "unknown provider kind %r for %r" % (kind, name))

@@ -90,6 +90,49 @@ def _img_ok(path) -> dict:
         return {"path": str(p), "size": list(im.size), "mode": im.mode, "bytes": p.stat().st_size}
 
 
+def _temp_providers(name: str, **enable) -> Path:
+    """复制当前 providers.json 到临时文件，并按需打开某些 provider（selftest 专用）。"""
+    from providers.registry import load_providers_config
+    doc = load_providers_config()
+    for prov, flags in enable.items():
+        doc["providers"].setdefault(prov, {}).update(flags)
+    p = ART / ("providers-%s.json" % name)
+    write_json_atomic(p, doc)
+    return p
+
+
+def _make_watermarked_image(path, side: int = 1024) -> Path:
+    """合成一张"右下角带 AI生成 胶囊水印"的图，用于验证检测器（几何阈值按真图标定）。"""
+    from PIL import Image, ImageDraw, ImageFont
+    im = Image.new("RGB", (side, side), (250, 246, 240))
+    d = ImageDraw.Draw(im)
+    d.ellipse([side * 0.25, side * 0.20, side * 0.75, side * 0.80],
+              fill=(210, 70, 70), outline=(32, 32, 42), width=max(4, side // 80))
+    w, h = int(side * 0.169), int(side * 0.069)
+    margin = int(side * 0.0098)
+    x1, y1 = side - 1 - margin, side - 1 - margin
+    x0, y0 = x1 - w, y1 - h
+    d.rounded_rectangle([x0, y0, x1, y1], radius=max(4, h // 2), fill=(168, 168, 168))
+    font = None
+    for cand in (r"C:/Windows/Fonts/msyh.ttc", r"C:/Windows/Fonts/arial.ttf"):
+        try:
+            font = ImageFont.truetype(cand, max(10, int(h * 0.62)))
+            break
+        except Exception:
+            continue
+    if font is None:
+        font = ImageFont.load_default()
+    text = "AI生成"
+    bb = d.textbbox((0, 0), text, font=font)
+    tw, th = bb[2] - bb[0], bb[3] - bb[1]
+    d.text((x0 + (w - tw) // 2 - bb[0], y0 + (h - th) // 2 - bb[1]), text,
+           fill=(255, 255, 255), font=font)
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    im.save(path)
+    return path
+
+
 # --------------------------------------------------------------------------- tests
 
 @check("configs: routing/providers/pricing 可解析")
@@ -104,9 +147,17 @@ def t_configs():
     assert not errors, "routing.validate errors: %s" % errors
     assert routing.class_names() == ["character", "icon", "monster", "scene", "ui"], routing.class_names()
     assert routing.tier_names() == ["cheap", "premium", "standard"], routing.tier_names()
-    assert routing.budget_cny() is not None and routing.budget_cny() > 0
-    for name in ("ark", "siliconflow", "modelscope", "pollinations", "comfy-local"):
+    assert routing.budget_cny() is not None
+    # 用户 2026-12-10 决定取消云端付费：预算 0，付费 provider 在 providers.json 里 disabled
+    assert routing.budget_cny() == 0.0, routing.budget_cny()
+    assert routing.budget.get("include_mock") is False, routing.budget.get("include_mock")
+    for name in ("ark", "siliconflow", "modelscope", "pollinations", "comfy-local", "zhipu"):
         assert registry.get(name) is not None, "provider %s missing from registry" % name
+    for cls in ("icon", "ui"):
+        chain = routing.resolve(cls, "cheap")
+        assert chain.steps[0].provider == "zhipu", (
+            "%s:cheap should start with the free zhipu draft provider, got %s" % (cls, chain.steps[0].provider))
+        assert chain.steps[0].model == "cogview-3-flash", chain.steps[0].model
     return {"routes": len(routing.chain_keys()), "warnings": [w["msg"] for w in warns]}
 
 
@@ -128,6 +179,9 @@ def t_routes():
             assert route.steps, "%s:%s has no steps" % (cls, tier)
             assert route.steps[-1].provider == "comfy-local", (
                 "%s:%s must fall back to comfy-local, got %s" % (cls, tier, route.steps[-1].provider))
+            if tier == "cheap" and cls in ("icon", "ui"):
+                assert route.steps[0].provider == "zhipu", (
+                    "%s:cheap first step must be zhipu, got %s" % (cls, route.steps[0].provider))
             for step in route.steps:
                 w = int(step.width or route.width)
                 h = int(step.height or route.height)
@@ -150,30 +204,46 @@ def t_registry_mock():
         rt = registry.get(name)
         assert rt.mock, "%s should be mock without keys/network" % name
         assert rt.reason, "%s mock without reason" % name
-        assert rt.available, "%s mock should be callable" % name
-        rows.append({"provider": name, "reason": rt.reason})
+        if rt.disabled:
+            # 被 providers.json 关掉的 provider 不允许用 mock 冒充可用（会产出假图）
+            assert not rt.available, "%s disabled but still marked available" % name
+        else:
+            assert rt.available, "%s mock should be callable" % name
+        rows.append({"provider": name, "reason": rt.reason, "disabled": bool(rt.disabled)})
+    zhipu = registry.get("zhipu")
+    assert zhipu is not None and not zhipu.disabled, "zhipu must be enabled"
+    assert zhipu.mock and "ZHIPU_API_KEY" in (zhipu.reason or ""), zhipu.reason
     return rows
 
 
 @check("mock: 生成真 PNG + ledger 记录标称成本")
 def t_mock_generate():
-    registry = Registry(allow_network=False)
+    # 当前 providers.json 只开了免费档（zhipu/comfy-local）。这里临时打开 siliconflow，
+    # 验证"标称成本"记账链路（仍 allow_network=False -> 只会 mock，不会真调用）。
+    cfg = _temp_providers("mock-cost", siliconflow={"enabled": True})
+    registry = Registry(cfg, allow_network=False)
     routing = Routing.load()
     ledger = CostLedger(ART / "ledger-mock.jsonl")
+    # 当前 routing.budget_cny=0（用户取消云端付费），这里显式给一个预算上限，
+    # 只为验证"标称成本"记账；真实扣费口径见 t_budget_stop（预算 0 会立即停）。
     client = GenerationClient(registry, routing, ledger, run_id="selftest-mock",
                               batch="selftest", task="mock-generate", allow_mock=True,
-                              sleep=lambda s: None)
-    route = routing.resolve("icon", "cheap")
+                              budget_cny=10.0, sleep=lambda s: None)
+    from providers.routing import Route, RouteStep
+    route = Route(asset_class="character", tier="cheap", chain_key="test:siliconflow-cost",
+                  width=768, height=768, n=2,
+                  steps=(RouteStep(provider="siliconflow", model="Kwai-Kolors/Kolors"),))
+    assert route.steps[0].provider == "siliconflow", route.steps[0].label
     req = GenerateRequest(prompt="a red potion icon, flat colors", width=route.width,
                           height=route.height, seed=1234, n=2,
                           out_dir=str(ART / "mock" / "gen"), file_stem="potion",
-                          asset_class="icon", tier="cheap")
+                          asset_class="character", tier="cheap")
     outcome = client.call(req, route=route, prompt_id="icon.potion")
     assert outcome.ok, "mock generation failed: %s" % (outcome.error.to_dict() if outcome.error else "?")
     assert outcome.mock, "expected mock outcome"
     infos = [_img_ok(p) for p in outcome.images]
     assert len(infos) == 2, "wanted 2 images, got %d" % len(infos)
-    assert infos[0]["size"] == [512, 512], infos[0]["size"]
+    assert infos[0]["size"] == [768, 768], infos[0]["size"]
     recs = [r for r in ledger.records() if r.get("run_id") == "selftest-mock"]
     ok_recs = [r for r in recs if r.get("ok")]
     assert ok_recs, "no success record in ledger"
@@ -188,12 +258,12 @@ def t_mock_generate():
 @check("fallback: 第一级 provider 失败会降到下一级")
 def t_fallback():
     registry = Registry(allow_network=False)
-    # 让 siliconflow 抛可重试的服务端错误（只改内存实例，不碰网络）
-    rt = registry.get("siliconflow")
+    # 让 zhipu（icon:cheap 的首选）抛可重试的服务端错误（只改内存实例，不碰网络）
+    rt = registry.get("zhipu")
     real_generate = rt.provider.generate
 
     def boom(req):
-        raise ProviderError("server", "selftest injected failure", provider="siliconflow",
+        raise ProviderError("server", "selftest injected failure", provider="zhipu",
                             model=rt.provider.model, retryable=True)
 
     rt.provider.generate = boom
@@ -203,7 +273,7 @@ def t_fallback():
                               batch="selftest", task="fallback", allow_mock=True,
                               sleep=lambda s: None)
     route = routing.resolve("icon", "cheap")
-    assert route.steps[0].provider == "siliconflow"
+    assert route.steps[0].provider == "zhipu", route.steps[0].label
     req = GenerateRequest(prompt="fallback probe", width=route.width, height=route.height,
                           seed=7, n=1, out_dir=str(ART / "fallback" / "gen"),
                           file_stem="probe", asset_class="icon", tier="cheap")
@@ -226,14 +296,21 @@ def t_fallback():
 
 @check("budget: 预算超限立即停，不产出图")
 def t_budget_stop():
-    registry = Registry(allow_network=False)
+    # 默认 providers.json 只开免费档（价格 0），预算闸门永远不会触发；临时打开 ark 用它的
+    # 2K 标称价（0.52 CNY）来验证闸门（allow_network=False -> ark 仍是 mock，不真调用）。
+    cfg = _temp_providers("budget", ark={"enabled": True})
+    registry = Registry(cfg, allow_network=False)
     routing = Routing.load()
     ledger = CostLedger(ART / "ledger-budget.jsonl")
     guard = BudgetGuard(ledger, 0.0000001, include_mock=True, require_known_price=True)
     client = GenerationClient(registry, routing, ledger, run_id="selftest-budget",
                               budget_cny=0.0000001, include_mock_in_budget=True,
                               allow_mock=True, sleep=lambda s: None)
-    route = routing.resolve("scene", "premium")  # 0.52 CNY/张
+    from providers.routing import Route, RouteStep
+    route = Route(asset_class="scene", tier="premium", chain_key="test:ark-budget",
+                  width=2048, height=2048, n=1,
+                  steps=(RouteStep(provider="ark", model="doubao-seedream-5-5"),))
+    assert route.steps[0].provider == "ark", route.steps[0].label
     req = GenerateRequest(prompt="budget probe", width=route.width, height=route.height,
                           seed=1, n=1, out_dir=str(ART / "budget" / "gen"),
                           file_stem="probe", asset_class="scene", tier="premium")
@@ -303,6 +380,11 @@ def t_cli_generate():
     assert manifest["counts"]["PASS"] == 2, manifest["counts"]
     assert manifest["cost"]["images"] == 2, manifest["cost"]
     assert manifest["qa"]["verdict"] in ("PASS", "WARN", "SCREEN"), manifest["qa"]["verdict"]
+    # mock 图不应被误判为带水印；但 mock 不得自动进 final
+    assert manifest["counts"]["WATERMARK"] == 0, manifest["counts"]
+    wm_doc = manifest["qa"]["watermark"]
+    assert wm_doc["enabled"] is True and Path(wm_doc["report"]).is_file(), wm_doc
+    assert wm_doc["checked_images"] == 2, wm_doc
     sheet = manifest["qa"]["contact_sheet"]
     assert sheet and Path(sheet).is_file(), "contact sheet missing: %r" % sheet
     metrics = read_json(manifest["qa"]["metrics"])
@@ -312,6 +394,9 @@ def t_cli_generate():
         assert entry["mock"] is True
         assert entry["images"] and Path(entry["images"][0]).is_file()
         _img_ok(entry["images"][0])
+        assert entry["watermark"]["detected"] is False, entry["watermark"]
+        assert entry["final"]["allowed"] is False, entry["final"]
+        assert "mock" in entry["final"]["blocked_by"], entry["final"]
     recs = [r for r in CostLedger().records() if r.get("run_id") == manifest["run_id"]]
     assert recs and all(r.get("mock") for r in recs), "ledger rows for run missing/not mock"
     return {"manifest": str(ART / "generate" / "manifest.json"), "counts": manifest["counts"],
@@ -390,6 +475,80 @@ def t_runner_integration():
     return {"dry_run_exit": dry.returncode, "run_exit": real.returncode,
             "argv": task.get("argv_text"), "task_status": status["tasks"]["gen"]["status"],
             "manifest": str(state / "gen" / "manifest.json")}
+
+
+@check("zhipu: 免费档草稿（价格 0 + 水印预期 + 不占预算）")
+def t_zhipu_free_draft():
+    registry = Registry(allow_network=False)
+    routing = Routing.load()
+    ledger = CostLedger(ART / "ledger-zhipu.jsonl")
+    client = GenerationClient(registry, routing, ledger, run_id="selftest-zhipu",
+                              batch="selftest", task="zhipu-draft", allow_mock=True,
+                              sleep=lambda s: None)
+    route = routing.resolve("icon", "cheap")
+    assert route.steps[0].provider == "zhipu", route.steps[0].label
+    assert route.steps[0].model == "cogview-3-flash", route.steps[0].model
+    req = GenerateRequest(prompt="a small blue mana potion icon, flat colors", width=512,
+                          height=512, seed=11, n=1, out_dir=str(ART / "zhipu" / "gen"),
+                          file_stem="mana", asset_class="icon", tier="cheap")
+    outcome = client.call(req, route=route, prompt_id="zhipu.draft")
+    assert outcome.ok and outcome.mock and outcome.provider == "zhipu", outcome.to_dict()
+    info = _img_ok(outcome.images[0])
+    assert info["size"] == [512, 512], info["size"]
+    recs = [r for r in ledger.records() if r.get("run_id") == "selftest-zhipu"]
+    ok = [r for r in recs if r.get("ok")]
+    assert ok, "no success record in ledger"
+    assert float(ok[0]["cost_cny"]) == 0.0 and ok[0]["price_known"] is True, ok[0]
+    assert ok[0]["model"] == "cogview-3-flash", ok[0]["model"]
+    assert client.budget.spent() == 0.0, "free tier must not consume budget"
+    # 适配器尺寸规划：512/768 -> 官方 1024 生成再本地缩放；1024 -> 原样
+    from providers.zhipu import ZhipuProvider
+    p = ZhipuProvider(api_key="dummy", model="cogview-3-flash")
+    assert p.plan_size(512, 512) == (1024, 1024, 512, 512, True), p.plan_size(512, 512)
+    assert p.plan_size(768, 768) == (1024, 1024, 768, 768, True), p.plan_size(768, 768)
+    assert p.plan_size(1024, 1024) == (1024, 1024, 1024, 1024, False), p.plan_size(1024, 1024)
+    assert p.plan_size(2048, 2048)[0] <= 1440, p.plan_size(2048, 2048)
+    return {"provider": outcome.provider, "model": outcome.model, "cost_cny": outcome.cost_cny,
+            "plan_512": list(p.plan_size(512, 512)), "plan_768": list(p.plan_size(768, 768)),
+            "ledger_records": len(recs)}
+
+
+@check("watermark: 右下角 AI生成 胶囊检测（正/负样本 + 缩放）")
+def t_watermark_detect():
+    from providers.watermark import detect as wm_detect
+    from providers.mock import render_mock
+    from PIL import Image, ImageDraw
+
+    wm_dir = ART / "watermark"
+    wm_path = _make_watermarked_image(wm_dir / "synthetic-watermarked.png", 1024)
+    clean = Image.open(wm_path).convert("RGB")
+    ImageDraw.Draw(clean).rectangle(
+        [clean.width * 0.78, clean.height * 0.88, clean.width, clean.height],
+        fill=(250, 246, 240))
+    clean_path = wm_dir / "synthetic-clean.png"
+    clean.save(clean_path)
+    scaled_path = wm_dir / "synthetic-watermarked-512.png"
+    Image.open(wm_path).convert("RGB").resize((512, 512), Image.LANCZOS).save(scaled_path)
+    mock_path = render_mock(wm_dir / "mock.png", 512, 512, seed=5, label="mock")
+
+    r_wm = wm_detect(wm_path)
+    r_scaled = wm_detect(scaled_path)
+    r_clean = wm_detect(clean_path)
+    r_mock = wm_detect(mock_path)
+    assert r_wm["watermark"] and r_wm["score"] >= 0.5, r_wm
+    assert r_wm["bbox"], r_wm
+    assert r_scaled["watermark"], r_scaled
+    assert not r_clean["watermark"], r_clean
+    assert not r_mock["watermark"], r_mock
+    probe = Path(r"F:/dsh-tmp/cloud-tests/zhipu/probe/probe-1024-fixed.png")
+    probe_row = None
+    if probe.is_file():
+        probe_row = wm_detect(probe)
+        assert probe_row["watermark"], probe_row
+    return {"synthetic": {"score": r_wm["score"], "method": r_wm["method"],
+                          "bbox": r_wm["bbox"], "ratios": r_wm["ratios"]},
+            "scaled_512": r_scaled["watermark"], "clean": r_clean["watermark"],
+            "mock": r_mock["watermark"], "real_probe": probe_row}
 
 
 @check("ledger: 仓库台账有 mock 记录，汇总脚本可算钱")

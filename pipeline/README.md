@@ -231,8 +231,11 @@ controlnet-gen (gate) ──> layout-screen (foreach) ─┐
   至少含 `{"whole": ".../candidate-01.png"}`；并通过 `exports` 把 `{whole}` 传给下游。
 - ground-only 走 `hub-ground-only-02`（独立 img2img from 干净 HubBase1），**不走失败整图 inpaint**。
 - 本次 dry-run：exit 0；counts = blocked_gate 2、blocked_manual 1、run 2、skipped_upstream 6；未执行任何子进程。
-- 已知缺口：`gen_controlnet.py` 仍读 `spec_controlnet.json` 的 prompt，尚未接 `prompt_lib.py` 的 `--prompt-file`；
-  prompt 库目前是同一文本的规范化副本（下一步迁移项）。
+- **prompt 接线（2026-12-10 01:25 完成）**：`gen_controlnet.py --prompt-file {state_dir}/prompts/scene-whole.json`
+  直接消费 `render-whole-prompt` 的 `prompt_lib --emit` 输出（schema `guildrepaint.prompts.render/1`），
+  找不到时回退 `spec_controlnet.json` 内联 prompt（manifest 标记 fallback）。
+  dry-run 证据：生成器 6 任务 PASS（cn-A..F，nodes 21/21/21/21/19/21，hint 路径全存在）；batch dry-run exit 0，11 任务。
+  prompt 一致性：negative 完全相同；positive 库为超集（多 `clean lineart`、`warm afternoon sunlight from upper left`）。
 
 ### 5.3 scene-split-cpu.json（CPU 冒烟，已真实执行）
 

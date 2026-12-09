@@ -1,0 +1,25 @@
+{
+ "ref_width": 1024,
+ "source": "F:/dsh-tmp/cloud-tests/zhipu/probe/probe-1024-fixed.png",
+ "source_size": [
+  1024,
+  1024
+ ],
+ "bbox": [
+  834,
+  936,
+  187,
+  85
+ ],
+ "bbox_ratio": [
+  0.8145,
+  0.9141,
+  0.1826,
+  0.083
+ ],
+ "template_size": [
+  187,
+  85
+ ],
+ "note": "signature derived from a known watermarked output; used for detection only"
+}

@@ -98,6 +98,26 @@
    "gate_flag": null,
    "params": {},
    "note": "GPU 由本地批次占用时 paused=true 或写 gate_flag；绝不在批处理中途 interrupt 别人的任务。"
+  },
+  "zhipu": {
+   "kind": "zhipu",
+   "enabled": true,
+   "api_key_env": "ZHIPU_API_KEY",
+   "base_url": "https://open.bigmodel.cn",
+   "endpoint": "/api/paas/v4/images/generations",
+   "default_model": "cogview-3-flash",
+   "timeout_s": 180,
+   "free_tier": true,
+   "rate": {
+    "min_interval_s": 1,
+    "max_concurrency": 1
+   },
+   "params": {
+    "resize_to_request": true,
+    "send_seed": false,
+    "send_negative": false
+   },
+   "note": "免费档：右下角「AI生成」水印，仅草稿/候选，禁止自动进 final；产出必须过 watermark.detect()。"
   }
  }
 }

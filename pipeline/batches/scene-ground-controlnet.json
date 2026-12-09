@@ -64,8 +64,12 @@
   {
    "id": "controlnet-gen",
    "type": "python",
-   "description": "SD1.5 + ControlNet(lineart) 6 张 A/B（串行；脚本内部也等同一个 go flag）",
+   "description": "SD1.5 + ControlNet(lineart) 6 张 A/B（串行；脚本内部也等同一个 go flag；prompt 来自 render-whole-prompt 的 prompt_lib 输出，--prompt-file 显式接线）",
    "script": "F:/dsh-tmp/scene-whole/gen_controlnet.py",
+   "args": [
+    "--prompt-file",
+    "{state_dir}/prompts/scene-whole.json"
+   ],
    "deps": [
     "render-whole-prompt"
    ],

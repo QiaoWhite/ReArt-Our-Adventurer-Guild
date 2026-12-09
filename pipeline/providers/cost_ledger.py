@@ -40,7 +40,7 @@ else:
 SCHEMA = "guildrepaint.providers.cost/1"
 DEFAULT_LEDGER = HERE / "cost_ledger.jsonl"
 GROUP_KEYS = ("provider", "model", "size", "asset_class", "tier", "batch", "task",
-              "day", "route", "run_id", "ok")
+              "day", "route", "run_id", "ok", "billing")
 _WRITE_LOCK = threading.Lock()
 
 

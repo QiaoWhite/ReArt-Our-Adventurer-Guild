@@ -141,6 +141,21 @@
      "note": "本机已安装；旧版模型。"
     }
    }
+  },
+  "zhipu": {
+   "display": "智谱 BigModel CogView-3-Flash（免费档；产出带 AI生成 水印）",
+   "default_per_image": 0,
+   "models": {
+    "cogview-3-flash": {
+     "per_image": 0,
+     "sizes": {},
+     "verified": true,
+     "assumption": false,
+     "free_tier": true,
+     "source_url": "https://open.bigmodel.cn/dev/api#cogview",
+     "note": "2026-12-10 实测免费可用：HTTP 200 / 7.7s / 1024x1024（URL 返回 JPEG 字节）；右下角带 AI生成 水印，只能做草稿/候选。"
+    }
+   }
   }
  }
 }
