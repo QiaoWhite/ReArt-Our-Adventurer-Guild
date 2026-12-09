@@ -1,12 +1,12 @@
 {
  "version": 1,
  "updated": "2026-12-10",
- "note": "provider 运行时配置。api_key_env 为 null 表示免 key（仍受 allow_network 控制）。paused=true 让该 provider 在本轮不可用（GPU 被占用时用）。",
+ "note": "本地生图为唯一来源；cloud providers 保留代码但 enabled=false（用户 2026-12-10 取消云端付费计划）。",
  "allow_network_env": "GUILDREPAINT_ALLOW_NETWORK",
  "providers": {
   "ark": {
    "kind": "ark",
-   "enabled": true,
+   "enabled": false,
    "api_key_env": "ARK_API_KEY",
    "base_url": "https://ark.cn-beijing.volces.com",
    "endpoint": "/api/v3/images/generations",
@@ -25,7 +25,7 @@
   },
   "siliconflow": {
    "kind": "siliconflow",
-   "enabled": true,
+   "enabled": false,
    "api_key_env": "SILICONFLOW_API_KEY",
    "base_url": "https://api.siliconflow.cn",
    "endpoint": "/v1/images/generations",
@@ -44,7 +44,7 @@
   },
   "modelscope": {
    "kind": "modelscope",
-   "enabled": true,
+   "enabled": false,
    "api_key_env": "MODELSCOPE_API_KEY",
    "base_url": "https://api-inference.modelscope.cn",
    "endpoint": "/v1/images/generations",
@@ -64,7 +64,7 @@
   },
   "pollinations": {
    "kind": "pollinations",
-   "enabled": true,
+   "enabled": false,
    "api_key_env": null,
    "base_url": "https://image.pollinations.ai",
    "endpoint": "/prompt/{prompt}",

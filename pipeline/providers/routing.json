@@ -2,16 +2,16 @@
  "version": 1,
  "updated": "2026-12-10",
  "owner": "cloud-gen-integration (GuildRepaint)",
- "note": "asset_class × tier → fallback 链（cloud→cloud→local）。最后一级永远是 comfy-local 兜底；真正提交本机 GPU 前必须确认 GPU 空闲（providers.json 的 paused/gate_flag）。",
+ "note": "本地生图为唯一来源（用户 2026-12-10 决定取消云端付费）；chains 全部指向 comfy-local。cloud provider 代码保留但禁用。",
  "budget": {
-  "budget_cny": 60,
+  "budget_cny": 0,
   "per_call_max_cny": 8,
   "on_exceed": "stop",
   "include_mock": false,
   "require_known_price": true,
   "ledger": "pipeline/providers/cost_ledger.jsonl",
   "env_override": "GUILDREPAINT_BUDGET_CNY",
-  "note": "budget_cny 只统计真实（非 mock）调用的累计成本；超限即抛 BudgetExceeded 并停止整个批次。"
+  "note": "云端已取消，预算 0；任何真实付费调用都不允许（GUILDREPAINT_ALLOW_NETWORK 必须为 0）。"
  },
  "defaults": {
   "max_retries": 2,
@@ -240,8 +240,6 @@
  },
  "chains": {
   "icon:cheap": [
-   "siliconflow:Kwai-Kolors/Kolors",
-   "pollinations:flux",
    {
     "provider": "comfy-local",
     "model": "animagine-xl-4.0.safetensors",
@@ -249,8 +247,6 @@
    }
   ],
   "icon:standard": [
-   "ark:doubao-seedream-3-0-t2i-250415",
-   "siliconflow:Qwen/Qwen-Image",
    {
     "provider": "comfy-local",
     "model": "animagine-xl-4.0.safetensors",
@@ -258,8 +254,6 @@
    }
   ],
   "icon:premium": [
-   "ark:doubao-seedream-4-0-250828",
-   "siliconflow:Qwen/Qwen-Image",
    {
     "provider": "comfy-local",
     "model": "animagine-xl-4.0.safetensors",
@@ -267,8 +261,6 @@
    }
   ],
   "ui:cheap": [
-   "siliconflow:Kwai-Kolors/Kolors",
-   "pollinations:flux",
    {
     "provider": "comfy-local",
     "model": "animagine-xl-4.0.safetensors",
@@ -276,8 +268,6 @@
    }
   ],
   "ui:standard": [
-   "ark:doubao-seedream-3-0-t2i-250415",
-   "siliconflow:Qwen/Qwen-Image",
    {
     "provider": "comfy-local",
     "model": "animagine-xl-4.0.safetensors",
@@ -285,12 +275,6 @@
    }
   ],
   "ui:premium": [
-   "ark:doubao-seedream-5-5",
-   {
-    "provider": "siliconflow",
-    "model": "Qwen/Qwen-Image",
-    "size": 1024
-   },
    {
     "provider": "comfy-local",
     "model": "animagine-xl-4.0.safetensors",
@@ -298,8 +282,6 @@
    }
   ],
   "character:cheap": [
-   "siliconflow:Kwai-Kolors/Kolors",
-   "pollinations:flux",
    {
     "provider": "comfy-local",
     "model": "animagine-xl-4.0.safetensors",
@@ -307,8 +289,6 @@
    }
   ],
   "character:standard": [
-   "ark:doubao-seedream-4-0-250828",
-   "siliconflow:Qwen/Qwen-Image",
    {
     "provider": "comfy-local",
     "model": "animagine-xl-4.0.safetensors",
@@ -316,8 +296,6 @@
    }
   ],
   "character:premium": [
-   "ark:doubao-seedream-5-5",
-   "siliconflow:stabilityai/stable-diffusion-3-5-large",
    {
     "provider": "comfy-local",
     "model": "animagine-xl-4.0.safetensors",
@@ -325,8 +303,6 @@
    }
   ],
   "monster:cheap": [
-   "siliconflow:Kwai-Kolors/Kolors",
-   "pollinations:flux",
    {
     "provider": "comfy-local",
     "model": "animagine-xl-4.0.safetensors",
@@ -334,8 +310,6 @@
    }
   ],
   "monster:standard": [
-   "ark:doubao-seedream-4-0-250828",
-   "siliconflow:Qwen/Qwen-Image",
    {
     "provider": "comfy-local",
     "model": "animagine-xl-4.0.safetensors",
@@ -343,8 +317,6 @@
    }
   ],
   "monster:premium": [
-   "ark:doubao-seedream-5-5",
-   "siliconflow:stabilityai/stable-diffusion-3-5-large",
    {
     "provider": "comfy-local",
     "model": "animagine-xl-4.0.safetensors",
@@ -352,8 +324,6 @@
    }
   ],
   "scene:cheap": [
-   "siliconflow:Kwai-Kolors/Kolors",
-   "pollinations:flux",
    {
     "provider": "comfy-local",
     "model": "animagine-xl-4.0.safetensors",
@@ -361,33 +331,17 @@
    }
   ],
   "scene:standard": [
-   "ark:doubao-seedream-4-0-250828",
-   {
-    "provider": "siliconflow",
-    "model": "Qwen/Qwen-Image",
-    "size": 1024,
-    "degrade": true
-   },
    {
     "provider": "comfy-local",
     "model": "animagine-xl-4.0.safetensors",
-    "size": 1024,
-    "degrade": true
+    "size": 1536
    }
   ],
   "scene:premium": [
-   "ark:doubao-seedream-5-5",
-   {
-    "provider": "siliconflow",
-    "model": "stabilityai/stable-diffusion-3-5-large",
-    "size": 1024,
-    "degrade": true
-   },
    {
     "provider": "comfy-local",
     "model": "animagine-xl-4.0.safetensors",
-    "size": 1536,
-    "degrade": true
+    "size": 2048
    }
   ]
  }
