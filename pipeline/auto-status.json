@@ -1,8 +1,15 @@
 {
- "history": [],
+ "history": [
+  {
+   "id": "scene-hub-controlnet",
+   "rc": 15,
+   "at": "2026-12-10T06:44:37",
+   "tail": "[run] render-whole-prompt (prompt)\n[ok] render-whole-prompt  0.3s\n[run] render-ground-prompt (prompt)\n[ok] render-ground-prompt  0.1s\n[run] controlnet-gen (python)\n"
+  }
+ ],
  "current": {
   "id": "scene-hub-controlnet",
   "state": "waiting_gpu",
-  "at": "2026-12-10T06:34:35"
+  "at": "2026-12-10T06:50:38"
  }
 }

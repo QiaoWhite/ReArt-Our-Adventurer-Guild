@@ -87,7 +87,8 @@
     "max_used_frac": 0.92,
     "min_free_gb": 1.5,
     "wait_s": 900
-   }
+   },
+   "skip_if_exists": true
   },
   {
    "id": "layout-screen",
