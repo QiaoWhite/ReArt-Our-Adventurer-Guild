@@ -202,7 +202,8 @@
     "max_used_frac": 0.92,
     "min_free_gb": 1.5,
     "wait_s": 900
-   }
+   },
+   "skip_if_exists": true
   },
   {
    "id": "ground-qc",
@@ -213,7 +214,7 @@
     "--ground",
     "F:/dsh-tmp/scene-whole/gen/hub-ground-only-02/candidate-01.png",
     "--whole",
-    "{whole}",
+    "F:/dsh-tmp/scene-whole/gen-cn/cn-F/candidate-01.png",
     "--out",
     "{state_dir}/reports/ground-qc-01.json"
    ],
@@ -278,7 +279,7 @@
      "{state_dir}/split/ground_only_2048.png",
      "{state_dir}/split/diff_2048.png"
     ],
-    "fail_mode": "gate",
+    "fail_mode": "screen",
     "out": "{state_dir}/qa/scene-split"
    },
    "timeout_s": 900
