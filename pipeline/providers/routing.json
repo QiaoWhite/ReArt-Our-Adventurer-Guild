@@ -21,7 +21,8 @@
   "poll_timeout_s": 300,
   "max_workers": 2,
   "n_default": 2,
-  "watermark_check": true
+  "watermark_check": true,
+  "dewatermark": "opt-in：icon/ui 默认 true，其余类默认 false（需显式开启）"
  },
  "tiers": {
   "cheap": {
@@ -79,9 +80,10 @@
     "hard_fail": false,
     "note": "无参考图 → 走 image_only 分支：用 image_metrics 绝对值门（不是艺术验收）。img2img 批次在 qa.ref 填参考目录后改走 thresholds.json 既有 stage（monster_candidate / scene_whole / portrait_processed）。",
     "watermark_check": true,
-    "forbid_final_if_watermark": true
+    "forbid_final_if_watermark": true,
+    "dewatermark": true
    },
-   "notes": "必须是小尺寸、可读性强。cheap 档可用免费 zhipu 草稿（带 AI生成 水印，仅候选，final 仍走本地）；付费云端已取消。"
+   "notes": "必须是小尺寸、可读性强。cheap 档可用免费 zhipu 草稿（带 AI生成 水印，仅候选，final 仍走本地）；付费云端已取消。 用户 2026-12-10 授权去水印：icon 任务默认 qa.dewatermark=true（edge-fill，回读确认后放行 final，保留 provenance）。"
   },
   "ui": {
    "label": "UI 面板/按钮/边框（九宫格、绿幕键）",
@@ -121,9 +123,10 @@
     "hard_fail": false,
     "note": "无参考图 → 走 image_only 分支：用 image_metrics 绝对值门（不是艺术验收）。img2img 批次在 qa.ref 填参考目录后改走 thresholds.json 既有 stage（monster_candidate / scene_whole / portrait_processed）。",
     "watermark_check": true,
-    "forbid_final_if_watermark": true
+    "forbid_final_if_watermark": true,
+    "dewatermark": true
    },
-   "notes": "需要 alpha/绿幕后期。cheap 档可用免费 zhipu 草稿（带水印，仅候选，final 走本地）；付费云端已取消。"
+   "notes": "需要 alpha/绿幕后期。cheap 档可用免费 zhipu 草稿（带水印，仅候选，final 走本地）；付费云端已取消。 用户 2026-12-10 授权去水印：ui 任务默认 qa.dewatermark=true。"
   },
   "character": {
    "label": "角色（NPC 立绘/头像/纸娃娃部件）",
@@ -245,13 +248,12 @@
  },
  "chains": {
   "icon:cheap": [
-   "zhipu:cogview-3-flash",
    {
     "provider": "siliconflow",
     "model": "Kwai-Kolors/Kolors",
-    "size": 512,
-    "degrade": true
+    "size": 512
    },
+   "zhipu:cogview-3-flash",
    {
     "provider": "comfy-local",
     "model": "animagine-xl-4.0.safetensors",
@@ -281,13 +283,12 @@
    }
   ],
   "ui:cheap": [
-   "zhipu:cogview-3-flash",
    {
     "provider": "siliconflow",
     "model": "Kwai-Kolors/Kolors",
-    "size": 512,
-    "degrade": true
+    "size": 512
    },
+   "zhipu:cogview-3-flash",
    {
     "provider": "comfy-local",
     "model": "animagine-xl-4.0.safetensors",

@@ -507,6 +507,51 @@ def run(task: dict, args) -> int:
     for entry in entries:
         if entry["status"] == "GENERATED":
             entry["status"] = "PASS"
+    # ---- dewatermark (user-authorized 2026-12-10; strip platform AI watermark) ----
+    if qa_cfg.get("dewatermark"):
+        try:
+            from providers import dewatermark as _dwm
+            _clean_doc = {"schema": "guildrepaint.dewatermark/1", "enabled": True,
+                          "authorized": "user 2026-12-10: explicit run authorization, confirmed compliant, agreed with main session",
+                          "policy": "edge-fill first (size preserved); margin_crop only as icon/ui fallback when residual remains",
+                          "images": []}
+            for _e in entries:
+                _recs = []
+                for _p in (_e.get("images") or []):
+                    _pp = Path(_p)
+                    if not _pp.is_file():
+                        continue
+                    _rec = _dwm.clean(_pp)
+                    _asset = str(task.get("asset_class") or "")
+                    if _rec.get("residual_detected") and _asset in ("icon", "ui"):
+                        _fallback = _dwm.margin_crop(_pp)
+                        if not _fallback.get("residual_detected"):
+                            _fallback["fallback_from"] = _rec.get("method")
+                            _rec = _fallback
+                    _recs.append(_rec)
+                    _clean_doc["images"].append(_rec)
+                if _recs:
+                    _e["dewatermark"] = {
+                        "applied": any(r.get("method") not in (None, "none", "failed") for r in _recs),
+                        "methods": [r.get("method") for r in _recs],
+                        "geometry_changed": any(bool(r.get("geometry_changed")) for r in _recs),
+                        "residual_fail": sum(1 for r in _recs if r.get("residual_detected")),
+                        "score_before": [r.get("score") for r in _recs],
+                        "residual": [r.get("residual") for r in _recs],
+                        "authorized": _clean_doc["authorized"],
+                    }
+            _clean_doc["cleaned"] = sum(1 for r in _clean_doc["images"] if r.get("method"))
+            _clean_doc["geometry_changed"] = sum(1 for r in _clean_doc["images"] if r.get("geometry_changed"))
+            _clean_doc["residual_fail"] = sum(1 for r in _clean_doc["images"]
+                                              if r.get("residual_detected"))
+            qa_dir.mkdir(parents=True, exist_ok=True)
+            (qa_dir / "dewatermark.json").write_text(json.dumps(_clean_doc, ensure_ascii=False, indent=1), encoding="utf-8")
+            log("[dewatermark] cleaned=%d residual_fail=%d geometry_changed=%d -> %s" % (
+                _clean_doc["cleaned"], _clean_doc["residual_fail"],
+                _clean_doc["geometry_changed"], qa_dir / "dewatermark.json"), quiet)
+        except Exception as _exc:
+            log("[dewatermark] error: %r" % (_exc,), quiet)
+
     wm = run_watermark_check(entries, qa_cfg, qa_dir, quiet=quiet)
     for entry in entries:
         blocked = []
@@ -544,6 +589,7 @@ def run(task: dict, args) -> int:
     for entry in entries:
         counts[entry["status"]] = counts.get(entry["status"], 0) + 1
     counts["WATERMARK"] = wm["entries_flagged"]
+    counts["DEWATERMARKED"] = sum(1 for e in entries if (e.get("dewatermark") or {}).get("applied"))
     counts["FINAL_READY"] = sum(1 for e in entries if (e.get("final") or {}).get("allowed"))
     manifest = {
         "schema": MANIFEST_SCHEMA,
@@ -568,7 +614,9 @@ def run(task: dict, args) -> int:
                              "flagged_images": wm["images_flagged"],
                              "checked_images": wm["images_checked"],
                              "report": wm["path"],
-                             "policy": "watermark=true -> final.allowed=false（禁止自动进 final）"}},
+                             "policy": "watermark=true -> final.allowed=false（禁止自动进 final）"},
+               "dewatermark": ({"enabled": True, "report": str(qa_dir / "dewatermark.json")}
+                               if qa_cfg.get("dewatermark") else {"enabled": False})},
         "providers": registry.describe(),
         "counts": {"prompts": len(entries), "images": totals["images"], **counts},
         "cost": totals,

@@ -53,7 +53,11 @@ class SiliconFlowProvider(Provider):
             raise ProviderError("invalid_request", "; ".join(problems), provider=self.name,
                                 model=self.model)
         n = max(1, min(int(req.n or 1), self.caps.max_n))
-        body = {"model": self.model, "prompt": req.prompt, "image_size": req.size,
+        requested_size = req.size
+        effective_size = requested_size
+        if "Kolors" in self.model and requested_size not in ("1024x1024", ""):
+            effective_size = "1024x1024"
+        body = {"model": self.model, "prompt": req.prompt, "image_size": effective_size,
                 "batch_size": n}
         if req.negative and self.caps.supports_negative:
             body["negative_prompt"] = req.negative

@@ -32,8 +32,8 @@
    "default_model": "Kwai-Kolors/Kolors",
    "timeout_s": 120,
    "rate": {
-    "min_interval_s": 0.4,
-    "max_concurrency": 2
+    "min_interval_s": 31.0,
+    "max_concurrency": 1
    },
    "params": {
     "num_inference_steps": 24,

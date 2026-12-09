@@ -52,6 +52,7 @@ BOTTOM_MARGIN_MAX = 0.08
 WHITE_FRAC_MIN, WHITE_FRAC_MAX = 0.010, 0.50
 FILL_FRAC_MIN = 0.30
 NCC_THRESHOLD = 0.55
+FLAT_STD_EPS = 0.02   # 局部灰度标准差低于 5/255 视为平坦区域，不参与模板匹配
 
 
 # --------------------------------------------------------------------------- io
@@ -237,8 +238,14 @@ def ncc_max(image_gray: np.ndarray, tpl: np.ndarray):
     s2 = fftconvolve(image_gray * image_gray, ones, mode="valid")
     num = fftconvolve(image_gray, t[::-1, ::-1], mode="valid")
     n = float(t.size)
-    var = np.maximum(s2 - s1 * s1 / n, 1e-6)
-    ncc = num / np.sqrt(var * t2)
+    var = np.maximum(s2 - s1 * s1 / n, 0.0)
+    denom = np.sqrt(np.maximum(var, 1e-9) * t2)
+    ncc = num / denom
+    # 平坦区域（局部标准差≈0）在数值上会让 NCC 爆炸（实测 30+），必须屏蔽：
+    # 一块纯色区域不可能是水印，直接给 -1；同时把结果钳到 [-1, 1]。
+    std = np.sqrt(var / n)
+    ncc = np.where(std >= FLAT_STD_EPS, ncc, -1.0)
+    ncc = np.clip(ncc, -1.0, 1.0)
     k = int(np.argmax(ncc))
     y, x = np.unravel_index(k, ncc.shape)
     return float(ncc[y, x]), (int(y), int(x))

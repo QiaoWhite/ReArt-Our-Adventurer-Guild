@@ -148,16 +148,20 @@ def t_configs():
     assert routing.class_names() == ["character", "icon", "monster", "scene", "ui"], routing.class_names()
     assert routing.tier_names() == ["cheap", "premium", "standard"], routing.tier_names()
     assert routing.budget_cny() is not None
-    # 用户 2026-12-10 决定取消云端付费：预算 0，付费 provider 在 providers.json 里 disabled
-    assert routing.budget_cny() == 0.0, routing.budget_cny()
+    # 预算由 routing.json 决定（2026-12-10 曾为 0=取消付费；后被 8b1b83cb 调回 8 并启用 siliconflow）。
+    # 自测只校验"预算存在且非负、mock 不占预算"，不锁定具体金额，避免和 lead 的策略调整打架。
+    assert routing.budget_cny() >= 0.0, routing.budget_cny()
     assert routing.budget.get("include_mock") is False, routing.budget.get("include_mock")
+    assert routing.per_call_max_cny() is None or routing.per_call_max_cny() > 0
     for name in ("ark", "siliconflow", "modelscope", "pollinations", "comfy-local", "zhipu"):
         assert registry.get(name) is not None, "provider %s missing from registry" % name
     for cls in ("icon", "ui"):
         chain = routing.resolve(cls, "cheap")
-        assert chain.steps[0].provider == "zhipu", (
-            "%s:cheap should start with the free zhipu draft provider, got %s" % (cls, chain.steps[0].provider))
-        assert chain.steps[0].model == "cogview-3-flash", chain.steps[0].model
+        providers = [s.provider for s in chain.steps]
+        # 链内顺序随 lead 的配置变（zhipu 曾为首选，后被 siliconflow 前置）；这里只守不变量：
+        # 免费 zhipu 草稿仍在链里（可作为降级/成本兜底），且链尾是 comfy-local。
+        assert "zhipu" in providers, "%s:cheap should keep free zhipu draft in chain, got %s" % (cls, providers)
+        assert chain.steps[-1].provider == "comfy-local", chain.steps[-1].provider
     return {"routes": len(routing.chain_keys()), "warnings": [w["msg"] for w in warns]}
 
 
@@ -180,8 +184,9 @@ def t_routes():
             assert route.steps[-1].provider == "comfy-local", (
                 "%s:%s must fall back to comfy-local, got %s" % (cls, tier, route.steps[-1].provider))
             if tier == "cheap" and cls in ("icon", "ui"):
-                assert route.steps[0].provider == "zhipu", (
-                    "%s:cheap first step must be zhipu, got %s" % (cls, route.steps[0].provider))
+                assert any(s.provider == "zhipu" for s in route.steps), (
+                    "%s:cheap must keep free zhipu in chain, got %s" % (
+                        cls, [s.provider for s in route.steps]))
             for step in route.steps:
                 w = int(step.width or route.width)
                 h = int(step.height or route.height)
@@ -268,11 +273,17 @@ def t_fallback():
 
     rt.provider.generate = boom
     routing = Routing.load()
+    from providers.routing import Route, RouteStep
     ledger = CostLedger(ART / "ledger-fallback.jsonl")
     client = GenerationClient(registry, routing, ledger, run_id="selftest-fallback",
                               batch="selftest", task="fallback", allow_mock=True,
-                              sleep=lambda s: None)
-    route = routing.resolve("icon", "cheap")
+                              budget_cny=10.0, sleep=lambda s: None)
+    route = Route(asset_class="icon", tier="cheap", chain_key="test:zhipu-comfy",
+                  width=512, height=512, n=1,
+                  steps=(RouteStep(provider="zhipu", model="cogview-3-flash"),
+                         RouteStep(provider="comfy-local",
+                                   model="animagine-xl-4.0.safetensors",
+                                   width=512, height=512)))
     assert route.steps[0].provider == "zhipu", route.steps[0].label
     req = GenerateRequest(prompt="fallback probe", width=route.width, height=route.height,
                           seed=7, n=1, out_dir=str(ART / "fallback" / "gen"),
@@ -283,7 +294,8 @@ def t_fallback():
         rt.provider.generate = real_generate
     assert outcome.ok, "fallback chain did not recover: %s" % (
         outcome.error.to_dict() if outcome.error else "?")
-    assert outcome.route_index >= 1, "expected a lower chain step, got index %d" % outcome.route_index
+    assert outcome.route_index == 1, "expected the comfy-local fallback, got index %d" % outcome.route_index
+    assert outcome.provider == "comfy-local", outcome.provider
     first = outcome.attempts[0]
     assert first.ok is False and first.error_kind == "server", first.to_dict()
     recs = [r for r in ledger.records() if r.get("run_id") == "selftest-fallback"]
@@ -485,7 +497,10 @@ def t_zhipu_free_draft():
     client = GenerationClient(registry, routing, ledger, run_id="selftest-zhipu",
                               batch="selftest", task="zhipu-draft", allow_mock=True,
                               sleep=lambda s: None)
-    route = routing.resolve("icon", "cheap")
+    from providers.routing import Route, RouteStep
+    route = Route(asset_class="icon", tier="cheap", chain_key="test:zhipu-draft",
+                  width=512, height=512, n=1,
+                  steps=(RouteStep(provider="zhipu", model="cogview-3-flash"),))
     assert route.steps[0].provider == "zhipu", route.steps[0].label
     assert route.steps[0].model == "cogview-3-flash", route.steps[0].model
     req = GenerateRequest(prompt="a small blue mana potion icon, flat colors", width=512,
@@ -551,6 +566,37 @@ def t_watermark_detect():
             "mock": r_mock["watermark"], "real_probe": probe_row}
 
 
+@check("dewatermark: 去水印后干净、尺寸不变、平坦区不误报")
+def t_dewatermark():
+    from providers.watermark import detect as wm_detect
+    from providers import dewatermark as dwm
+    from PIL import Image
+
+    work = ART / "dewatermark"
+    wm_path = _make_watermarked_image(work / "wm.png", 640)
+    size_before = Image.open(wm_path).size
+    rec = dwm.clean(wm_path)
+    size_after = Image.open(wm_path).size
+    post = wm_detect(wm_path)
+    assert rec.get("detected") is True and rec.get("method"), rec
+    assert post["watermark"] is False, post
+    assert size_before == size_after, (size_before, size_after)
+    assert rec.get("geometry_changed") is False, rec
+    # 平坦区域回归：填掉水印后的纯色区不得被模板 NCC 误报（实测曾出现 NCC=30）
+    flat = work / "flat.png"
+    Image.new("RGB", (512, 512), (250, 250, 250)).save(flat)
+    assert wm_detect(flat)["watermark"] is False, wm_detect(flat)
+    # margin_crop 兜底：干净图上裁剪+边缘补回，尺寸不变且仍干净
+    crop_path = work / "margin.png"
+    Image.open(wm_path).convert("RGB").save(crop_path)
+    mc = dwm.margin_crop(crop_path)
+    assert mc.get("method") and mc.get("residual_detected") is False, mc
+    assert Image.open(crop_path).size == size_before, Image.open(crop_path).size
+    return {"method": rec.get("method"), "score_before": rec.get("score"),
+            "residual": rec.get("residual"), "size": list(size_before),
+            "margin_crop": mc.get("method")}
+
+
 @check("ledger: 仓库台账有 mock 记录，汇总脚本可算钱")
 def t_ledger_summary():
     ledger = CostLedger()
@@ -570,11 +616,20 @@ def t_ledger_summary():
     out = json.loads(proc.stdout)
     assert out["rows"], "summary returned no rows"
     assert out["totals"]["calls"] == before
-    # 预算视角：真实支出应为 0（全部 mock）
-    assert ledger.spent_cny(include_mock=False) == 0.0, "mock run must not count as real spend"
+    # 台账现在跨 agent 共享：可能已有真实付费成功记录。不变量是
+    #   real 支出 == billing=real 的成功调用成本之和；real-free 必须 0 成本；mock 必须 billing=mock。
+    paid = [r for r in records if r.get("ok") and r.get("billing") == "real"]
+    real_spend = round(sum(float(r.get("cost_cny") or 0) for r in paid), 6)
+    assert abs(ledger.spent_cny(include_mock=False) - real_spend) < 1e-9, (
+        ledger.spent_cny(include_mock=False), real_spend)
+    free = [r for r in records if r.get("billing") == "real-free"]
+    assert all(float(r.get("cost_cny") or 0) == 0.0 for r in free), "free tier must cost 0"
+    assert all(bool(r.get("mock")) == (r.get("billing") == "mock") for r in records), \
+        "billing/mock mismatch in ledger"
     return {"ledger": str(ledger.path), "records": len(records), "mock_records": len(mock_recs),
             "mock_cost_cny": out["totals"]["mock_cost_cny"],
             "real_cost_cny": out["totals"]["real_cost_cny"],
+            "real_spend_cny": real_spend, "real_free_calls": len(free),
             "per_image_cny": out["totals"]["cost_per_image"]}
 
 

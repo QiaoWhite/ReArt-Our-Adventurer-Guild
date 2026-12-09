@@ -1,0 +1,37 @@
+{
+ "stop_on_failure": false,
+ "entries": [
+  {
+   "id": "icons-i1-cloud",
+   "batch": "pipeline/batches/icons-i1-cloud.json",
+   "gate": "F:/dsh-tmp/items-i1-ready.flag",
+   "requires_gpu": false,
+   "enabled": true,
+   "max_hours": 3
+  },
+  {
+   "id": "scene-hub-controlnet",
+   "batch": "pipeline/batches/scene-ground-controlnet.json",
+   "gate": "F:/dsh-tmp/scene-controlnet-go.flag",
+   "requires_gpu": true,
+   "enabled": true,
+   "max_hours": 4
+  },
+  {
+   "id": "monster-v2",
+   "batch": "pipeline/batches/monster-v2.json",
+   "gate": "F:/dsh-tmp/pipeline/gates/monster-v2-go.flag",
+   "requires_gpu": true,
+   "enabled": false,
+   "max_hours": 6
+  },
+  {
+   "id": "ui-u1",
+   "batch": "pipeline/batches/ui-u1.json",
+   "gate": "F:/dsh-tmp/ui-u1-ready.flag",
+   "requires_gpu": false,
+   "enabled": false,
+   "max_hours": 2
+  }
+ ]
+}
