@@ -865,6 +865,9 @@ def execute_task(task, state, deadline, defaults) -> dict:
         else:
             rec["error_kind"] = "process"
         rec["tail"] = "\n".join((x.get("tail") or "") for x in rec["attempts"][-1:])[-3000:]
+        # generate_task.py writes manifest.json on 0/1/2/3 exits; keep route/counts/cost visible on failure too
+        if task["type"] == "generate":
+            attach_generate_manifest(task, variables, rec)
         # capture qa artifacts even on failure so report can explain
         if task["type"] == "qa":
             p = deep_expand(task.get("params") or {}, variables)

@@ -42,7 +42,7 @@ GuildRepaint/pipeline/
     └── _template.json               # 新批次模板
 `
 
-> 注：`pipeline/providers/**` 是并行 provider 子代理的产物，不在本框架说明范围；runner/qa/report/prompts/batches 不依赖它。
+> 注：`pipeline/providers/**` 由并行子代理 cloud-gen-integration 维护；runner 通过 `type=generate` 接入（默认 mock、无网络/无 key），provider 层文档见 `pipeline/providers/README.md`。
 
 运行态（不提交、可随时删）：
 
@@ -78,6 +78,9 @@ python pipeline/qa.py --stage split_recompose --out F:/dsh-tmp/pipeline/qa/demo 
     --images F:/dsh-tmp/scene-whole/out-r2/recompose_2048.png \
     --ref F:/dsh-tmp/scene-whole/gen/hub-whole-01/candidate-01.png \
     --stage-report F:/dsh-tmp/scene-whole/out-r2/split-report.json
+
+# 5) 云端生图接入 demo（默认全 mock：无网络/无 key/0 费用）
+GUILDREPAINT_ALLOW_NETWORK=0 python pipeline/runner.py --batch pipeline/providers/demo-batch.json
 `
 
 CLI 选项：
@@ -114,7 +117,7 @@ CLI 选项：
 | 字段 | 类型 | 说明 |
 |---|---|---|
 | `id` | str | 唯一任务 id |
-| `type` | str | `cmd` / `python` / `shell` / `qa` / `prompt` / `manual` / `noop` |
+| `type` | str | `cmd` / `python` / `shell` / `qa` / `prompt` / `manual` / `noop` / `generate`（providers 层，默认 mock） |
 | `script` | str | `python` 任务的脚本路径 |
 | `cmd`+`args` | str/list | `cmd`（可执行+参数）、`shell`（整条命令，支持 `>` 重定向） |
 | `params` | object | `qa` / `prompt` / `manual` / `noop` 的结构化参数 |
@@ -343,6 +346,8 @@ LLM 只在没有匹配卡片时新增卡片，不在批次里逐张写 prompt。
 | CPU 运行态 | `F:/dsh-tmp/pipeline/scene-split-cpu/` | report.md + done.flag + qa/split-recompose/{metrics,exceptions,contact_sheet} |
 | 关键哈希 | done.flag 内 | report.md、status.json、metrics.json、exceptions.json、contact_sheet.png、thresholds.json 全部 sha256 |
 | 可复现性 | 用 `--state-dir` 换目录重跑同一 CPU batch | split 输出 6 个文件逐字节 SAME（recompose_2048 sha `583606099446`…、split-report sha `bebdff00e268`…）；QA 指标完全相同；report.md 仅时间戳不同 |
+| 云端生成接入（mock） | `GUILDREPAINT_ALLOW_NETWORK=0 python pipeline/runner.py --batch pipeline/providers/demo-batch.json` | exit 0；3 任务全部 ok；2 个 screen QA PASS；real CNY 0.0000 / mock CNY 0.1000；report §2.1 自动列出 route/counts/cost；无 done flag 误写 |
+| 云端生成失败路径 | scratch batch 故意声明缺失 outputs | exit 1；失败任务 §2.1 仍显示 manifest/route/counts/cost（attach 在失败分支也执行）；report 写 blocked.flag；日志 `F:/dsh-tmp/pipeline/evidence/providers-fail.log` |
 
 ---
 
@@ -356,6 +361,7 @@ LLM 只在没有匹配卡片时新增卡片，不在批次里逐张写 prompt。
 6. **不写真实游戏、不装包、不 commit**：所有产物在 pipeline 与 F:/dsh-tmp/pipeline；UnityFS stage/applied.bundle 只在 monster 工作区，未安装。
 7. **机械 QA 不能替代艺术验收**：已知 ncc/MAD 阈值会把「风格化重画」判成低分；最终仍需人眼/LLM 看 contact sheet。
 8. 本框架未启动游戏与可见窗口；未触碰 GPU；对 `Our Adventuring Guild_Data` 与 repo payload 只读。
+9. 云端 provider 真调用需要 API key + 显式 `allow_network` 且受预算闸门/台账约束；本次只验证 `force mock`（real CNY 0.0000），真实计费与配额未测。
 
 ---
 
