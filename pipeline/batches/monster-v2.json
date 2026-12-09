@@ -71,7 +71,8 @@
     "--denoise",
     "a:0.60",
     "--prompt-file",
-    "{state_dir}/prompts/monster-v2-inventory.json"
+    "{state_dir}/prompts/monster-v2-inventory.json",
+    "--resume"
    ],
    "deps": [
     "render-prompts"
@@ -80,7 +81,7 @@
    "outputs": [
     "F:/dsh-tmp/monster-v2/gen/*/*-raw.png"
    ],
-   "timeout_s": 7200,
+   "timeout_s": 10800,
    "ram_guard": {
     "max_used_frac": 0.92,
     "min_free_gb": 1.2,
