@@ -349,7 +349,7 @@ LLM 只在没有匹配卡片时新增卡片，不在批次里逐张写 prompt。
 | CPU 运行态 | `F:/dsh-tmp/pipeline/scene-split-cpu/` | report.md + done.flag + qa/split-recompose/{metrics,exceptions,contact_sheet} |
 | 关键哈希 | done.flag 内 | report.md、status.json、metrics.json、exceptions.json、contact_sheet.png、thresholds.json 全部 sha256 |
 | 可复现性 | 用 `--state-dir` 换目录重跑同一 CPU batch | split 输出 6 个文件逐字节 SAME（recompose_2048 sha `583606099446`…、split-report sha `bebdff00e268`…）；QA 指标完全相同；report.md 仅时间戳不同 |
-| 云端生成接入（mock） | `GUILDREPAINT_ALLOW_NETWORK=0 python pipeline/runner.py --batch pipeline/providers/demo-batch.json` | exit 0；3 任务全部 ok；2 个 screen QA PASS；real CNY 0.0000；report §2.1 自动列出 route/counts/cost，并含 WATERMARK / FINAL_READY 两列（水印>0 时行尾 ⚠）；无 done flag 误写 |
+| 云端生成接入（mock） | `GUILDREPAINT_ALLOW_NETWORK=0 python pipeline/runner.py --batch pipeline/providers/demo-batch.json` | exit 0；3 任务全部 ok；2 个 screen QA PASS；real CNY 0.0000；report §2.1 自动列出 route/counts/cost，并含 WATERMARK / DEWATERMARKED / FINAL_READY 三列（水印>0 时行尾 ⚠；去水印 provenance 见脚注）；无 done flag 误写 |
 | 云端生成失败路径 | scratch batch 故意声明缺失 outputs | exit 1；失败任务 §2.1 仍显示 manifest/route/counts/cost（attach 在失败分支也执行）；report 写 blocked.flag；日志 `F:/dsh-tmp/pipeline/evidence/providers-fail.log` |
 
 ---
