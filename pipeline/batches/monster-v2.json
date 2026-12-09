@@ -138,7 +138,7 @@
     "stage_report": [
      "F:/dsh-tmp/monster-v2/cand/*/*.json"
     ],
-    "fail_mode": "gate",
+    "fail_mode": "screen",
     "out": "{state_dir}/qa/monster-candidate"
    },
    "timeout_s": 1800,
