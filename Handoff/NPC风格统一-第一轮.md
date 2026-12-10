@@ -30,3 +30,13 @@ bash /f/dsh-tmp/npc-style/chain3.sh（约 15 job，12-20 min 独占 GPU）；Fio
   Yu 的 sprite 契约只有 2 组（Normal 3 帧 / Custom 3 帧，共 6 帧），不是 6 组表情——按契约出 2 个母版 job（Normal 抱臂 + Custom 执剑）+ 1 个 Fiola 锚 i2i 候选；口型帧数随 sprite 数（3），无 01-04。
 - 排序：chain5（Barret/Tavi/Merchant）完成后 chain6（Yu）由日志闸门 'ALL5 DONE' 自动接力，再统一 post + mock。
 - 说明：期间误杀过一次 chain5 并重启，ComfyUI 队列里残留重复 prompt（约 10 个 job，约 10 分钟 GPU 空转），不影响产物正确性。
+
+## 范围 v6 / chain7（22:00 起，spec-v2）
+- 按 Handoff/NPC重绘规格-v2.md 重绘 12 角色：Astrid(微调) Bai Barret Dary Eden Merchant Saintess Seran Tavi Witch WitchAlternate Yu。
+- 提示词逐项写死：性别/体型/发色发型/服装/手持或背挂道具/姿势/表情/画风（Fiola 锚：日系赛璐璐、细深暖褐描线、1:6.5）；道具单列，例：Astrid 长弓背身+腰后箭袋、Saintess 金色十字权杖、Seran 银矛（矛头雪花纹）、Merchant 狐面+背包+药瓶+提灯。
+- 负向按规格：Bai male/beard、Dary mecha/little boy/female、Eden girl/female chest、Merchant floating red objects/red particles/red clutter、Seran stick between legs、Yu faceless/blank face。
+- Dary 更正为**成年男性**（蓝色及肩发、锐利男性五官、蓝色围巾、金色胸甲+皮革包边护肩、蓝色长袖、黑手套、金扣腰带、蓝色开衩战裙），已在其出图前改好。
+- 结构：batch7.py 三阶段 masters(12) -> post/boards -> variants(44，i2i denoise 0.5 锁比例) -> post/boards；预算 = 契约 56 组、帧数按 sprite 清单各 1–4 帧。
+- 清理：删掉此前被中止链残留的 24+4 个队列任务（它们排在 chain7 前面空耗 GPU），并起 janitor 每 60s 清一次。
+- 输出目录 raw7/art7/frames7 + board7-<role>.jpg（原版 vs 本轮 vs Fiola 锚）；旧图不删、不打包。
+- 至 22:11 仍无新母版产出（队列前有 4 个 sibling class-batch2 任务，约 4 min/个），完成后再出契约帧与并排图。
