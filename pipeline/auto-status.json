@@ -119,6 +119,12 @@
    "rc": 0,
    "at": "2026-12-10T08:37:21",
    "tail": "[run] render-whole-prompt (prompt)\n[ok] render-whole-prompt  0.1s\n[run] render-ground-prompt (prompt)\n[ok] render-ground-prompt  0.1s\n[cached] controlnet-gen\n[run] layout-screen (python)\n[ok] layout-screen  7.9s\n[run] palette-screen (shell)\n[ok] palette-screen  5.5s\n[run] candidate-screen (qa)\n[ok] candidate-screen  8.3s\n[run] select (manual)\n[ok] select  0.0s\n[cached] ground-gen\n[run] ground-qc (python)\n[ok] ground-qc  1.4s\n[run] split (python)\n[ok] split  14.7s\n[run] split-qa (qa)\n[ok] split-qa  2.0s\n"
+  },
+  {
+   "id": "scene-hub-controlnet",
+   "rc": 0,
+   "at": "2026-12-10T08:52:04",
+   "tail": "[run] render-whole-prompt (prompt)\n[ok] render-whole-prompt  0.1s\n[run] render-ground-prompt (prompt)\n[ok] render-ground-prompt  0.1s\n[cached] controlnet-gen\n[run] layout-screen (python)\n[ok] layout-screen  7.9s\n[run] palette-screen (shell)\n[ok] palette-screen  5.8s\n[run] candidate-screen (qa)\n[ok] candidate-screen  8.0s\n[run] select (manual)\n[ok] select  0.0s\n[cached] ground-gen\n[run] ground-qc (python)\n[ok] ground-qc  1.5s\n[run] split (python)\n[ok] split  13.8s\n[run] split-qa (qa)\n[ok] split-qa  2.0s\n"
   }
  ],
  "current": null

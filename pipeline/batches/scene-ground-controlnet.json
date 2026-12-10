@@ -212,9 +212,9 @@
    "script": "F:/dsh-tmp/scene-whole/ground_qc.py",
    "args": [
     "--ground",
-    "F:/dsh-tmp/pipeline/scene-ground-controlnet/sharp/ground-sharp.png",
+    "F:/dsh-tmp/pipeline/scene-ground-controlnet/refine/ground-refined.png",
     "--whole",
-    "F:/dsh-tmp/pipeline/scene-ground-controlnet/sharp/whole-sharp.png",
+    "F:/dsh-tmp/pipeline/scene-ground-controlnet/refine/whole-refined.png",
     "--out",
     "{state_dir}/reports/ground-qc-01.json"
    ],
@@ -233,9 +233,9 @@
    "script": "F:/dsh-tmp/scene-whole/split_pipeline.py",
    "args": [
     "--whole",
-    "F:/dsh-tmp/pipeline/scene-ground-controlnet/sharp/whole-sharp.png",
+    "F:/dsh-tmp/pipeline/scene-ground-controlnet/refine/whole-refined.png",
     "--ground",
-    "F:/dsh-tmp/pipeline/scene-ground-controlnet/sharp/ground-sharp.png",
+    "F:/dsh-tmp/pipeline/scene-ground-controlnet/refine/ground-refined.png",
     "--out",
     "{state_dir}/split",
     "--dilate",
