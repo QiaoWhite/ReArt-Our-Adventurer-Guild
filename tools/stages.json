@@ -21,7 +21,21 @@
   "bundle-characters-10c.json",
   "bundle-characters-10d.json",
   "bundle-characters-10-fix.json",
-  "bundle-monsters-17.json"
+  "bundle-monsters-17.json",
+  "bundle-npc-registry-01.json",
+  "bundle-npc-registry-02.json",
+  "bundle-npc-registry-03.json",
+  "bundle-npc-registry-04.json",
+  "bundle-npc-registry-05.json",
+  "bundle-npc-registry-06.json",
+  "bundle-npc-registry-07.json",
+  "bundle-npc-registry-08.json",
+  "bundle-npc-registry-09.json",
+  "bundle-npc-registry-10.json",
+  "bundle-npc-registry-11.json",
+  "bundle-npc-registry-12.json",
+  "bundle-npc-registry-13.json",
+  "bundle-npc-registry-14.json"
  ],
  "additional_chains": [
   [

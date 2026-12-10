@@ -76,3 +76,17 @@
 | mock / 板 | v2 保留 | dialogue-mock-v3.jpg / npc-roster-v3.jpg（v2 均保留） |
 
 限制：Fiola 2k 原画为宽裙动态姿势（bbox 宽高比 0.5），retail 图集位 541×1696，游戏内 fit_art 仍会 width-limit 缩到 ~0.56（mock 已按 alpha bbox 等高合成）；Custom01 的爆炸特效笔画属原画内容未删；其余见 §5/§6（Tavi/Saintess 等 REJECTED 未变）。
+
+
+---
+
+## 9. v4 小范围修正（用户复核 2026-12-10 23:28）
+
+只替换 Fiola 的 Serious 4 帧，其余 Fiola 与所有角色不动：
+
+- 来源：npc-style/fiola-serious-v3/Fiola_Serious01-04.png（921×1920，手臂/手完整、背景干净）→ 按 registry 规范 alpha bbox 高度→1920 归一（924×1920），走 v3 严格 matte（alpha≤32 置 0、1px 腐蚀、despill、透明区 RGB 归零）。
+- registry version=4：Fiola_Serious01-04 记录 batch=npc-style/fiola-serious-v3；434/434 帧四角=0、无矩形边线、透明区键色残留 0。
+- stage：新增补丁 stage bundle-npc-registry-v4-01.json（仅 Fiola 图集 1 个 bundle 页 / 1 个顶层行），链尾 17a23575… → 56bdba2b4d6ac36f82db458a3b7357b476c61955b463cdb9d2f6b4ec5f776e54。
+- Gate v4（BEFORE=v3 快照 game-before-v4，AFTER=应用补丁后）：行哈希 1/1 PASS、mip 1/1 页 0 失败、bundle 1/1 页 sha PASS、rect 外 0；434 帧回读 mean|Δ| 1.252、四角异常 0、矩形边线 0、Fiola 左缘低α灰 351px（含 1px 边）。
+- 视觉：dialogue-mock-v4.jpg 中 Fiola 用 Serious01 读回帧，手臂/手完整、与 Misasa/Barret 同高；npc-roster-v4.jpg 为 v4 全景板；v2/v3 mock 与板均保留。
+- 未安装、未 commit；真实游戏与 repo payload 未改（只在 ws3 工作副本链上追加 1 个 stage）。
