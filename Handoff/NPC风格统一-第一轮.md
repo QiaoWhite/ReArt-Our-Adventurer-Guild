@@ -1,0 +1,20 @@
+# NPC 风格统一 第一轮（Barret 重画 / Tavi 成年重做 / Fiola Serious 重抠）
+
+状态：部分交付 · PENDING（本地 GPU 排期未到） 2026-12-10 20:4x
+范围（lead 更新后）：Misasa 不重做（保留现版）；Barret 全重画（Fiola 风格锚、保留壮硕+红头巾）；Tavi 按原版成年女性（蓝紫发/红橙长裙/抱臂/1:6.5，非 chibi）；Fiola Serious 重抠 + 其余帧边缘巡检；出四人并排 + dialogue mock，等用户确认再打包（本轮未打包、未改 payload、未 commit、未安装、无云端 API）。
+
+## 已完成（真实文件）
+1. Fiola Serious 重抠：改用干净母版 npc-art/anime-final/Fiola/Serious-00-doubao.png（本身 alpha 干净、无矩形框）重走 mouth_anchor -> anime_mouth_frames_v2 -> LANCZOS+unsharp 1920：
+   npc-style/fiola-frames/Fiola_Serious01-04.png（925x1920，4 帧，差分 0 越界）；对照图 npc-style/fiola-serious-fix.jpg。
+   限制：锚点 confidence=low（脸框 [52,22,397,332] 偏宽、下巴 127 触发回退），唇心可能左右偏；需人工看 anchors-fiola.jpg 再定稿。
+2. 边框/阴影巡检（477 帧）：npc-style/border-scan.json。透明区饱和残留 = 0 px（去溢色有效）；但“边缘不透明”不能当缺陷判据——注册帧按 alpha bbox 裁切，边缘不透明是构造必然（2401 条边线/259 帧触发）。真正需要复查的是旧 Serious 帧（白矩形+底部阴影，源自旧白底抠图），本轮已用干净母版重建候选。
+3. Barret/Tavi 重画管线已挂队列（detached，npc-style/chain3.sh -> chain3.log）：animagine-xl-4.0 832x1216 -> latent 1248x1824（hires 0.42/14 步，26 步 cfg 6.5 clip skip -2，tile VAE 448/48）；每角色两条：t2i（tall adult, 7 heads tall, small head, long legs, detailed cel shading, multiple shading layers, crisp thin lineart）与 Fiola 锚 img2img（Fiola 帧合成色键画布，denoise 0.58）。Tavi prompt 已改 blue purple hair / red orange long dress / arms crossed；Barret 保留 burly + red bandana + green apron（magenta 键）。变体（Barret Sad/Worried、Tavi 9 组）走 i2i denoise 0.5 从母版派生，锁比例/线宽；之后自动 matte_keyed -> despill -> 口型帧 -> 1920 -> frame-plan 对账 -> dialogue-mock-v2/style-compare。
+
+## 未完成 / 阻塞
+- 0 张新的 Barret/Tavi 母版：class-batch2-done.flag 至 20:31 仍缺失，ComfyUI 队列被 sibling 长任务占满（20:02=36 -> 20:21=32 -> 20:31=30，约 4.5 min/job），我的 4 个母版 job 排在队尾。paperdoll-refine-done.flag 已于 20:2x 出现。
+- 四人并排 + dialogue mock 未生成（缺新 Barret/Tavi 帧）。
+- 本地 SDXL 与 Fiola（豆包出图）画质差距仍未实测；若 i2i 表情幅度不足，denoise 提到 0.55-0.6。
+
+## 复跑
+bash /f/dsh-tmp/npc-style/chain3.sh（约 15 job，12-20 min 独占 GPU）；Fiola 重抠：python fix_fiola.py。
+输出：npc-style/{raw,art,frames,fiola-frames,frame-plan.json,qc.json,dialogue-mock-v2.jpg,style-compare.jpg}
