@@ -18,3 +18,15 @@
 ## 复跑
 bash /f/dsh-tmp/npc-style/chain3.sh（约 15 job，12-20 min 独占 GPU）；Fiola 重抠：python fix_fiola.py。
 输出：npc-style/{raw,art,frames,fiola-frames,frame-plan.json,qc.json,dialogue-mock-v2.jpg,style-compare.jpg}
+
+## 范围 v4（20:48 更新）
+- Cecilia 不重做（用户保留现有萝莉形象），成年版任务取消；参数已从 gen/post/build_variants 移除。
+- 新增 Merchant 重做：蒙面旅商（白狐面+红纹、紫袍、灰围巾、背包、药瓶、提灯），绿幕键；negative 增补 floating red objects / red particles / red clutter / extra props 以清除现版红色漂浮幻觉杂物。2 个 sprite（Mecan_Normal01 / Mecan_Custom01）→ 2 个母版 job（Normal + Custom 姿态）。
+- 管线 chain5.sh 已挂队（Barret/Tavi/Merchant 共 6 母版 + 变体 + 后期 + mock）；仍 0 新帧，class-batch2-done.flag 20:48 仍缺失。
+- Yu 不在本子代理范围，未触碰。
+
+## 范围 v5（20:49 更新）
+- 新增 Yu 重做：成年男性剑客（黑长发+金冠束发、白黑长袍、蓝色流苏、冷峻眉眼、抱臂/执剑），绿幕键，Fiola 锚 日系赛璐璐。
+  Yu 的 sprite 契约只有 2 组（Normal 3 帧 / Custom 3 帧，共 6 帧），不是 6 组表情——按契约出 2 个母版 job（Normal 抱臂 + Custom 执剑）+ 1 个 Fiola 锚 i2i 候选；口型帧数随 sprite 数（3），无 01-04。
+- 排序：chain5（Barret/Tavi/Merchant）完成后 chain6（Yu）由日志闸门 'ALL5 DONE' 自动接力，再统一 post + mock。
+- 说明：期间误杀过一次 chain5 并重启，ComfyUI 队列里残留重复 prompt（约 10 个 job，约 10 分钟 GPU 空转），不影响产物正确性。
