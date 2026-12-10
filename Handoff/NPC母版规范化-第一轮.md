@@ -53,3 +53,26 @@
 4. 源帧仍含可见绿色像素（Astrid/Eden/Cecilia/Gilbert 等）：与源基线同量级（如 Eden 296k vs 源 324k），属原画绿色元素/半透明残留，非矩形底；已确认无四角/边线不透明。
 5. Saintess 34 帧与 Selene/Shen/Tsuki 各 3 帧缺册，需母版级修复后重跑 registry.py。
 6. 无实机对话截图；mock 为合成图。未做人工美术签收。
+
+
+---
+
+## 8. v3 修订（用户复核反馈 2026-12-10 22:08）
+
+用户指出 dialogue-mock-v2 两个问题：Fiola 左侧灰色弧线/边缘残留；Fiola 925×1920 vs Misasa 1280×1920 vs Barret 790×2030 画布不一致导致并排偏小。v3 已修复并重跑：
+
+1. **更严格边缘 matte/despill（全 434 帧）**：alpha≤32 置 0；alpha 硬掩码≥170 保留主连通域+8px 内邻接块；3px 软边仅保留硬掩码邻域；alpha 1px 腐蚀（MinFilter 3）；半透明键色去染；resize 后再次透明区 RGB 归零。
+2. **Fiola 背景道具清除**：2k 母版自带背景（左侧灰色门板/吊灯、左上橙色火苗、右下绿色块）在 v3 中按区域+低饱和/绿色判据剔除，Angry 4 帧额外清除左缘半透明灰线；逐帧四角/左右边缘复核。
+3. **画布统一**：全部入册帧 alpha bbox 高度 → **1920**（宽度按比例），canvas 高度一致；mock-v3 从 stage 读回帧按 alpha bbox 等高合成（470px），Misasa/Barret/Fiola 头身同高。
+4. **registry 更新**：F:/dsh-tmp/npc-registry/registry.json（version=3，含 normalization/cleanup_v3/alpha 记录），v2 备份 registry-v2.json；帧在 frames-v3/，plan 在 frame-plan-v3.json。
+
+| 项 | v2 | v3 |
+|---|---|---|
+| 帧 alpha 门 | 434/434 | **434/434 四角=0、434/434 无矩形边线、434/434 透明区键色残留 0** |
+| Fiola 左缘低α灰残留 | 未定量 | 读回 **259 px**（含 1px 边，已无门板/弧线） |
+| 帧回读 mean\|Δ\| | 1.394 | **1.253** |
+| 候选链 | a766fa77→76d3e2fd | **a766fa77 → 17a2357586619305bcc5bcfaa4c379fec40ecd172c2dccecda06ca0e84c2713c**（14 批） |
+| Gate | rows 58/58, mip 0, bundle 72/72 | rows **58/58**, mip **0/32**, bundle **0/72 且 72/72 sha**, corner 0, rect 0 |
+| mock / 板 | v2 保留 | dialogue-mock-v3.jpg / npc-roster-v3.jpg（v2 均保留） |
+
+限制：Fiola 2k 原画为宽裙动态姿势（bbox 宽高比 0.5），retail 图集位 541×1696，游戏内 fit_art 仍会 width-limit 缩到 ~0.56（mock 已按 alpha bbox 等高合成）；Custom01 的爆炸特效笔画属原画内容未删；其余见 §5/§6（Tavi/Saintess 等 REJECTED 未变）。
