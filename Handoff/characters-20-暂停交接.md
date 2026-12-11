@@ -16,3 +16,9 @@ F:/dsh-tmp/doubao-npc-v1：10 角色 / 107 帧（Tavi、Saintess 未包含；Mer
 ## 交接步骤
 1) 修 run_doubao.sh 的 CRLF；2) bash F:/dsh-tmp/release-c20/run_doubao.sh；3) 校验 verify/{merge,installed,smoke}_c20.json + work/gate-report-c20.json + work/boards/npc-roster-c20.jpg + work/dialogue-mock-c20.jpg；4) 失败用 scripts/10_rollback.py 回滚。
 详见 F:/dsh-tmp/release-c20/PAUSED-checkpoint.md。
+
+## 附：暂停瞬间 repo EXE 状态（需 lead 核验）
+- repo Release/GuildRepaint-Setup.exe：mtime 2026-12-11 21:01:20，size 872,034,769，sha256 330f6941a982a877…（≠ c19 的 7b2e1e6f）。
+- 本任务流水线未执行 07_exe/09_promote，未写 repo EXE；该写入发生在 21:01:20（与并发 v1 交接/构建时间重叠），疑为并行任务产物。
+- repo payload manifest（mtime 00:01）与 stages（mtime 22:23 前日）仍为 characters-19 态（587 行 / 33 stages / tail 76d3e2fd）；game data 13 文件已回滚到 c19 哈希。
+- 建议：交接前核对该 EXE 是否与 c19 payload 一致，再决定保留或恢复自 F:/dsh-tmp/release-c20/backup/GuildRepaint-Setup-c19.exe（7b2e1e6f）。
