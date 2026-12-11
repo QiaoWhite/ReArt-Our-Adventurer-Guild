@@ -1,13 +1,13 @@
 # 冒险者头像 parts-07 全量（6 预设 · 豆包 body + 6 表情脸）
 
-> paperdoll-redo · 2026-12-11 19:40 · 源 F:/dsh-tmp/doubao-stage/01-paperdoll；未安装；旧图保留；未调云端。
+> paperdoll-redo · 2026-12-11 19:55 · 源 F:/dsh-tmp/doubao-stage/01-paperdoll；未安装；旧图保留；未调云端。
 
 ## 结论
 
 | 项 | 结果 |
 |---|---|
 | 判定（alpha_redraw profile） | **PASS** |
-| stage | paperdoll-parts-07（sha256 734d788526139ea77f400603cfe88dcb622cdd004a7e071e3ad9538512c30c8d）|
+| stage | paperdoll-parts-07（sha256 4546cda9ae0a9ece451090b7e368c768755da1dcd9c3b9f4521c5d8d22a62e9e）|
 | strict（记录） | ok=False errors=5 codes=['registration_shift'] |
 | relaxed（记录） | ok=False waived=5 |
 | alpha_redraw | ok=True；非 face 错误 0 |
@@ -49,6 +49,14 @@
 3. 脸 alpha 为圆角脸部安全区（重画），registration 与旧线稿天然不对齐，只能走 alpha_redraw profile；strict/relaxed 均记录为不通过。
 4. 眼/嘴锚点来自本地检测：眼睛对可靠，嘴部检测噪声大，仅记录未参与变换。
 5. 分辨率上限不变：face 155x136、hair 303x298、body 945x699。
+
+## v2 备注（豆包 complete 资产 + 贴片/接缝）
+
+- 本候选使用 F:/dsh-tmp/doubao-complete/01-paperdoll（6 预设 body + 6 表情脸），替换掉此前 interim/doubao-stage 资产。
+- 脸部贴片做法：眼锚点相似变换（scale/offset 记录在 prep-faces.json）→ 源脸按目标盒做逐通道 mean/std 色彩匹配 → 贴入 155x136，alpha=圆角脸部安全区。
+- 接缝：色彩已匹配（Face14 源/目标均值 221.8,196.2,181.4 vs 223.3,198.1,183.0），1:1 头部图不再有大面积灰/亮贴片；但仍有轻微矩形边界（尤其 Talia/Yovan），来自「face sprite 只覆盖 155x136、外围肤色来自共享 PortraitBase」的结构限制，不是色彩问题。
+- gate：strict/relaxed 仍不通过（face registration 5–12px），改用 alpha_redraw profile 判定 **PASS**（非 face 错误 0、roundtrip IoU=1.0、旧 alpha 覆盖率 0.94–0.97）。
+- 未安装、未打包、未改 payload；旧图保留。v2 统一发布前请勿合入。
 
 ## 文件
 
