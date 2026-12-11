@@ -40,3 +40,11 @@ bash /f/dsh-tmp/npc-style/chain3.sh（约 15 job，12-20 min 独占 GPU）；Fio
 - 清理：删掉此前被中止链残留的 24+4 个队列任务（它们排在 chain7 前面空耗 GPU），并起 janitor 每 60s 清一次。
 - 输出目录 raw7/art7/frames7 + board7-<role>.jpg（原版 vs 本轮 vs Fiola 锚）；旧图不删、不打包。
 - 至 22:11 仍无新母版产出（队列前有 4 个 sibling class-batch2 任务，约 4 min/个），完成后再出契约帧与并排图。
+
+## PVC / chain7 停止记录（19:44 用户决策）
+- 用户提供完整豆包（Doubao）NPC 资产，NPC 改用豆包版本；本地 chain7 剩余生成终止。
+- 已终止：chain7c.sh、batch7.py、finalize7 watcher、supervisor7、janitor；未删除任何既有产物；未打包；未写 PASS。
+- 保留现状：raw7/（13 角色 41 组）、art7/（13 角色 21 组）、frames7/（77 帧）、fiola-v4/（37 帧）、board7-*.jpg。
+- chain7-done.flag 以 STOPPED / NOT PASS 写出，含逐角色帧数与契约缺口、REJECTED（Fiola 早期坏重画）、stage 路径、限制。
+- 终止时 ComfyUI 再次不可达（ConnectionRefused 10061），无新任务提交。
+- 早前结论仍有效：Fiola 用零售母版 denoise 0.55 重建的 v4（双手身前交叠、QC 通过）保留在 fiola-v4/，仅作对照。
