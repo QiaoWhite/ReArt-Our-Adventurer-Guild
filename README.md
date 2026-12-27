@@ -1,10 +1,10 @@
 # GuildRepaint · 我们的冒险者公会
 
-**0.25.1 Beta · 免费 · 源码公开 · 仅限非商业用途**　·　Windows x64　·　Steam 构建 `22403730`　·　[English](README.en.md)
+**0.25.1 Beta · 免费 · MIT 开源 · 允许商用**　·　Windows x64　·　Steam 构建 `22403730`　·　[English](README.en.md)
 
-[**下载玩家安装包（约 617 MB）**](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/download/v0.25.1-beta/GuildRepaint-0.25.1-Beta-win64.zip)　｜　[版本说明与附件](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/tag/v0.25.1-beta)　｜　[SHA256 校验文件](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/download/v0.25.1-beta/GuildRepaint-0.25.1-Beta-win64.sha256)　｜　[反馈问题](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/issues/new/choose)
+[**下载玩家安装包（约 617 MB）**](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/download/v0.25.1-beta-mit/GuildRepaint-0.25.1-Beta-MIT-win64.zip)　｜　[版本说明与附件](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/tag/v0.25.1-beta-mit)　｜　[SHA256 校验文件](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/download/v0.25.1-beta-mit/GuildRepaint-0.25.1-Beta-MIT-win64.sha256)　｜　[反馈问题](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/issues/new/choose)
 
-[安装与启动](#第一次安装) · [美化图鉴](#美化图鉴) · [标题与换图](#切换标题和换图) · [卸载与反馈](#升级与卸载) · [非商业许可](LICENSE) · [源码构建](BUILD.md)
+[安装与启动](#第一次安装) · [美化图鉴](#美化图鉴) · [标题与换图](#切换标题和换图) · [卸载与反馈](#升级与卸载) · [MIT 许可](LICENSE) · [源码构建](BUILD.md)
 
 GuildRepaint 是 [Our Adventurer Guild](https://store.steampowered.com/app/2026000/Our_Adventurer_Guild/) 的非官方美术模组。它为职业插画、队伍肖像、战斗表情、服装、地图和剧情场景提供重绘，也能让你换上自己的画。含 AI 生成内容。
 
@@ -23,7 +23,7 @@ GuildRepaint 是 [Our Adventurer Guild](https://store.steampowered.com/app/20260
 %USERPROFILE%\AppData\LocalLow\TheGreenGuy\Our Adventuring Guild
 ```
 
-1. 从上方链接下载 `GuildRepaint-0.25.1-Beta-win64.zip`。GitHub 自动生成的 Source code 和 Code → Download ZIP 包含代码和说明，运行模组请下载玩家安装包。
+1. 从上方链接下载 `GuildRepaint-0.25.1-Beta-MIT-win64.zip`。GitHub 自动生成的 Source code 和 Code → Download ZIP 包含代码和说明，运行模组请下载玩家安装包。
 2. **只解压最外层**。两个内层 ZIP 保持原名，和 `ReArtSetup.exe` 放在同一目录。
 3. 关闭游戏和替换器，运行 `ReArtSetup.exe`。点「新建副本」，选择原版 `Our Adventuring Guild.exe`，再选 Steam 库外的保存位置。已有干净独立副本可以点「选择副本」。
 4. 点「检查兼容性」，通过后点「安装模组」。保持 Steam 登录，运行新副本里的 **`ReArt-Game\Our Adventuring Guild.exe`**。以后也从这个文件进入，可以为它创建桌面快捷方式。Steam 库的「开始游戏」仍指向原版。
@@ -33,10 +33,10 @@ GuildRepaint 是 [Our Adventurer Guild](https://store.steampowered.com/app/20260
 <details>
 <summary>如何核对下载的文件？</summary>
 
-在下载目录打开 PowerShell，执行下方命令。将结果与[校验文件](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/download/v0.25.1-beta/GuildRepaint-0.25.1-Beta-win64.sha256)第一列的 64 位字符对照，大小写不影响结果。若不一致，请重新下载。
+在下载目录打开 PowerShell，执行下方命令。将结果与[校验文件](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/download/v0.25.1-beta-mit/GuildRepaint-0.25.1-Beta-MIT-win64.sha256)第一列的 64 位字符对照，大小写不影响结果。若不一致，请重新下载。
 
 ```powershell
-Get-FileHash .\GuildRepaint-0.25.1-Beta-win64.zip -Algorithm SHA256
+Get-FileHash .\GuildRepaint-0.25.1-Beta-MIT-win64.zip -Algorithm SHA256
 ```
 
 </details>
@@ -172,16 +172,16 @@ Get-FileHash .\GuildRepaint-0.25.1-Beta-win64.zip -Algorithm SHA256
 
 [查看已知问题](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/issues) · [提交错误或建议](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/issues/new/choose)。请删掉日志和截图中的账号、用户名及个人路径，不要公开上传存档。
 
-## 源码与非商业许可
+## 源码与 MIT 许可
 
-**本模组永久免费。** 在作者有权许可的范围内，你可以出于非商业目的使用、研究和修改模组，也可以免费分发模组及其修改版。请保留署名、许可、第三方声明和 AI 标识，说明改动。禁止商用、付费转售、付费整合、收费代装和设置付费下载门槛。
+**本模组免费提供。** QiaoWhite 有权许可的 GuildRepaint 代码、构建脚本、程序、文档和美术贡献采用 [MIT 许可证](LICENSE)。你可以使用、修改、合并、分发、再许可和销售这些内容，包括商业用途。在所有副本或实质性部分中保留版权声明和许可声明。
 
-[完整中英文许可](LICENSE) · [从源码构建](BUILD.md) · [插件](src/Plugin) · [美术替换器](src/Editor) · [安装器](src/Setup) · [共用代码](src/Shared) · [构建数据](resources)
+[MIT 许可原文](LICENSE) · [从源码构建](BUILD.md) · [插件](src/Plugin) · [美术替换器](src/Editor) · [安装器](src/Setup) · [共用代码](src/Shared) · [构建数据](resources)
 
-本项目采用自定义的 **GuildRepaint 非商业许可协议 1.0**。原游戏、商标、原始美术及第三方组件遵循各自的权利和许可。玩家包内的 `LICENSE.txt` 与本仓库的许可一致。
+MIT 许可仅覆盖作者有权授权的部分。原游戏、商标、角色、原始美术和第三方组件的权利与许可保持不变。请参阅玩家包内的 LICENSE.txt、CREDITS.md、Retained-Parts.tsv 和 ThirdParty。
 
 ## 美术来源与致谢
 
 原作及原美术归 TheGreenGuy 和相应权利人。本项目未经官方背书。重绘使用豆包生成，代码、测试和说明使用了 AI 工具。**前模组的44套服装中有114个小部件完整保留了原游戏图像**。0.25.1 Beta 继续沿用这 114 个部件，详见下载包的 `Retained-Parts.tsv`。其他原作轮廓、手部、武器和乐器细节也有保留。
 
-完整署名和第三方依赖许可见玩家包内的 `CREDITS.md` 与 `ThirdParty`。请保留署名和 AI 声明。
+完整署名和第三方依赖许可见玩家包内的 `CREDITS.md` 与 `ThirdParty`。转载时请遵守适用的第三方许可和平台的 AI 标注规则。

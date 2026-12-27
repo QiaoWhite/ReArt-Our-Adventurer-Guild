@@ -1,10 +1,10 @@
 # 从源码构建 / Build from source
 
-[简体中文首页](README.md) · [English overview](README.en.md) · [非商业许可 / License](LICENSE)
+[简体中文首页](README.md) · [English overview](README.en.md) · [MIT 许可 / License](LICENSE)
 
 ## 中文
 
-仓库包含随 0.25.1 Beta 交付的三个程序的 C# 源码、编译输入和重打包脚本。图片、动画绑定文件及对应的美术数据随[玩家包](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/download/v0.25.1-beta/GuildRepaint-0.25.1-Beta-win64.zip)提供。它们可以从玩家包中直接读取，不需要运行安装器。游戏程序集需来自你自己的正版安装。
+仓库包含随 0.25.1 Beta 交付的三个程序的 C# 源码、编译输入和重打包脚本。图片、动画绑定文件及对应的美术数据随[玩家包](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/download/v0.25.1-beta-mit/GuildRepaint-0.25.1-Beta-MIT-win64.zip)提供。它们可以从玩家包中直接读取，不需要运行安装器。游戏程序集需来自你自己的正版安装。
 
 | 路径 | 内容 |
 | --- | --- |
@@ -39,7 +39,7 @@ py -3.11 build.py --game "D:\Games\Our Adventurer Guild" --kit "D:\Downloads\Gui
 
 `resources` 中的表按原始字节嵌入，请保留制表符和换行。美术文件可从玩家 ZIP 中的 `ReArt-Doubao-0.25.1-Beta.zip` 下的 `BepInEx/plugins/ReArt/` 读取。普通玩家导入 PNG 建议直接使用编辑器。BC3 和 RFD1 为游戏运行时使用的纹理和差分，相关实现见 `SpritePack.cs`、`FrameDelta.cs` 与 `PackPreview.cs`。重新制作美术时相应映射和校验值也需要更新。
 
-允许依[本项目许可](LICENSE)进行非商业修改和免费分享。发布分支版本时请标明修改、保留署名及授权文件，并使用独立版本标识。不要包含游戏本体、游戏程序集、私人文件或存档。原游戏素材及第三方依赖有各自的权利边界。
+依 [MIT 许可证](LICENSE) 可以修改、分发和商用作者有权许可的内容。在副本或实质性部分中保留版权和许可声明。建议为自行编译的版本注明改动。请勿打包游戏本体、游戏程序集、个人文件或存档。游戏素材和第三方组件另有权利和许可。
 
 ---
 
@@ -51,7 +51,7 @@ This repository contains the complete C# source for the three shipped programs a
 
 Use Windows x64, Python 3.11+ and the .NET Framework 4.x x64 C# compiler. Only standard Python modules are needed. Use paths without commas and allow at least 4 GB of extra space.
 
-1. Get the repository and the [0.25.1 Beta player kit](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/download/v0.25.1-beta/GuildRepaint-0.25.1-Beta-win64.zip). Extract the outer ZIP once, leaving both inner archives intact. Keep the guides and ThirdParty folder.
+1. Get the repository and the [0.25.1 Beta player kit](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/download/v0.25.1-beta-mit/GuildRepaint-0.25.1-Beta-MIT-win64.zip). Extract the outer ZIP once, leaving both inner archives intact. Keep the guides and ThirdParty folder.
 2. In the source root, replace the example paths below. The game directory contains the game EXE from Steam build 22403730. The kit directory contains ReArtSetup.exe. Choose a new output directory outside both inputs.
 
 ```powershell
@@ -68,4 +68,4 @@ The script compiles the plugin, editor and installer. It copies the approved art
 
 The public C# sources are organized into Plugin, Editor, Setup and Shared. The 15 files in `resources` are embedded as bytes. Preserve their tab separators and line endings. The runtime artwork lives under `BepInEx/plugins/ReArt/` in the release's inner mod ZIP. For personal overrides, start with the PNG editor. The BC3 and RFD1 handling is in `SpritePack.cs`, `FrameDelta.cs` and `PackPreview.cs`. Changed art may also require revised mappings and checksums.
 
-Share modifications free of charge for noncommercial use only, preserve the license, attribution and AI disclosures, and clearly identify your changes. Do not distribute the game, its assemblies or anyone's personal files. The original game assets and third-party software remain under separate rights and terms.
+You may modify and redistribute the author’s licensable contributions under the [MIT License](LICENSE), including for commercial use. Include the copyright and permission notices in copies or substantial portions. Please label your changes. Keep game assemblies, saves and private files out of your releases. The original game assets and third-party components remain under separate terms.

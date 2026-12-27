@@ -1,8 +1,8 @@
 # GuildRepaint · Our Adventurer Guild
 
-**0.25.1 Beta · Free · Source available · Noncommercial only** · Windows x64 · Steam build `22403730` · [简体中文](README.md)
+**0.25.1 Beta · Free · MIT licensed · Commercial use permitted** · Windows x64 · Steam build `22403730` · [简体中文](README.md)
 
-[**Download the player kit (617 MB)**](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/download/v0.25.1-beta/GuildRepaint-0.25.1-Beta-win64.zip) · [Release notes](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/tag/v0.25.1-beta) · [SHA256 checksum](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/download/v0.25.1-beta/GuildRepaint-0.25.1-Beta-win64.sha256) · [Report an issue](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/issues/new/choose)
+[**Download the player kit (617 MB)**](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/download/v0.25.1-beta-mit/GuildRepaint-0.25.1-Beta-MIT-win64.zip) · [Release notes](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/tag/v0.25.1-beta-mit) · [SHA256 checksum](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/download/v0.25.1-beta-mit/GuildRepaint-0.25.1-Beta-MIT-win64.sha256) · [Report an issue](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/issues/new/choose)
 
 [Install and play](#install-and-launch) · [Art gallery](#art-gallery) · [Customize](#switch-titles-or-use-your-own-art) · [Uninstall and support](#upgrade-and-removal) · [License](LICENSE) · [Build](BUILD.md)
 
@@ -23,7 +23,7 @@ You need your own clean Steam installation, Steam sign-in and about 6 GB of free
 %USERPROFILE%\AppData\LocalLow\TheGreenGuy\Our Adventuring Guild
 ```
 
-1. Download `GuildRepaint-0.25.1-Beta-win64.zip` from the link above. GitHub's automatic Source code archives and **Code → Download ZIP** are for developers. Players need the separate kit linked above.
+1. Download `GuildRepaint-0.25.1-Beta-MIT-win64.zip` from the link above. GitHub's automatic Source code archives and **Code → Download ZIP** are for developers. Players need the separate kit linked above.
 2. Extract the outer ZIP once. Leave the two inner ZIPs unopened and under their original names next to `ReArtSetup.exe`.
 3. Close the game and editor. Run `ReArtSetup.exe`, choose **New copy**, select the original `Our Adventuring Guild.exe` and pick a location outside Steam. For an existing clean independent copy, use **Select copy**.
 4. Choose **Check files**, then **Install mod**. Stay signed in to Steam. Start **`ReArt-Game\Our Adventuring Guild.exe`** in your new copy. You can create a desktop shortcut to that executable. The Steam Play button still starts the original installation.
@@ -33,10 +33,10 @@ Setup installs the mod in the separate copy. It writes game ID 2026000 to `steam
 <details>
 <summary>How can I verify the download?</summary>
 
-Run this command in PowerShell in your download folder. Compare all 64 characters with the first column of the [checksum file](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/download/v0.25.1-beta/GuildRepaint-0.25.1-Beta-win64.sha256). Letter case does not matter. If the values differ, download the archive again.
+Run this command in PowerShell in your download folder. Compare all 64 characters with the first column of the [checksum file](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/download/v0.25.1-beta-mit/GuildRepaint-0.25.1-Beta-MIT-win64.sha256). Letter case does not matter. If the values differ, download the archive again.
 
 ```powershell
-Get-FileHash .\GuildRepaint-0.25.1-Beta-win64.zip -Algorithm SHA256
+Get-FileHash .\GuildRepaint-0.25.1-Beta-MIT-win64.zip -Algorithm SHA256
 ```
 
 </details>
@@ -172,13 +172,13 @@ This build was tested locally through installation, launch, guild locations, ret
 
 [Browse known issues](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/issues) · [Report a problem or suggest a change](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/issues/new/choose). Remove usernames, account details and personal paths before posting screenshots or log excerpts. Never post saves.
 
-## Source and noncommercial use
+## Source and MIT license
 
-**This mod is free.** You may use, study, modify and redistribute the project's licensable contributions at no charge for noncommercial purposes, including modified versions. Keep the license, attribution, third-party notices and AI disclosures, and identify your changes. Commercial use, resale, paid bundles, paid installation and paywalls are prohibited.
+**The mod is free to download.** The [MIT License](LICENSE) covers the GuildRepaint code, build scripts, programs, documentation and artwork that QiaoWhite has the right to license. You may use, modify, merge, publish, distribute, sublicense and sell these contributions, including for commercial purposes. Include the copyright and permission notices in all copies or substantial portions.
 
-[Full bilingual license](LICENSE) · [Build instructions](BUILD.md) · [Plugin](src/Plugin) · [Editor](src/Editor) · [Installer](src/Setup) · [Shared code](src/Shared) · [Embedded data](resources)
+[MIT license text](LICENSE) · [Build instructions](BUILD.md) · [Plugin](src/Plugin) · [Editor](src/Editor) · [Installer](src/Setup) · [Shared code](src/Shared) · [Embedded data](resources)
 
-This project uses the custom **GuildRepaint Noncommercial License 1.0**. The original game, trademarks, original art and third-party components retain their separate rights and licenses. The kit includes the same license in `LICENSE.txt`.
+The license grants no additional rights to the game, trademarks, characters, original artwork or third-party components. See LICENSE.txt, CREDITS.md, Retained-Parts.tsv and ThirdParty in the player kit.
 
 ## Credits
 
@@ -186,4 +186,4 @@ The original game and artwork belong to TheGreenGuy and their respective rightsh
 
 **The previous mod retained the original game artwork in full for 114 small components across 44 outfits. Version 0.25.1 Beta retains all 114 of them.** See `Retained-Parts.tsv` in the player kit. Other original silhouettes, hands, weapons and instrument details are also preserved.
 
-The kit includes `CREDITS.md` and a `ThirdParty` folder with copyright notices, license texts and required third-party source. Keep all credits and AI disclosures intact.
+The kit includes `CREDITS.md` and a `ThirdParty` folder with copyright notices, license texts and required third-party source. Follow third-party license terms and any applicable AI disclosure rules.
