@@ -1,0 +1,29 @@
+name: "建议与反馈 · Feedback"
+description: "提出美术、操作或说明改进建议 · Suggest an improvement to art, tools or documentation"
+title: "[Feedback] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请一次描述一个建议。需要报告程序错误时，请使用错误报告模板。
+        One suggestion per issue, please. Use the bug report form for errors.
+  - type: input
+    id: area
+    attributes:
+      label: "涉及哪个角色、场景或功能？ · Which character, scene or feature?"
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: "目前的体验 · What happens today?"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "希望怎样改进？ · What would you change?"
+      description: "可附脱敏截图。不要上传存档、账号信息或私有素材。 / You may include a redacted screenshot. Do not attach saves, account details or private assets."
+    validations:
+      required: true

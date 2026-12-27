@@ -1,0 +1,64 @@
+name: "错误报告 · Bug report"
+description: "安装、启动、显示或卸载异常 · Installation, launch, visuals or removal"
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        你可以用中文或英文填写。请勿上传存档、完整日志、账户信息或含个人路径的截图。安全问题请[私密报告](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/security/advisories/new)。
+        English and Chinese are welcome. Remove personal information and never attach saves or full logs. [Report security issues privately](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/security/advisories/new).
+  - type: input
+    id: mod-version
+    attributes:
+      label: "模组版本 · Mod version"
+      placeholder: "0.25.1 Beta"
+    validations:
+      required: true
+  - type: input
+    id: game-build
+    attributes:
+      label: "Steam 构建号 · Game build"
+      description: "在 Steam 游戏属性的更新页查看，不确定可以填未知。 / Check Steam Properties → Updates or enter unknown."
+      placeholder: "22403730"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: "遇到问题的位置 · Affected area"
+      options:
+        - "安装或升级 / Install or upgrade"
+        - "游戏启动或主菜单 / Launch or title"
+        - "角色、转职或对话 / Portraits, classes or dialogue"
+        - "战棋动作或表情 / Combat animations or faces"
+        - "场景与探索 / Scenery or exploration"
+        - "图片替换器 / Art editor"
+        - "卸载或存档 / Removal or saves"
+        - "其他 / Other"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "使用环境 · Environment"
+      description: "Windows 版本、分辨率、语言、DLC、其他模组、自定义图片及新装或升级。 / Windows, resolution, language, DLC, other mods, personal overrides and fresh install or upgrade."
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: "复现步骤 · Steps to reproduce"
+      description: "从哪里启动，做了什么，是否每次都出现？ / What did you launch, what did you do and how often does it happen?"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "预期与实际结果 · Expected and actual result"
+      description: "请说明预期效果和实际表现，包括看到的错误信息。 / Describe the difference and any error message."
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "脱敏截图或错误行 · Redacted screenshot or error lines"
+      description: "按需摘录副本中 BepInEx/LogOutput.log 的相关错误行。 / Only include relevant lines from the copy's BepInEx/LogOutput.log."
