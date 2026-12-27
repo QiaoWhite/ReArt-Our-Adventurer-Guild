@@ -1,0 +1,25 @@
+# Local builds, game dependencies, credentials and personal files
+/dist*/
+/build/
+__pycache__/
+*.pyc
+*.zip
+*.7z
+*.rar
+*.exe
+*.dll
+*.pdb
+*.save
+*.env
+.env*
+*.dpapi
+*.log
+*.user
+.vs/
+.vscode/
+BepInEx/
+Packs/
+Steam/
+Our Adventuring Guild_Data/
+Thumbs.db
+.DS_Store

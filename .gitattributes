@@ -1,0 +1,10 @@
+# Keep embedded tables byte-identical to the shipping resources.
+resources/* -text whitespace=cr-at-eol
+# A final TAB represents an empty eleventh field in a slot record.
+resources/installer.tsv -text whitespace=cr-at-eol,-blank-at-eol
+*.cs text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.png binary
+LICENSE text eol=lf

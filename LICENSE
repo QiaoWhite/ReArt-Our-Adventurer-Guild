@@ -1,0 +1,49 @@
+GuildRepaint 非商业许可协议 1.0
+GuildRepaint Noncommercial License 1.0
+
+Copyright (c) 2026 QiaoWhite
+https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild
+
+简体中文
+
+1. 范围
+本许可仅覆盖许可人有权授权的 GuildRepaint 代码、构建脚本、程序、文档和美术内容（下称“本作品”）。软件源代码公开可得。官方版本免费提供。
+
+2. 允许的使用
+在遵守以下条件的前提下，许可人免费授予任何人在全球范围内非独占地为非商业目的使用、运行、学习、复制、编译、修改、翻译、合并和公开展示本作品，以及免费分发本作品及其修改版本的权利。可分发源代码或编译版本，可制作和分享非商业整合包。
+
+3. 非商业限制
+不得将本作品、其组成部分或含有本作品的修改版用于商业目的。商业用途包括以获取商业利益或金钱报酬为主要目的的使用、修改、传播或提供服务。禁止销售、收费下载、付费转售、付费代装、与付费商品或服务捆绑销售、付费整合包，以及以购买、付费会员或打赏为获取条件。禁止以修改、改名或转授权规避这些限制。
+
+4. 分发条件
+分发时请保留本许可、署名、已有的版权声明、第三方许可和 AI 生成内容标识，并标明你做出的修改。再分发时必须保留本作品的非商业限制，不得声称你的版本是官方版本或获得原作者背书。你无需为私人修改公开源码。接收者就本作品本身直接按本许可取得相同的非商业权利。
+
+5. 第三方权利
+原游戏、商标、角色、原始美术和第三方素材的权利属于各自权利人。本许可不授予任何原游戏文件、原游戏美术或其他第三方内容的额外权利。BepInEx、HarmonyX、Mono.Cecil、MonoMod、UnityDoorstop 等第三方组件依各自许可使用。本许可不限制其原有权利，包括适用的 LGPL 所允许的修改、替换和为调试此类修改进行逆向工程的权利。请阅读玩家包中的 CREDITS.md、Retained-Parts.tsv 和 ThirdParty。本许可不限制公有领域内容或法律已允许的使用。
+
+6. 责任
+本作品按现状提供，法律允许的范围内不作任何明示或默示保证。请备份存档和个人文件。对使用或无法使用本作品造成的损失，许可人在法律允许的范围内不承担责任。
+
+以下英文译文供参考。中英文有歧义时，以中文为准。
+
+English
+
+1. Scope
+This license covers only the GuildRepaint code, build scripts, programs, documentation and artwork that the licensor has the right to license (the Work). The source code is publicly available. Official releases are free of charge.
+
+2. Permissions
+Subject to these terms, anyone may, worldwide, free of charge and on a nonexclusive basis, use, run, study, copy, compile, modify, translate, combine and publicly display the Work for noncommercial purposes. You may distribute the Work and your modifications at no charge, in source or compiled form, including in free noncommercial mod packs.
+
+3. Noncommercial restriction
+Commercial use of the Work, any part of it or modified versions incorporating it is prohibited. This includes use, modification, distribution or services primarily intended to obtain commercial advantage or monetary compensation. You may not sell the Work, charge for downloads, resale or installation, bundle it with paid goods or services, distribute it in paid mod packs, or require a purchase, paid membership or donation to access it. You may not evade these restrictions through modification, renaming or sublicensing.
+
+4. Distribution
+Retain this license, attribution, existing copyright notices, third-party notices and AI disclosures. Identify your changes. Preserve the noncommercial restriction on the Work and do not imply that your version is official or endorsed by the original author. You do not have to publish private modifications. Recipients receive the same noncommercial permissions for the Work directly under this license.
+
+5. Third-party rights
+Rights in the game, trademarks, characters, original artwork and third-party materials remain with their respective rightsholders. This license grants no additional rights to game files, original art or other third-party content. BepInEx, HarmonyX, Mono.Cecil, MonoMod, UnityDoorstop and other dependencies keep their own licenses. No rights under those licenses are restricted, including modification, replacement and reverse engineering to debug such modifications where permitted by the applicable LGPL. See CREDITS.md, Retained-Parts.tsv and ThirdParty in the player kit. Public domain material and uses already permitted by law are unaffected.
+
+6. Disclaimer
+The Work is provided as is, without express or implied warranties to the extent permitted by law. Back up your saves and personal files. To the extent permitted by law, the licensor is not liable for losses arising from use of, or inability to use, the Work.
+
+The Chinese text governs in case of ambiguity.

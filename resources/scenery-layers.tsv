@@ -1,0 +1,43 @@
+M01/RuinKnight.png	Ebene 350 Kopie	347	681	347	681	0	0	0.5	0.5	100.0	BattleStatueTile	1
+M01/RuinKnightBase.png	Ebene 352	417	259	417	259	0	0	0.5	0.5	100.0	BattleStatueTile	1
+M01/RuinPillar.png	Ebene 1	307	663	307	663	0	0	0.5	0.5	100.0	OldRuinsBattleMapObstacleTileV5	1
+M01/RuinPillarBase.png	Ebene 2	313	243	313	243	0	0	0.5	0.5	100.0	OldRuinsBattleMapObstacleTileV5	1
+M01/WallTorchMasonry.png	Ebene 41	396	619	396	619	0	0	0.5	0.5	100.0	OldRuinsWallTorch	1
+M01/WallTorchIron.png	Ebene 302	66	137	66	137	0	0	0.5	0.5	100.0	OldRuinsWallTorch	1
+M01/BeaconCage.png	Ebene 362	423	296	423	296	0	0	0.5	0.5	100.0	OldRuinsBattleMapFireBeacon	1
+M01/BeaconBowl.png	Ebene 362 Kopie	234	101	234	101	0	0	0.5	0.5	100.0	OldRuinsBattleMapFireBeacon	1
+M01/BeaconInner.png	Ebene 367	380	311	380	311	0	0	0.5	0.5	100.0	OldRuinsBattleMapFireBeacon	1
+M02/OakTreeA.png	1	604	657	604	657	0	0	0.5	0.5	100.0	TreeTileV1	1
+M02/OakGroundA.png	Ebene 18 Kopie	476	317	476	317	0	0	0.5	0.5	100.0	TreeTileV1	1
+M02/OakTreeB.png	Ebene 1	498	601	498	601	0	0	0.5	0.5	100.0	TreeTileV2	1
+M02/OakGroundB.png	Ebene 120 Kopie	433	310	433	310	0	0	0.5	0.5	100.0	TreeTileV2	1
+M02/OakTreeC.png	Ebene 1	691	632	691	632	0	0	0.5	0.5	100.0	TreeTileV3	1
+M02/OakGroundC.png	Ebene 136 Kopie	471	313	471	313	0	0	0.5	0.5	100.0	TreeTileV3	1
+M02/ForestStump.png	Layer 1	421	296	421	296	0	0	0.5	0.5	100.0	BattleForestTreeV1	1
+M02/MeadowFront.png	Ebene 1	485	274	475	269	0	0	0.5	0.5	100.0	BattlemapGrassTile	1
+M02/MeadowBack.png	Ebene 2	360	188	360	188	0	0	0.5	0.5	100.0	BattlemapGrassTile	1
+M02/TitleGrass.png	Layer 1	476	541	476	541	0	0	0.5	0.5	100.0	MainMenuGrassPatch	1
+M02/FirStump.png	Layer 1	366	230	366	230	0	0	0.5	0.5	100.0	TundraTreeTile	1
+M02/FirNeedles.png	Layer 13	702	857	702	857	0	0	0.5	0.5	100.0	TundraTreeTile	1
+M03/ArenaFoot.png	Ebene 219	306	273	306	273	0	0	0.5	0.5	100.0	ArenaColumns	1
+M03/ArenaColumn.png	Ebene 221	395	866	395	866	0	0	0.5	0.5	100.0	ArenaColumns	1
+M03/CaveFoot.png	Ebene 85	315	183	315	183	0	0	0.5	0.5	100.0	CaveBattleMapObstacleTileV4	1
+M03/CaveRock.png	Ebene 85 Kopie	296	335	296	335	0	0	0.5	0.5	100.0	CaveBattleMapObstacleTileV4	1
+M03/MountainFoot.png	Ebene 85	315	190	315	190	0	0	0.5	0.5	100.0	MountainObstacleTile	1
+M03/MountainRock.png	Ebene 85 Kopie	296	335	296	335	0	0	0.5	0.5	100.0	MountainObstacleTile	1
+M03/VolcanoBase.png	Ebene 1	371	227	371	227	0	0	0.5	0.5	100.0	MagmaBattlemapSmallVolcano	1
+M03/VolcanoPeak.png	Ebene 2	289	215	289	215	0	0	0.5	0.5	100.0	MagmaBattlemapSmallVolcano	1
+M03/TundraCarving.png	Layer 84	369	299	369	299	0	0	0.5	0.5	100.0	TundraBattlemapRunesOfBlessing	1
+M03/TowerBeaconBase.png	Ebene 1	320	208	320	208	0	0	0.5	0.5	100.0	TOWKBeacon	1
+M03/TowerBeacon.png	Ebene 1 Kopie	297	468	297	468	0	0	0.5	0.5	100.0	TOWKBeacon	1
+M03/TowerPillarBase.png	Ebene 24	402	356	402	356	0	0	0.5	0.5	100.0	TOWKPillar	1
+M03/TowerPillar.png	Ebene 24 Kopie	447	801	447	801	0	0	0.5	0.5	100.0	TOWKPillar	1
+M04/ObsidianShrine.png	Ebene 1	312	441	312	441	0	0	0.5	0.5	100.0	DemonicShrine	1
+M04/SealShrine.png	Ebene 1	504	607	504	607	0	0	0.5	0.5	100.0	SmallShrineEventTile	1
+M04/StoryTablet.png	Ebene 127	335	442	335	442	0	0	0.5	0.5	100.0	StoneTabletTile	1
+M04/StoryTabletFoot.png	Ebene 132	423	149	423	149	0	0	0.5	0.5	100.0	StoneTabletTile	1
+M05/CavernLower.png	Ebene 1	389	244	389	244	0	0	0.5	0.5	100.0	WallTiles	1
+M05/CavernLeft.png	Ebene 2	270	459	270	459	0	0	0.5	0.5	100.0	WallTiles	1
+M05/CavernCap.png	Ebene 3	407	416	407	416	0	0	0.5	0.5	100.0	WallTiles	1
+M05/CavernFork.png	Ebene 4	405	489	405	489	0	0	0.5	0.5	100.0	WallTiles	1
+M05/CavernRight.png	Ebene 5	277	458	277	458	0	0	0.5	0.5	100.0	WallTiles	1

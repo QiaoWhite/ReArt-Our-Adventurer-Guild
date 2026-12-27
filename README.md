@@ -1,8 +1,8 @@
 # GuildRepaint · 我们的冒险者公会
 
-**0.25.1 Beta**　·　Windows x64　·　Steam 构建 `22403730`　·　[English](README.en.md)
+**0.25.1 Beta · 免费 · 源码公开 · 仅限非商业用途**　·　Windows x64　·　Steam 构建 `22403730`　·　[English](README.en.md)
 
-[**下载玩家安装包（约 617 MB）**](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/download/v0.25.1-beta/ReArt-Doubao-0.25.1-Beta-win64.zip)　｜　[版本说明与附件](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/tag/v0.25.1-beta)　｜　[SHA256 校验文件](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/download/v0.25.1-beta/ReArt-Doubao-0.25.1-Beta-win64.sha256)　｜　[反馈问题](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/issues/new/choose)
+[**下载玩家安装包（约 617 MB）**](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/download/v0.25.1-beta/GuildRepaint-0.25.1-Beta-win64.zip)　｜　[版本说明与附件](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/tag/v0.25.1-beta)　｜　[SHA256 校验文件](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/download/v0.25.1-beta/GuildRepaint-0.25.1-Beta-win64.sha256)　｜　[反馈问题](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/issues/new/choose)
 
 这是为 [Our Adventurer Guild](https://store.steampowered.com/app/2026000/Our_Adventurer_Guild/) 制作的非官方美术模组，含 AI 生成内容。默认标题使用金云天空和游戏原有的四名冒险者，保留头发、披风与草坡的动画。
 
@@ -19,7 +19,7 @@
 %USERPROFILE%\AppData\LocalLow\TheGreenGuy\Our Adventuring Guild
 ```
 
-1. 从上方链接下载 `ReArt-Doubao-0.25.1-Beta-win64.zip`。GitHub 自动生成的 Source code 和 Code → Download ZIP 只包含本页资料。
+1. 从上方链接下载 `GuildRepaint-0.25.1-Beta-win64.zip`。GitHub 自动生成的 Source code 和 Code → Download ZIP 包含代码和说明，运行模组请下载玩家安装包。
 2. **只解压最外层**。两个内层 ZIP 保持原名，和 `ReArtSetup.exe` 放在同一目录。
 3. 关闭游戏和替换器，运行 `ReArtSetup.exe`。点「新建副本」，选择原版 `Our Adventuring Guild.exe`，再选 Steam 库外的保存位置。已有干净独立副本可以点「选择副本」。
 4. 点「检查兼容性」，通过后点「安装模组」。保持 Steam 登录，运行新副本里的 **`ReArt-Game\Our Adventuring Guild.exe`**。以后也从这个文件进入，可以为它创建桌面快捷方式。Steam 库的「开始游戏」仍指向原版。
@@ -51,6 +51,14 @@
 本机验证覆盖了安装、启动、进出公会、返回标题、探索与卸载。其他游戏构建、不同设备、完整战役和其他模组组合未全面验证。检查失败时请确认游戏构建、下载完整性和副本路径，保留安全检查。
 
 [查看已知问题](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/issues) · [提交错误或建议](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/issues/new/choose)。请删掉日志和截图中的账号、用户名及个人路径，不要公开上传存档。
+
+## 源码与非商业许可
+
+**官方版本永久免费。** 你可以为非商业目的使用、研究、修改和免费再分发本项目有权授权的内容，包括修改版。请保留署名、许可、第三方声明和 AI 标识，说明改动。禁止商用、付费转售、付费整合、收费代装和设置付费下载门槛。
+
+[完整中英文许可](LICENSE) · [从源码构建](BUILD.md) · [插件](src/Plugin) · [美术替换器](src/Editor) · [安装器](src/Setup) · [共用代码](src/Shared) · [构建数据](resources)
+
+本项目采用自定义非商业许可。原游戏、商标、原始美术及第三方组件遵循各自的权利和许可。
 
 ## 美术来源与致谢
 

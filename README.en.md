@@ -1,8 +1,8 @@
 # GuildRepaint · Our Adventurer Guild
 
-**0.25.1 Beta** · Windows x64 · Steam build `22403730` · [简体中文](README.md)
+**0.25.1 Beta · Free · Source available · Noncommercial only** · Windows x64 · Steam build `22403730` · [简体中文](README.md)
 
-[**Download the player kit (617 MB)**](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/download/v0.25.1-beta/ReArt-Doubao-0.25.1-Beta-win64.zip) · [Release notes](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/tag/v0.25.1-beta) · [SHA256 checksum](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/download/v0.25.1-beta/ReArt-Doubao-0.25.1-Beta-win64.sha256) · [Report an issue](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/issues/new/choose)
+[**Download the player kit (617 MB)**](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/download/v0.25.1-beta/GuildRepaint-0.25.1-Beta-win64.zip) · [Release notes](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/tag/v0.25.1-beta) · [SHA256 checksum](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/releases/download/v0.25.1-beta/GuildRepaint-0.25.1-Beta-win64.sha256) · [Report an issue](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/issues/new/choose)
 
 GuildRepaint is an unofficial visual mod for [Our Adventurer Guild](https://store.steampowered.com/app/2026000/Our_Adventurer_Guild/). It includes AI-generated artwork. This release puts the four original adventurers under golden clouds and keeps the game's moving hair, capes and grass.
 
@@ -19,7 +19,7 @@ You need your own clean Steam installation, Steam sign-in and about 6 GB of free
 %USERPROFILE%\AppData\LocalLow\TheGreenGuy\Our Adventuring Guild
 ```
 
-1. Download `ReArt-Doubao-0.25.1-Beta-win64.zip` from the link above. GitHub's automatic Source code archives and **Code → Download ZIP** contain only the public documentation and images.
+1. Download `GuildRepaint-0.25.1-Beta-win64.zip` from the link above. GitHub's automatic Source code archives and **Code → Download ZIP** are for developers. Players need the separate kit linked above.
 2. Extract the outer ZIP once. Leave the two inner ZIPs unopened and under their original names next to `ReArtSetup.exe`.
 3. Close the game and editor. Run `ReArtSetup.exe`, choose **New copy**, select the original `Our Adventuring Guild.exe` and pick a location outside Steam. For an existing clean independent copy, use **Select copy**.
 4. Choose **Check files**, then **Install mod**. Stay signed in to Steam. Start **`ReArt-Game\Our Adventuring Guild.exe`** in your new copy. You can create a desktop shortcut to that executable. The Steam Play button still starts the original installation.
@@ -51,6 +51,14 @@ Keep the matching installer and both ZIPs. To upgrade, uninstall with the previo
 This build was tested locally through installation, launch, guild locations, returning to the title screen, exploration and removal. Other game builds, computers, a complete campaign and combinations with other mods have not been fully tested. If a check fails, verify the game build, archive and copy location. Keep security checks enabled.
 
 [Browse known issues](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/issues) · [Report a problem or suggest a change](https://github.com/QiaoWhite/ReArt-Our-Adventurer-Guild/issues/new/choose). Remove usernames, account details and personal paths before posting screenshots or log excerpts. Never post saves.
+
+## Source and noncommercial use
+
+**Official releases are free.** You may use, study, modify and redistribute the project's licensable contributions at no charge for noncommercial purposes, including modified versions. Keep the license, attribution, third-party notices and AI disclosures, and identify your changes. Commercial use, resale, paid bundles, paid installation and paywalls are prohibited.
+
+[Full bilingual license](LICENSE) · [Build instructions](BUILD.md) · [Plugin](src/Plugin) · [Editor](src/Editor) · [Installer](src/Setup) · [Shared code](src/Shared) · [Embedded data](resources)
+
+This project uses a custom noncommercial license. The original game, trademarks, original art and third-party components retain their separate rights and licenses.
 
 ## Credits
 
